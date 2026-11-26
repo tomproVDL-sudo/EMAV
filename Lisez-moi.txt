@@ -47,6 +47,19 @@ sans changement).
 Export PDF : les bibliothèques PDF sont gardées sur le téléphone au premier lancement
 avec réseau.
 
+Où sont enregistrés les exports
+------------------------------
+Réglages > « Enregistrement des fichiers » (réglage propre à chaque téléphone) :
+- Demander l'emplacement à chaque fois (par défaut) : le téléphone ouvre le choix du
+  dossier ; le dernier dossier utilisé est proposé.
+- Toujours dans le même dossier : choisir le dossier une fois (ex. Documents/EMAV) ;
+  le téléphone peut redemander l'autorisation à la première exportation.
+- Dossier Téléchargements, sans question (ancien fonctionnement).
+Sur Android, il faut Chrome à jour (version 132 ou plus récente) ou Samsung Internet 29
+ou plus récent. Sinon ces choix sont grisés et l'export va dans Téléchargements.
+Si le choix de l'emplacement ne s'ouvre pas tout seul après la préparation du .zip,
+une fenêtre « Fichier prêt » apparaît : appuyer sur « Choisir l'emplacement… ».
+
 Retour au bureau
 ----------------
 Export .zip de la visite > l'envoyer sur l'ordinateur > EMAV sur l'ordinateur >

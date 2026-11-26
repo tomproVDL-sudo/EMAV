@@ -125,7 +125,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 .dkwrap{max-width:1760px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) 96px max(16px,env(safe-area-inset-right))}
 .dktop{flex-wrap:wrap}.dktop h1{font-size:20px;margin:0}.dkacts{gap:6px;flex-wrap:wrap}
 .dkgrid{display:grid;grid-template-columns:260px minmax(360px,.9fr) minmax(460px,1.25fr);gap:12px;align-items:start}
-.dkcol{position:sticky;top:8px;max-height:calc(100vh - 96px);overflow:auto}.dkmid{display:flex;flex-direction:column}.dkmid>.card{margin-bottom:12px}
+.dkcol{position:sticky;top:8px;max-height:calc(100vh - 96px);overflow:auto;overscroll-behavior:contain}.dkmid{display:flex;flex-direction:column}.dkmid>.card{margin-bottom:12px}
 .dklist{padding:12px}.dklist h2,.dkph h2,#dkph h2{font-size:15px}
 .dklv{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:10px 4px 4px}
 .dkit{display:grid;grid-template-columns:52px minmax(0,1fr) 10px 22px;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 6px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
@@ -146,6 +146,35 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 .dkcode{font-family:var(--mono);font-size:13px;background:var(--accent-soft);color:var(--accent);border-radius:5px;padding:2px 8px}
 .dkwarn{color:var(--warn);font-weight:600;font-size:13px}.dkwarn code{font-family:var(--mono)}
 .dkpb{background:#fff3dd;color:#5c3700;border-radius:6px;padding:8px 10px;margin-top:8px;font-size:13px}.dkpb>div{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}.dkpb a{color:#8a5200;font-weight:600}
+.txs{margin-top:8px;border-left:3px solid var(--accent-soft);padding:2px 0 2px 10px}
+.txh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}.txh b{font-size:13px}
+.txl{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.txsug{text-align:left;font:inherit;font-size:13.5px;line-height:1.35;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 9px;cursor:pointer}
+.txsug:hover{border-color:var(--accent);background:var(--accent-soft)}.txsug.off{color:var(--muted);border-style:dashed}
+.txwarn{font-size:13px;margin-top:6px;padding:6px 8px;border-radius:6px;background:rgba(214,138,0,.12);color:var(--ink)}
+.txq{margin-top:6px;width:100%}.txnote{margin:6px 0 0;font-size:12px}
+.txov{position:fixed;inset:0;z-index:60;background:rgba(10,20,30,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:4vh max(16px,env(safe-area-inset-right,0px)) 4vh max(16px,env(safe-area-inset-left,0px))}
+.txdlg{width:min(860px,100%);margin:0}.txvars{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.chip.sm{padding:3px 8px;font-size:12px;min-height:0}
+.txfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 12px;margin-top:4px}.txg .chips{gap:4px}
+.txprev{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.txlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}.txit{padding:12px 14px}.txit.off{opacity:.6}
+.txtext{font-size:14.5px;line-height:1.45}.txtpl{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.rpdrag .dkwrap{outline:3px dashed var(--accent);outline-offset:-6px}
+.rpgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}
+@media (max-width:900px){.rpgrid{grid-template-columns:1fr}.rpgrid .dkcol{position:static;max-height:none;overflow:visible}}
+.rpv{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.rpv:hover{background:var(--bg)}.rpv[aria-current="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.rpv .n{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rproom{padding:14px 16px}.rpfn{margin:3px 0 4px;font-size:12.5px;overflow-wrap:anywhere}
+.rpf{border-top:1px solid var(--line);padding:10px 0 4px;margin-top:8px}.rpf[data-s="skip"]{opacity:.62}
+.rpfh{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rpck{display:flex;gap:8px;align-items:center;cursor:pointer}.rpck input{width:18px;height:18px;margin:0;flex:none}
+.rpdiff{white-space:pre-wrap;line-height:1.5;margin:6px 0;font-size:14.5px;overflow-wrap:anywhere}
+.rpdiff del{color:var(--bad);background:rgba(176,50,42,.09);text-decoration:line-through;text-decoration-thickness:1px;border-radius:2px}
+.rpdiff ins{color:var(--good);background:rgba(47,125,79,.13);text-decoration:none;font-weight:600;border-radius:2px}
+textarea.rpta{min-height:56px;font-size:14px}
+.rpdet{font-size:13px;color:var(--muted);margin:4px 0}.rpdet summary{cursor:pointer}.rpdet ul{margin:4px 0 0;padding-left:18px}
 .dkok{color:var(--good);font-size:13px;margin-top:8px}
 .dknav{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px}.dknav a{padding:5px 9px;border-radius:5px;font-size:13px;text-decoration:none;color:var(--accent)}.dknav a:hover{background:var(--accent-soft)}
 .dks{padding-top:6px;margin-top:10px;border-top:1px solid var(--line);scroll-margin-top:150px}.dks:first-of-type{border-top:0}
@@ -154,7 +183,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 .dkroom .chip{min-height:30px;padding:4px 10px;font-size:13px}.dkroom .seg button{min-height:34px}
 .dkroom .wgrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.dkroom .photos{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .dkroom .cols{grid-template-columns:1fr 1fr}
-@media (max-width:1240px){.dkgrid{grid-template-columns:240px minmax(0,1fr)}.dkroom{grid-column:1/-1}}
+@media (max-width:1240px){.dkgrid{grid-template-columns:240px minmax(0,1fr)}.dkroom{grid-column:1/-1}.dkcol{position:static;max-height:none;overflow:visible}}
 @media (max-width:760px){.dkgrid{grid-template-columns:minmax(0,1fr)}.dkcol{position:static;max-height:none}.dkroom .cols{grid-template-columns:1fr}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dkpb,:root:not([data-theme="light"]) .dkpick{background:#3a2a10;color:#f3d9a8}:root:not([data-theme="light"]) .dkpb a{color:#f3c27a}}
 :root[data-theme="dark"] .dkpb,:root[data-theme="dark"] .dkpick{background:#3a2a10;color:#f3d9a8}:root[data-theme="dark"] .dkpb a{color:#f3c27a}
@@ -321,7 +350,7 @@ function loginDialog(){const m=document.createElement('div');m.className='ovlog'
 document.addEventListener('click',e=>{const b=e.target.closest('#hlogin,#slogin');if(b){e.preventDefault();loginDialog();return}const c=e.target.closest('#sconsult');if(c){e.preventDefault();accSetE('consultation').catch(x=>toast(x.message))}});
 function startNetTimer(){if(startNetTimer.on)return;startNetTimer.on=1;setInterval(()=>{if(!document.hidden)netSync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)netSync()})}
 /* Réglages : base EMAV du réseau (la base partagée de l'outil QAI CO2) */
-const EMAV_VERSION='2026.11.17-2';
+const EMAV_VERSION='2026.11.24-5';
 function verCard(){const tel=!VIA_GW&&!IN_CLAUDE;return`<div class="card"><h2>Version</h2><p style="margin:0">EMAV <b>${EMAV_VERSION}</b>${tel?' · version téléphone':''}${VIA_GW?` · passerelle <b>${esc(NET.pver||'ancienne')}</b>${NET.pver&&NET.pver!==EMAV_VERSION?' <span style="color:var(--bad)">(différente : réinstallez le package)</span>':''}`:''}</p>
   <p class="hint" style="margin:4px 0 0">Le même numéro s'affiche dans l'outil QAI CO₂ (Paramètres) et sur le téléphone (Réglages).${tel?' Après une mise à jour du site, fermez puis rouvrez l\'application avec réseau : la nouvelle version se charge toute seule.':''}${PLANS.index.length?` Données : ${PLANS.index.length} plans, ${BDD.length} établissements, ${MEM.visits.length} visites sur cet appareil.`:''}</p></div>`}
 function netCard(){
@@ -353,11 +382,12 @@ function dataWhere(){if(NET.on)return`Sur cet ordinateur, visites, pièces et ph
   return'Réponses et photos restent sur ce téléphone, dans ce navigateur : rien n\'est envoyé en ligne. À la fin de la visite, utilisez « Exporter » pour obtenir un fichier .zip (réponses au format de votre fichier Forms, photos, fiches) à transférer sur votre poste.'}
 function normRoom(r){r.sys=r.sys||{};for(const k of['sol','mur','plafond']){const x=r.sys[k];r.sys[k]=Array.isArray(x)?x:(x?[x]:[])}if(r.sys.txt==null)r.sys.txt='';
   for(const o of r.ouv||[]){if(o.gko!=null&&o.genc==null){o.genc=o.gko;delete o.gko}for(const k of['gn','genc','gcas','gobt'])o[k]=num(o[k]);if(o.matAutre==null)o.matAutre=''}
-  for(const k of['entree','sortie']){r[k]=r[k]||{has:'',n:0,ok:0,obt:0,enc:0,com:''};if(r[k].kind==null)r[k].kind=''}r.constats=r.constats||[];r.vent=r.vent||[];r.photos=r.photos||[];return r}
+  for(const k of['entree','sortie']){r[k]=r[k]||{has:'',n:0,ok:0,obt:0,enc:0,com:''};if(r[k].kind==null)r[k].kind=''}r.constats=r.constats||[];r.vent=r.vent||[];r.photos=r.photos||[];
+  if(r.src){r.touched=r.touched||{};for(const k of['fonct','access','manoeuv'])if(r.touched[k]==null)r.touched[k]=true;for(const k of['entree','sortie']){r[k].touched=r[k].touched||{};if(r[k].touched.ok==null)r[k].touched.ok=true}}return r}
 async function loadAll(){MEM.visits=await DB.all('visits');MEM.rooms=(await DB.all('rooms')).map(normRoom);PHREF.clear();for(const r of MEM.rooms)for(const p of r.photos||[])if(p.ref)PHREF.set(p.id,p.ref)}
 const roomsOf=vid=>MEM.rooms.filter(r=>r.visitId===vid);
 let saveTimer=null;
-function saveRoom(r,now){if(NET.ro)return Promise.resolve();r.updated=Date.now();const i=MEM.rooms.findIndex(x=>x.id===r.id);if(i<0)MEM.rooms.push(r);clearTimeout(saveTimer);
+function saveRoom(r,now){if(NET.ro)return Promise.resolve();if(TXT){if(r.tx){const ch=txUpdate(r);if(ch.length)txDom(r,ch)}txPanelsSoon(r)}r.updated=Date.now();const i=MEM.rooms.findIndex(x=>x.id===r.id);if(i<0)MEM.rooms.push(r);clearTimeout(saveTimer);
   const go=()=>DB.put('rooms',JSON.parse(JSON.stringify(r))).then(()=>{if(NET.on)netPushRoom(JSON.parse(JSON.stringify(r)))}).catch(e=>toast('Enregistrement impossible : '+e.message));if(now)return go();saveTimer=setTimeout(go,350)}
 function saveVisit(v){if(NET.ro)return Promise.resolve();v.updated=Date.now();if(!MEM.visits.includes(v))MEM.visits.push(v);const c=JSON.parse(JSON.stringify(v));return DB.put('visits',c).then(x=>{if(NET.on)netPushVisit(c);return x})}
 
@@ -385,7 +415,7 @@ function totOuv(r){return(r.ouv||[]).reduce((a,o)=>a+num(o.n),0)}
 function roomCalc(r){
   const T=r.nat==='Oui'?totOuv(r):0,f=Math.min(num(r.fonct),T),a=Math.min(num(r.access),T),m=Math.min(num(r.manoeuv),T);
   const E=r.entree||{},S=r.sortie||{},En=E.has==='Oui'?num(E.n):0,Sn=S.has==='Oui'?num(S.n):0;
-  const Eok=E.has==='Oui'?Math.max(0,Math.min(num(E.ok),En)-num(E.enc)):0,Sok=S.has==='Oui'?Math.max(0,Math.min(num(S.ok),Sn)-num(S.enc)):0;
+  /* patch_e30 : une bouche encrassée reste fonctionnelle, une bouche obturée ne l'est pas */const Eok=E.has==='Oui'?Math.max(0,Math.min(num(E.ok),En-Math.min(num(E.obt),En))):0,Sok=S.has==='Oui'?Math.max(0,Math.min(num(S.ok),Sn-Math.min(num(S.obt),Sn))):0;const Benc=(E.has==='Oui'?Math.min(num(E.enc),En):0)+(S.has==='Oui'?Math.min(num(S.enc),Sn):0);
   const B=En+Sn,Bok=Eok+Sok,good=Math.min(f,a,m);let G=0,Gok=0,Genc=0,Gcas=0,Gobt=0;
   if(r.nat==='Oui')for(const o of r.ouv||[])if(o.grille==='Oui'){const n=num(o.gn);G+=n;Genc+=num(o.genc);Gcas+=num(o.gcas);Gobt+=num(o.gobt);Gok+=Math.max(0,n-num(o.genc)-num(o.gcas)-num(o.gobt))}
   const grilles=G;
@@ -395,7 +425,7 @@ function roomCalc(r){
   else if((T===0||rOuv===1)&&(B===0||rB===1)&&(G===0||Gok===G)&&(f>0||Bok>0))cls='good';
   else if((f===0&&Bok===0)||((rOuv==null||rOuv<0.5)&&(rB==null||rB<0.5)))cls='bad';
   else cls='mid';
-  return{T,f,a,m,good,En,Sn,Eok,Sok,B,Bok,rOuv,rB,cls,grilles,G,Gok,Genc,Gcas,Gobt,constats:(r.constats||[]).length};
+  return{T,f,a,m,good,En,Sn,Eok,Sok,B,Bok,Benc,rOuv,rB,cls,grilles,G,Gok,Genc,Gcas,Gobt,constats:(r.constats||[]).length};
 }
 const CLS={good:{lab:'Moyens d\'aération satisfaisants',col:'var(--c-good)',hex:'#2f6fb3'},mid:{lab:'À améliorer',col:'var(--c-mid)',hex:'#8f83d9'},bad:{lab:'Insuffisants',col:'var(--c-bad)',hex:'#5b2a86'}};
 function ratioHex(x){return x==null?'#e3e8eb':x>=1?'#2f6fb3':x>=0.75?'#6f8fd0':x>=0.5?'#8f83d9':'#5b2a86'}
@@ -414,7 +444,7 @@ if(IN_CLAUDE)window.claude.use('downloads').then(d=>{downloads=d}).catch(()=>{do
 const user=()=>LS.get('emav_user',{nom:'',fonction:''});
 function go(h){if(location.hash===h)route();else location.hash=h}
 window.addEventListener('hashchange',route);
-function route(){
+function route(){if(TXT&&NET.on&&Date.now()-TXLOAD>120000)txLoad(true).catch(()=>{});
   const h=location.hash.replace(/^#\/?/,'').split('/');closeOvl();
   if(NET.ro&&h[0]==='new'){location.hash='#/';return}
   if(NET.ro&&h[0]==='r'){const r=MEM.rooms.find(x=>x.id===h[1]),v=r&&MEM.visits.find(x=>x.id===r.visitId);if(v){ST.view='visit';ST.visitId=v.id;ST.tab='pieces';renderVisit();showReport('room',v,r);return}}
@@ -423,9 +453,11 @@ function route(){
   else if(h[0].startsWith('fiche')){openFicheLink()}
   else if(h[0]==='new'){renderNewVisit()}
   else if(h[0]==='set'){renderSettings()}
-  else if(h[0]==='verif'){ST.view='verif';ST.fromVerif=1;renderVerif()}
+  else if(h[0]==='verif'){ST.view='verif';ST.fromVerif=1;ST.fromRap=0;renderVerif()}
+  else if(h[0]==='rap'){renderRap()}
+  else if(h[0]==='textes'){renderTextes()}
   else if(h[0]==='d'&&MEM.visits.find(v=>v.id===h[1])){const nv=ST.visitId!==h[1]||ST.view!=='desk';ST.view='desk';ST.fromVerif=1;ST.visitId=h[1];if(nv){DK.rid=h[2]||null;ST.lv=null;ST.pv=null}renderDesk();return}
-  else{ST.view='home';ST.fromVerif=0;renderHome()}
+  else{ST.view='home';ST.fromVerif=0;ST.fromRap=0;renderHome()}
   window.scrollTo(0,0);
 }
 function ficheLinkFind(){const q=new URLSearchParams(location.hash.split('?')[1]||''),k=q.get('k')||'etab',e=plain(q.get('e')||'').trim(),d=(q.get('d')||'').slice(0,10),a=String(q.get('a')||'').toUpperCase(),s=plain(q.get('s')||'').replace(/[^a-z0-9]/g,'');
@@ -455,7 +487,7 @@ const chkStep=m=>/ouvrant|aération naturelle/.test(m)?1:/ventilation|aération 
 function visitChecks(v){const rs=roomsOf(v.id),P=v.sc?getPlan(v.sc):null,V=[],R=[],SC=new Set((v.scs&&v.scs.length?v.scs:[v.sc]).filter(Boolean));
   if(!v.evaluateur)V.push('évaluateur non renseigné');if(!v.date)V.push('date de visite non renseignée');else if(v.date>isoDay())V.push('date de visite dans le futur');
   if(!v.sc)V.push('pas de plan : structure de l\'établissement inconnue');if(!rs.length)V.push('aucune pièce évaluée');
-  if(P&&rs.length){const el=P.rooms.filter(eligible),tg=regTarget(el.length),dn=rs.filter(r=>r.sc===v.sc&&r.ri!=null&&eligible(P.rooms[r.ri])).length;if(tg&&dn<tg)V.push(`objectif réglementaire non atteint : ${dn} pièce${dn>1?'s':''} à investiguer évaluée${dn>1?'s':''} sur ${tg}`)}
+  if(P&&rs.length){const el=elRooms(v,P),tg=regTarget(el.length),dn=elDone(v,P,rs);if(tg&&dn<tg)V.push(`objectif réglementaire non atteint : ${dn} pièce${dn>1?'s':''} à investiguer évaluée${dn>1?'s':''} sur ${tg}`)}
   if(vModAfter(v))V.push('pièce modifiée après la validation du '+new Date(v.valid.at).toLocaleDateString('fr-FR'));
   const nA=new Map();for(const r of rs){const a=String(r.astech||'').toUpperCase().trim();if(a)nA.set(a,(nA.get(a)||0)+1)}
   for(const r of rs){const p=[];if(r.status!=='done')p.push('pièce non terminée');for(const x of roomProblems(r))p.push(x);const a=String(r.astech||'').toUpperCase().trim();
@@ -478,13 +510,26 @@ async function relinkVisit(v){if(NET.ro||!v)return 0;let n=0,vch=false;
 const DKRL=new Set();
 async function relinkAll(){if(NET.ro||ST.relinked||!Object.keys(PLANS.docs||{}).length)return 0;ST.relinked=1;let n=0;for(const v of MEM.visits)n+=await relinkVisit(v);return n}
 
+/* pièces du plan qui appartiennent à l'établissement de la visite (champ « ecole » du plan) ; null = tout le plan */
+const SCOPE=new Map();
+function vScope(v,P){if(!v||!P)return null;const key=P.s+'|'+plain(v.etab||'');if(SCOPE.has(key))return SCOPE.get(key);let res=null;
+  const es=new Set(P.rooms.map(r=>plain(r.e||'')).filter(Boolean)),n=plain(v.etab||'').trim();
+  if(es.size>1&&n){let m=P.rooms.filter(r=>r.e&&plain(r.e).trim()===n);
+    if(!m.length){const bs=new Set((P.bats||[]).filter(b=>b.n&&plain(b.n).trim()===n).map(b=>b.b));if(bs.size)m=P.rooms.filter(r=>bs.has(r.b))}
+    if(!m.length){const STOP=/^(ecole|creche|maternelle|elementaire|multi|accueil|groupe|scolaire|halte|garderie|primaire|les|des|la|le|du|de|et)$/,tk=w=>plain(w).split(/[^a-z0-9]+/).filter(x=>x.length>2&&!STOP.test(x)),T=tk(v.etab);
+      const near=(a,b)=>{if(a===b)return true;if(a.length<6||b.length<6||Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}return d+(a.length-i)+(b.length-j)<=1};const E=[...es].filter(e=>{const te=tk(e);return te.length&&te.some(x=>T.some(y=>near(x,y)))});if(E.length===1)m=P.rooms.filter(r=>plain(r.e||'')===E[0])}
+    if(m.length)res=new Set(m.map(r=>r.i))}
+  SCOPE.set(key,res);return res}
+function elRooms(v,P){const sc=vScope(v,P);return P.rooms.filter(r=>eligible(r)&&(!sc||sc.has(r.i)))}
+function elDone(v,P,rs){const sc=vScope(v,P);return rs.filter(r=>r.sc===v.sc&&r.ri!=null&&eligible(P.rooms[r.ri])&&(!sc||sc.has(r.ri))).length}
+
 function renderVerif(){if(!ST.relinked)relinkAll().then(n=>{if(n){toast(`${n} pièce${n>1?'s':''} rattachée${n>1?'s':''} au plan grâce à leur numéro ASTECH.`,4000);if(ST.view==='verif')renderVerif()}});const all=MEM.visits.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||(b.updated||0)-(a.updated||0));
   const L=all.map(v=>({v,st:vStat(v),ck:visitChecks(v)})),cnt={};for(const x of L)cnt[x.st]=(cnt[x.st]||0)+1;
   const yrs=[...new Set(all.map(v=>String(v.date||'').slice(0,4)).filter(Boolean))].sort().reverse(),ro=NET.ro;
   const q=plain(VF.q||''),F=L.filter(x=>(!VF.st||x.st===VF.st)&&(!VF.yr||String(x.v.date||'').startsWith(VF.yr))&&(!VF.an||x.ck.n)&&(!q||plain(x.v.etab+' '+(x.v.evaluateur||'')+' '+frDate(x.v.date)).includes(q)));
   const okN=F.filter(x=>x.st==='verif'&&!x.ck.n).length;
   const bar=rs=>{const d=rs.filter(r=>r.status==='done'),c={good:0,mid:0,bad:0};for(const r of d)c[roomCalc(r).cls]++;const n=d.length||1;return d.length?`<span class="vbar" title="${c.good} satisfaisante(s) · ${c.mid} à améliorer · ${c.bad} insuffisante(s)">${['good','mid','bad'].map(k=>c[k]?`<i style="width:${c[k]/n*100}%;background:${CLS[k].hex}"></i>`:'').join('')}</span>`:'<span class="hint">–</span>'};
-  const obj=v=>{const P=v.sc?getPlan(v.sc):null;if(!P)return'<span class="hint">sans plan</span>';const rs=roomsOf(v.id),tg=regTarget(P.rooms.filter(eligible).length),dn=rs.filter(r=>r.sc===v.sc&&r.ri!=null&&eligible(P.rooms[r.ri])).length;return`<span style="color:${dn>=tg?'var(--good)':'var(--warn,#a86a00)'}">${dn} / ${tg}</span>`};
+  const obj=v=>{const P=v.sc?getPlan(v.sc):null;if(!P)return'<span class="hint">sans plan</span>';const rs=roomsOf(v.id),tg=regTarget(elRooms(v,P).length),dn=elDone(v,P,rs);return`<span style="color:${dn>=tg?'var(--good)':'var(--warn,#a86a00)'}">${dn} / ${tg}</span>`};
   const act=x=>{const v=x.v,dk=x.st==='hist'?'':`<button class="btn sm" data-go="#/d/${v.id}" title="Poste de vérification : plan, liste des pièces et fiche complète sur un seul écran">Vérifier</button> `;if(ro)return dk;if(x.st==='verif')return`${dk}<button class="btn sm pri" data-vval="${v.id}">Valider</button>`;if(x.st==='val')return`<button class="btn sm" data-vtr="${v.id}">Marquer transférée</button> <button class="btn sm ghost" data-vunval="${v.id}" title="Annuler la validation">↺</button>`;if(x.st==='tr')return`<button class="btn sm" data-vsent="${v.id}">Marquer envoyée</button> <button class="btn sm ghost" data-vunval="${v.id}" title="Revenir à « à vérifier »">↺</button>`;if(x.st==='env')return`<button class="btn sm ghost" data-vunval="${v.id}" title="Revenir à « à vérifier »">↺</button>`;return''};
   const det=x=>{const{V,R}=x.ck,v=x.v;return`<div class="vdet">${V.length?`<div><b>Visite</b> <button class="btn sm ghost" data-go="#/v/${v.id}/infos">Corriger</button><ul>${V.map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`:''}
       ${R.length?`<div><b>Pièces (${R.length})</b><ul>${R.map(({r,p})=>`<li><a href="#/r/${r.id}/${chkStep(p[0])}" class="vlink">${esc(r.salle||'Pièce sans nom')}</a>${r.astech?` <span class="hint">${esc(r.astech)}</span>`:''} : ${p.map(m=>`<a href="#/r/${r.id}/${chkStep(m)}" class="vchk">${esc(m)}</a>`).join(', ')}</li>`).join('')}</ul></div>`:''}
@@ -533,8 +578,8 @@ function renderDesk(){const v=curVisit();if(!v){go('#/verif');return}if(!DKRL.ha
     <nav class="bar"><div class="barin" id="dkbar"></div></nav></div>`;
   DK.focus=1;drawDeskTop();drawDeskList();drawDeskPlanCard();deskRoomRedraw(true)}
 function drawDeskTop(){const v=curVisit(),{ck}=deskOrder(v),st=vStat(v),done=ck.rs.filter(r=>r.status==='done').length,P=v.sc?getPlan(v.sc):null,ro=NET.ro;
-  let obj='';if(P){const tg=regTarget(P.rooms.filter(eligible).length),dn=ck.rs.filter(r=>r.sc===v.sc&&r.ri!=null&&eligible(P.rooms[r.ri])).length;obj=` · objectif réglementaire ${dn} / ${tg}`}
-  $('#dktop').innerHTML=`<button class="btn sm back" data-go="#/verif" aria-label="Retour à la vérification des visites">←</button><div class="grow" style="min-width:0"><h1>${esc(v.etab)}</h1><div class="sub">Visite du ${frDate(v.date)}${v.evaluateur?' · '+esc(v.evaluateur):''} · ${done} / ${ck.rs.length} pièce${ck.rs.length>1?'s':''} terminée${done>1?'s':''}${obj}</div></div>
+  let obj='';if(P){const tg=regTarget(elRooms(v,P).length),dn=elDone(v,P,ck.rs);obj=` · objectif réglementaire ${dn} / ${tg}`}
+  $('#dktop').innerHTML=`<button class="btn sm back" data-go="${ST.fromRap?'#/rap':'#/verif'}" aria-label="${ST.fromRap?'Retour au rapprochement':'Retour à la vérification des visites'}">←</button><div class="grow" style="min-width:0"><h1>${esc(v.etab)}</h1><div class="sub">Visite du ${frDate(v.date)}${v.evaluateur?' · '+esc(v.evaluateur):''} · ${done} / ${ck.rs.length} pièce${ck.rs.length>1?'s':''} terminée${done>1?'s':''}${obj}</div></div>
     <span class="vst" style="--c:${VSTAT[st].c}">${VSTAT[st].l}${ck.n?' · '+ck.n+' point'+(ck.n>1?'s':''):''}</span>
     <div class="row dkacts"><button class="btn sm" id="dkfe">Fiche établissement</button><button class="btn sm" id="dkfp">Fiches des pièces</button><button class="btn sm" data-go="#/v/${v.id}/plan">Ouvrir la visite</button>${ro||st==='hist'?'':st==='verif'||st==='cours'?`<button class="btn sm pri" id="dkval">Valider la visite</button>`:`<button class="btn sm" id="dkunval" title="Annuler la validation">Annuler la validation</button>`}</div>`;
   $('#dkfe').onclick=()=>showReport('etab',v);$('#dkfp').onclick=()=>showReport('rooms',v);
@@ -626,7 +671,7 @@ function visitFilters(vs){const cnt={};for(const v of vs){const s=visitState(v);
 function applyVisitFilter(){const q=plain(($('#hq')||{}).value||''),F=LS.get('emav_hf',{st:'',yr:''});let n=0,t=0;
   document.querySelectorAll('#hlist .it').forEach(it=>{t++;const ok=(!q||plain(it.textContent).includes(q))&&(!F.st||it.dataset.st===F.st)&&(!F.yr||it.dataset.yr===F.yr);it.hidden=!ok;if(ok)n++});
   const c=$('#hcount');if(c)c.textContent=n<t?`${n} visite${n>1?'s':''} affichée${n>1?'s':''} sur ${t}.`:''}
-async function renderHome(){
+async function renderHome(){await rapLoad();
   const vs=MEM.visits.slice().sort((a,b)=>(b.updated||0)-(a.updated||0));
   let est='';try{if(navigator.storage&&navigator.storage.estimate){const e=await navigator.storage.estimate();est=`Espace utilisé sur ce téléphone : ${(e.usage/1048576).toFixed(0)} Mo.`}}catch(e){}
   shell('EMAV terrain','Évaluation des moyens d\'aération et de ventilation','',
@@ -634,6 +679,8 @@ async function renderHome(){
     ${installCard()}${!PLANS.index.length?`<div class="card" style="border-color:var(--warn,#a86a00)"><b>Plans non chargés sur cet appareil</b><p class="hint" style="margin:4px 0 8px">Importez le fichier donnees_emav.json créé sur l'ordinateur (EMAV > « Préparer un téléphone ») : établissements, plans et visites antérieures. À transmettre en interne (messagerie, câble), jamais en ligne.</p><label class="btn sm">Importer donnees_emav.json<input type="file" id="hplans" accept=".json,application/json" hidden></label></div>`:''}${NET.ro?`<div class="card" style="border-color:var(--accent)"><b>Poste en consultation</b><p class="hint" style="margin:4px 0 0">Visites et fiches EMAV de la base réseau, en lecture seule. Pour saisir ou supprimer des visites, connectez-vous en mode travail avec le code d'accès de l'outil QAI CO₂.</p><div class="row" style="margin-top:8px"><button class="btn pri" id="hlogin">Se connecter (mode travail)</button></div></div>`:'<button class="btn pri big" data-go="#/new">+ Nouvelle visite</button>'}
     ${true/* version téléphone : rubriques réservées à l'ordinateur */?'':`<div class="card" style="margin-top:12px"><h2>Reprendre une visite sur l'ordinateur</h2><p class="hint" style="margin:0 0 8px">Importez le fichier .zip exporté depuis le téléphone pour corriger les réponses, compléter les conclusions et éditer les fiches. Réexportez ensuite.</p><label class="btn">Importer une visite (.zip)<input type="file" id="himp" accept=".zip,.json,application/zip,application/json" hidden></label><span class="hint" id="himpst" role="status"></span></div>
     <div class="card" style="margin-top:12px"><h2>Importer l'historique (macro EMAV)</h2><p class="hint" style="margin:0 0 8px">Classeur de la macro (EMAV_MACRO_V8.xlsm) : chaque ligne de la feuille FORMS devient une pièce, regroupée par établissement et date de visite. Les photos (colonnes CP à EC) restent dans leur dossier du réseau. Une visite déjà importée n'est pas reprise.</p><label class="btn">Choisir le classeur (.xlsm)<input type="file" id="hforms" accept=".xlsm,.xlsx" hidden></label><span class="hint" id="hformsst" role="status"></span>${!VIA_GW&&MEM.rooms.some(r=>r.src==='forms')?'<p class="hint" style="margin:8px 0 0;color:var(--warn,#a86a00)">Les photos de l\'historique ne s\'affichent que dans EMAV ouvert depuis la passerelle : http://127.0.0.1:8765/EMAV_terrain.html (Lancer_EMAV.bat).</p>':''}</div>`}
+    ${VIA_GW||TXI.size?`<div class="card" style="margin-top:12px"><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><div class="grow"><h2 style="margin:0">Textes types</h2><p class="hint" style="margin:4px 0 0">${txAll().filter(x=>TXR.includes(x.z)).length} textes proposés dans les fiches pièce selon la situation, textes de la fiche établissement, corrections d'orthographe${NET.on?' · partagés par tous les postes':''}.</p></div><button class="btn" data-go="#/textes">Ouvrir les textes types</button></div></div>`:''}
+    ${NET.ro?'':(()=>{const IT=RAP?rapItems():[],n=IT.filter(it=>rapState(it)==='todo').length;return`<div class="card" style="margin-top:12px"><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><div class="grow"><h2 style="margin:0">Rapprocher avec les fiches Word</h2><p class="hint" style="margin:4px 0 0">${RAP?(n?`<b>${n}</b> correction${n>1?'s':''} de commentaires à vérifier, établissement par établissement.`:'Toutes les corrections ont été traitées.'):'Lire vos fiches Word (fiches pièces et de synthèse) et reporter dans la base les commentaires corrigés : chaque correction est proposée pièce par pièce, à valider.'}</p></div><button class="btn ${n?'pri':''}" data-go="#/rap">${RAP?'Ouvrir le rapprochement':'Lire des fiches Word'}</button></div></div>`})()}
     ${vs.length&&!NET.ro?(()=>{const n=vs.filter(v=>vStat(v)==='verif').length,nv=vs.filter(v=>vStat(v)==='val').length,nt=vs.filter(v=>vStat(v)==='tr').length;return`<div class="card" style="margin-top:12px;border-color:${n?'var(--warn,#a86a00)':'var(--line)'}"><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><div class="grow"><h2 style="margin:0">Vérification et validation</h2><p class="hint" style="margin:4px 0 0">${n?`<b>${n}</b> visite${n>1?'s':''} à vérifier`:'Aucune visite à vérifier'}${nv?` · ${nv} validée${nv>1?'s':''} à transférer`:''}${nt?` · ${nt} transférée${nt>1?'s':''} à envoyer`:''}</p></div><button class="btn ${n?'pri':''}" data-go="#/verif">Vérifier et valider</button></div></div>`})():''}
     <div class="card" style="margin-top:12px"><h2>Visites</h2>${vs.length?visitFilters(vs):''}${vs.length?`<div class="list" id="hlist">${vs.map(v=>{const rs=roomsOf(v.id),d=rs.filter(r=>r.status==='done').length;
       return`<div class="it" data-go="#/v/${v.id}/plan" data-st="${visitState(v)}" data-yr="${String(v.date||'').slice(0,4)}" data-src="${v.src==='forms'?'forms':'app'}"><div class="grow"><div class="t">${esc(v.etab)}</div><div class="s">${frDate(v.date)} · ${rs.length} pièce${rs.length>1?'s':''} dont ${d} terminée${d>1?'s':''}${v.exported?' · exportée le '+new Date(v.exported).toLocaleDateString('fr-FR'):''}</div></div><span class="badge ${VST[visitState(v)].b}">${VST[visitState(v)].l}</span></div>`}).join('')}</div><p class="hint" id="hcount" style="margin:8px 0 0"></p>`:'<p class="hint">Aucune visite pour l\'instant.</p>'}</div>
@@ -732,17 +779,17 @@ async function importVisit(file){
   const old=MEM.rooms.filter(x=>x.visitId===v.id&&!rs.some(y=>y.id===x.id));for(const r of old)await DB.del('rooms',r.id);
   await DB.put('visits',v);await loadAll();if(NET.on)netSync();toast(`Visite importée : ${rs.length} pièce${rs.length>1?'s':''}, ${k} photo${k>1?'s':''}${miss?` (${miss} photo${miss>1?'s':''} absente${miss>1?'s':''} du fichier)`:''}.`,4000);go('#/v/'+v.id+'/synthese');
 }
-function renderSettings(){
+function renderSettings(){if(!SAVEDIR.loaded){saveDirLoad().then(()=>{if(SAVEDIR.h&&location.hash==='#/set')renderSettings()})}
   const u=user(),logo=LS.get('emav_logo','');
   shell('Réglages','','#/',`<div class="card"><h2>Évaluateur</h2>
     <label class="f">Prénom Nom<input type="text" id="snom" value="${esc(u.nom)}" autocomplete="name"></label>
     <label class="f">Fonction<input type="text" id="sfon" value="${esc(u.fonction)}"></label>
     <label class="f">Adresse email d'envoi des exports<small>destinataire proposé par « Exporter et envoyer par email » (votre adresse professionnelle par exemple)</small><input type="text" inputmode="email" id="smail" value="${esc(LS.get('emav_mail',''))}" autocomplete="email"></label>
     <h3>Logo des fiches</h3><div class="row">${logo?`<img src="${logo}" alt="" style="height:48px">`:''}<label class="btn sm">Choisir une image<input type="file" id="slogo" accept="image/*" hidden></label>${logo?'<button class="btn sm del" id="slogodel">Retirer</button>':''}</div></div>
-    ${verCard()}${netCard()}<div class="card"><h2>Photos de l'historique</h2><p class="hint">Photos des visites importées de la macro (dossier « PHOTO EMAV »). Deux façons de les afficher, au choix :</p>
+    ${saveCard()}${verCard()}${netCard()}<div class="card"><h2>Photos de l'historique</h2><p class="hint">Photos des visites importées de la macro (dossier « PHOTO EMAV »). Deux façons de les afficher, au choix :</p>
       <h3 style="margin:10px 0 4px;font-size:14px">1. Choisir le dossier sur ce poste (le plus simple)</h3><p class="hint" style="margin:0 0 6px">Le navigateur lit directement le dossier. À la session suivante, l'accès est redemandé automatiquement au premier clic : choisissez <b>« Autoriser à chaque visite »</b> pour ne plus avoir à le confirmer (Edge et Chrome récents, surtout avec l'application installée).</p>
       <div class="row"><button class="btn sm pri" id="sphpick">Choisir le dossier PHOTO EMAV</button><input type="file" id="sphinput" webkitdirectory multiple hidden><span class="hint" id="sphlocst"></span></div>
-      ${VIA_GW?`<h3 style="margin:12px 0 4px;font-size:14px">2. Par la passerelle</h3><label class="f">Chemin du dossier<input type="text" id="sphdir" placeholder="dossier PHOTO EMAV"></label><div class="row"><button class="btn sm" id="sphsave">Enregistrer le chemin</button></div>`:''}
+      ${VIA_GW?`<h3 style="margin:12px 0 4px;font-size:14px">2. Par la passerelle</h3><label class="f">Chemin du dossier<input type="text" id="sphdir" placeholder="Z:\…\BDD EMAV\PHOTO EMAV"></label><div class="row"><button class="btn sm" id="sphsave">Enregistrer le chemin</button></div>`:''}
       <div class="hint" id="sphst" style="margin-top:8px"></div></div>
     <div class="card"><h2>Plans</h2><p class="hint">${NET.plans?`${PLANS.index.length} établissements : plans de la base partagée du réseau, mis à jour depuis l'outil CO₂ (onglet 9 Bases > Plans).`:`${PLANS.index.length} établissements et leurs plans sont intégrés à l'appli. Pour une version plus récente, importez le fichier donnees_emav.json (ou plans_qai.json) du dossier QAI_CO2.`}</p><label class="btn sm">Importer donnees_emav.json<input type="file" id="splans" accept=".json,application/json" hidden></label></div>`,
    `<button class="btn pri" id="ssave">Enregistrer</button>`);
@@ -761,7 +808,7 @@ function renderSettings(){
   $('#sphinput').onchange=async e=>{PHDIR.files=[...e.target.files];PHDIR.idx=null;THUMBS.clear();await phDiag()};
   if(VIA_GW&&$('#sphsave'))$('#sphsave').onclick=async()=>{const dir=$('#sphdir').value.trim();try{const q=await fetch('api/emav-photos',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({dir})});const j=await q.json().catch(()=>({}));
     if(q.ok){THUMBS.clear();GWOK.clear();phDiag()}else $('#sphst').textContent='Erreur : '+(j.error||q.status)}catch(e){$('#sphst').textContent='Passerelle injoignable.'}};
-  $('#ssave').onclick=()=>{LS.set('emav_user',{nom:$('#snom').value.trim(),fonction:$('#sfon').value.trim()});LS.set('emav_mail',$('#smail').value.trim());toast('Réglages enregistrés.');go('#/')};
+  bindSaveCard();$('#ssave').onclick=()=>{LS.set('emav_user',{nom:$('#snom').value.trim(),fonction:$('#sfon').value.trim()});LS.set('emav_mail',$('#smail').value.trim());toast('Réglages enregistrés.');go('#/')};
   $('#slogo').onchange=async e=>{const f=e.target.files[0];if(!f)return;LS.set('emav_user',{nom:$('#snom').value.trim(),fonction:$('#sfon').value.trim()});const b=await shrink(f,400,0.9,'image/png');const r=new FileReader();r.onload=()=>{LS.set('emav_logo',r.result);renderSettings()};r.readAsDataURL(b)};
   const d=$('#slogodel');if(d)d.onclick=()=>{LS.set('emav_user',{nom:$('#snom').value.trim(),fonction:$('#sfon').value.trim()});LS.set('emav_logo','');renderSettings()};
   $('#splans').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await importDonnees(JSON.parse(await f.text()));renderSettings()}catch(err){toast('Fichier illisible : '+err.message)}};
@@ -823,7 +870,7 @@ function cmpRoom(p,r){normRoom(p);normRoom(r);const a=roomCalc(p),b=roomCalc(r),
   if(a.T||b.T){add(1,'Ouvrants fonctionnels','Ouvrants fonctionnels',fr(a.f,a.T),fr(b.f,b.T),evoOf(q(a.f,a.T),q(b.f,b.T)));
     add(1,'Ouvrants accessibles et manœuvrables','Accessibles et manœuvrables',fr(Math.min(a.a,a.m),a.T),fr(Math.min(b.a,b.m),b.T),evoOf(q(Math.min(a.a,a.m),a.T),q(Math.min(b.a,b.m),b.T)))}
   if(a.G||b.G)add(1,'Entrées d\'air sur menuiserie en bon état','Entrées d\'air menuiserie',fr(a.Gok,a.G),fr(b.Gok,b.G),a.G&&b.G?evoOf(a.Gok/a.G,b.Gok/b.G):a.G?'down':'up');
-  if(a.B||b.B)add(3,'Bouches et grilles fonctionnelles et propres','Bouches et grilles',fr(a.Bok,a.B),fr(b.Bok,b.B),a.B&&b.B?evoOf(a.Bok/a.B,b.Bok/b.B):a.B?'down':'up');
+  if(a.B||b.B)add(3,'Bouches et grilles fonctionnelles','Bouches et grilles',fr(a.Bok,a.B),fr(b.Bok,b.B),a.B&&b.B?evoOf(a.Bok/a.B,b.Bok/b.B):a.B?'down':'up');
   const mt=x=>x.meca==='Oui'?(x.mecaEtat||'état non renseigné'):x.meca==='Non'?'absente':'–';
   if(p.meca==='Oui'||r.meca==='Oui')add(2,'Ventilation mécanique','Ventilation mécanique',mt(p),mt(r),evoOf(mecaR(p),mecaR(r)));
   const CS={good:'Satisfaisants',mid:'À améliorer',bad:'Insuffisants'},allOk=ok(1)&&ok(3)&&(ok(2)||r.meca!=='Oui');
@@ -848,7 +895,7 @@ function evoEtabPages(v,rs,pill){const E=visitEvo(v,rs);if(!E)return'';const R=E
   const rows=[['Ouvrants fonctionnels',`${pc(a.f,a.T)} (${a.f}/${a.T})`,`${pc(b.f,b.T)} (${b.f}/${b.T})`,evoOf(rt(a.f,a.T),rt(b.f,b.T))],
     ['Ouvrants accessibles et manœuvrables',`${pc(a.am,a.T)} (${a.am}/${a.T})`,`${pc(b.am,b.T)} (${b.am}/${b.T})`,evoOf(rt(a.am,a.T),rt(b.am,b.T))],
     a.G||b.G?['Entrées d\'air sur menuiserie en bon état',`${pc(a.Gok,a.G)} (${a.Gok}/${a.G})`,`${pc(b.Gok,b.G)} (${b.Gok}/${b.G})`,evoOf(rt(a.Gok,a.G),rt(b.Gok,b.G))]:null,
-    a.B||b.B?['Bouches et grilles fonctionnelles et propres',`${pc(a.Bok,a.B)} (${a.Bok}/${a.B})`,`${pc(b.Bok,b.B)} (${b.Bok}/${b.B})`,evoOf(rt(a.Bok,a.B),rt(b.Bok,b.B))]:null,
+    a.B||b.B?['Bouches et grilles fonctionnelles',`${pc(a.Bok,a.B)} (${a.Bok}/${a.B})`,`${pc(b.Bok,b.B)} (${b.Bok}/${b.B})`,evoOf(rt(a.Bok,a.B),rt(b.Bok,b.B))]:null,
     a.mN||b.mN?['Ventilation mécanique en fonctionnement',`${a.mOk} / ${a.mN} pièce${a.mN>1?'s':''}`,`${b.mOk} / ${b.mN} pièce${b.mN>1?'s':''}`,evoOf(rt(a.mOk,a.mN),rt(b.mOk,b.mN))]:null,
     ['Pièces aux moyens d\'aération satisfaisants',`${a.good} / ${N}`,`${b.good} / ${N}`,evoOf(a.good,b.good)],
     ['Pièces aux moyens d\'aération insuffisants',`${a.bad} / ${N}`,`${b.bad} / ${N}`,evoOf(b.bad,a.bad)]].filter(Boolean);
@@ -886,6 +933,547 @@ async function phoneFile(all,st){st('Préparation…');if(NET.on){await netRef()
   const pk={format:'emav-donnees',version:2,app:EMAV_VERSION,at:Date.now(),poste:NET.dir?'base partagée':'',index:PLANS.index,docs:Object.values(PLANS.docs),bdd:BDD,visites:V.map(v=>({...v,ref:undefined})),pieces:P};
   const blob=new Blob([JSON.stringify(pk)],{type:'application/json'}),fn=`donnees_emav_${todayIso()}.json`;
   if(await saveBlob(blob,fn,st))st(`<b>${fn}</b> créé (${mo(blob)}) : ${pk.docs.length} plans, ${BDD.length} établissements, ${V.length} visite${V.length>1?'s':''} (${P.length} pièces, sans photos). À envoyer sur le téléphone par la messagerie de la Ville ou par câble, puis dans EMAV du téléphone : « Importer donnees_emav.json ». Ne jamais le publier en ligne.`)}
+/* ================= rapprochement avec les fiches Word =================
+   Fichier rapprochement_fiches_word.json, préparé à partir du dossier des fiches Word : pour chaque pièce, le texte de la base,
+   celui de la fiche Word et le texte proposé (sans phrase en double avec un autre commentaire de la pièce, sans phrase
+   « tout fonctionne »). Rien n'est appliqué sans validation et chaque modification appliquée peut être annulée.
+   Données internes : le fichier reste sur le poste (IndexedDB), il n'est jamais envoyé en ligne. */
+let RAP=null,RAPT=0;const RQ={vid:null,f:'all',s:'todo',q:''};
+const RPF={mecaCom:'Ventilation mécanique : précisions',comOuv:'Commentaire des ouvrants',comConst:'Commentaires complémentaires',ecom:'Commentaire des entrées d\'air',scom:'Commentaire des sorties d\'air',obs:'Observations',reco:'Recommandations',good:'Bonnes pratiques'};
+const RPK={word:['Fiche Word','done'],'word+':['Fiche Word, doublon retiré','done'],nettoyage:['Doublon ou « tout fonctionne » retiré','draft'],synth:['Fiche de synthèse','none'],ortho:['Orthographe','draft']};
+async function rapLoad(){if(RAP)return RAP;try{const x=await DB.get('photos','__rap__');RAP=x&&x.json||null}catch(e){RAP=null}return RAP}
+function rapSave(now){clearTimeout(RAPT);const go=()=>RAP?DB.put('photos',{id:'__rap__',json:RAP}).catch(e=>toast('Enregistrement impossible : '+e.message)):Promise.resolve();if(now)return go();RAPT=setTimeout(go,600);return Promise.resolve()}
+async function rapImport(file){const d=JSON.parse(await file.text());if(!d||d.format!=='emav-rapprochement'||!Array.isArray(d.pieces))throw new Error('ce n\'est pas un fichier de rapprochement EMAV');
+  return rapSetData(d)}
+
+/* ---- lecture directe des fiches Word (.docx) ----
+   Seul word/document.xml est lu (répertoire du zip lu en fin de fichier, puis la seule entrée utile) : les images ne sont
+   jamais chargées, la lecture reste rapide pour des fiches lourdes. Mêmes règles que la préparation du 19/11. */
+const RW={busy:0,stop:0};
+async function zipEntry(file,name){const sz=file.size,tl=Math.min(sz,66000),tail=new DataView(await file.slice(sz-tl).arrayBuffer());
+  let e=-1;for(let i=tl-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('zip');const cdSize=tail.getUint32(e+12,true),cdOff=tail.getUint32(e+16,true);
+  if(cdOff===0xFFFFFFFF||cdOff+cdSize>sz)throw new Error('zip64');
+  const cd=new DataView(await file.slice(cdOff,cdOff+cdSize).arrayBuffer()),dec=new TextDecoder();
+  for(let p=0;p+46<=cd.byteLength&&cd.getUint32(p,true)===0x02014b50;){
+    const meth=cd.getUint16(p+10,true),cs=cd.getUint32(p+20,true),nl=cd.getUint16(p+28,true),xl=cd.getUint16(p+30,true),kl=cd.getUint16(p+32,true),lo=cd.getUint32(p+42,true);
+    if(dec.decode(new Uint8Array(cd.buffer,p+46,nl))===name){const lh=new DataView(await file.slice(lo,lo+30).arrayBuffer());if(lh.getUint32(0,true)!==0x04034b50)throw new Error('zip');
+      const st=lo+30+lh.getUint16(26,true)+lh.getUint16(28,true),blob=file.slice(st,st+cs);
+      if(meth===0)return blob.text();if(meth!==8)throw new Error('compression');
+      return new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+    p+=46+nl+xl+kl}
+  return null}
+async function docxXml(file){try{return await zipEntry(file,'word/document.xml')}catch(e){if(!window.JSZip)throw e;const z=await JSZip.loadAsync(file),f=z.file('word/document.xml');return f?f.async('string'):null}}
+const WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+function wTxt(el){let s='';const w=n=>{for(const c of n.children){const l=c.localName;if(l==='t')s+=c.textContent;else if(l==='tab')s+='\t';else if(l==='br'||l==='cr')s+='\n';else if(l!=='pPr'&&l!=='rPr'&&l!=='delText')w(c)}};w(el);return s}
+function docxRows(xml){const d=new DOMParser().parseFromString(xml,'application/xml'),b=d.getElementsByTagNameNS(WNS,'body')[0],rows=[];if(!b)return rows;
+  for(const el of b.children)if(el.localName==='tbl')for(const tr of el.getElementsByTagNameNS(WNS,'tr'))rows.push([...tr.children].filter(c=>c.localName==='tc').map(tc=>[...tc.getElementsByTagNameNS(WNS,'p')].map(wTxt).join('\n')));
+  return rows}
+/* outils texte (portage de reconcile.py) */
+const wcl=x=>String(x||'').replace(/\r/g,'').replace(/[ \t ]+/g,' ').trim();
+const wtidy=x=>String(x||'').replace(/\r/g,'\n').replace(/[ \t ]+/g,' ').trim();
+const wapo=x=>x.replace(/[’‘`]/g,"'").replace(/ /g,' ').replace(/œ/g,'oe').replace(/Œ/g,'OE');
+const wlab=x=>plain(wapo(wcl(x).replace(/\n/g,' ')));
+function wSents(t){t=wtidy(t);const LL=[],out=[];
+  for(let line of t.split(/\n+/)){line=line.trim();if(!line)continue;if(LL.length&&(/^[a-zà-ÿ]/.test(line)||/[,:;]$/.test(LL[LL.length-1])))LL[LL.length-1]+=' '+line;else LL.push(line)}
+  for(const line of LL)for(let p of line.split(/(?<=[.!?;])\s+(?=[A-ZÀ-Ý0-9«"(-])|(?<=[a-zé]\.)(?=[A-ZÀ-Ý])|(?<=[a-zé]\.)(?=\d+ [a-zA-Z])/)){p=p.replace(/^[ \-–•\t]+|[ \-–•\t]+$/g,'');if(p.replace(/^[. ]+|[. ]+$/g,''))out.push(p)}
+  return out}
+const WNUM={un:'1',une:'1',deux:'2',trois:'3',quatre:'4',cinq:'5',six:'6',sept:'7',huit:'8',neuf:'9',dix:'10'};
+const WSTOP=new Set('le la les l un une des de du d et a au aux en est sont ce cette ces qui que par pour sur dans il elle se sa son leur leurs y ne pas'.split(' '));
+const wToks=x=>(plain(wapo(wtidy(x))).match(/[a-z0-9]+/g)||[]).map(w=>WNUM[w]||w);
+const wKey=x=>wToks(x).join(' ');
+const wStems=x=>new Set(wToks(x).filter(w=>!WSTOP.has(w)).map(w=>w.slice(0,6)));
+function wRatio(a,b){if(!a.length&&!b.length)return 1;const M=(a0,a1,b0,b1)=>{if(a0>=a1||b0>=b1)return 0;let bi=0,bj=0,bk=0,prev=new Uint16Array(b1-b0+1);
+    for(let i=a0;i<a1;i++){const cur=new Uint16Array(b1-b0+1);for(let j=b0;j<b1;j++)if(a[i]===b[j]){const k=cur[j-b0+1]=prev[j-b0]+1;if(k>bk){bk=k;bi=i-k+1;bj=j-k+1}}prev=cur}
+    return bk?bk+M(a0,bi,b0,bj)+M(bi+bk,a1,bj+bk,b1):0};
+  return 2*M(0,a.length,0,b.length)/(a.length+b.length)}
+function wNear(a,b){const ka=wKey(a),kb=wKey(b);if(!ka||!kb)return false;if(ka===kb||wRatio(ka,kb)>=.82)return true;
+  const A=wStems(a),B=wStems(b);if(A.size>=2&&B.size>=2){let i=0;for(const x of A)if(B.has(x))i++;if(i/(A.size+B.size-i)>=.75)return true}return false}
+function wWithin(a,b){const A=wStems(a),B=wStems(b);if(A.size<2)return false;for(const x of A)if(!B.has(x))return false;return true}
+const WOKW="(accessibles?|fonctionn(?:el|els|elle|elles|e|ent)|fonctionnel(?:le)?s?|manoeuvrables?|operationnel(?:le)?s?|en bon etat|ouvrables?)";
+const WOKRE=new RegExp("^(?:(?:l ensemble|la totalite|l integralite) des|tous les|toutes les|l unique|le seul|la seule|les|la|le|l|chaque)\\s+(?:\\w+\\s+){0,3}?(?:ouvrants?|fenetres?|portes?(?: fenetres?)?|soufflets?|oscillo battants?|menuiseries?|baies?|entrees? d air|sorties? d air|bouches?|grilles?|vmc|ventilations?|systemes?)(?:\\s+\\w+){0,3}?\\s+(?:est|sont)\\s+(?:bien\\s+|tous\\s+|toutes\\s+)?"+WOKW+"(?:\\s*(?:,|et)\\s*"+WOKW+")*$");
+const WOKG=/^(?:ras|r a s|rien a signaler|neant|aucun(?:e)? (?:probleme|remarque|anomalie|dysfonctionnement)(?: (?:constate|particulier|a signaler))?|pas de (?:probleme|remarque|commentaire)(?: particulier)?|tout (?:est|fonctionne)(?: (?:ok|correctement|fonctionnel|bien))?|fonctionne correctement|bon etat|ok|non|aucun|aucune|-+)$/;
+const WNEG=/\b(sauf|exception|excepte|hormis|mais|toutefois|cependant|neanmoins|non|pas|hors|hs|difficile|difficilement|inaccessible|probleme|bloque|condamne|casse|odeur|seul|seule|seules|seuls|partiellement|sans)\b/;
+function wIsOk(x){const k=(plain(wapo(wtidy(x))).match(/[a-z0-9]+/g)||[]).join(' ');if(WOKG.test(k))return true;if(WNEG.test(k))return false;return WOKRE.test(k)}
+const WOUV=/\b(ouvrants?|fenetres?|portes?|soufflets?|oscillo|battants?|basculant|bascule|basculantes?|poignees?|manivelles?|menuiseries?|vitres?|stores?|volets?|appuis?|vasistas|chassis|baies?|velux|coulissant)/;
+const wAboutOuv=x=>WOUV.test(plain(wapo(wtidy(x))));
+const wJoin=L=>L.map(x=>{x=x.trim();if(x&&!'.!?;)'.includes(x[x.length-1]))x+='.';return x?x[0].toUpperCase()+x.slice(1):x}).join(' ');
+function wCut(L,ok){const r=[];for(const x of L){if((!ok&&wIsOk(x))||r.some(y=>wNear(x,y)||wWithin(x,y)))continue;r.push(x)}return r}
+const wSame=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+/* propositions pour une pièce (w = fiche Word lue, ou null pour le seul nettoyage des doublons) */
+function wRoomProps(r,w){const bO=wtidy(r.comOuv),bC=wtidy(r.comConst),bE=wtidy(r.entree&&r.entree.com),bS=wtidy(r.sortie&&r.sortie.com);
+  const wO=w?wtidy(w.comOuv):'',wC=w?wtidy(w.comComp):'',kind={},why=new Map(),sO=wSents(wO);
+  const useO=!!(w&&sO.length&&!sO.every(wIsOk));let O=wCut(useO?sO:wSents(bO),true);kind.comOuv=useO?'word':'base';
+  const useC=!!(w&&wCut(wSents(wC)).length);let C=wCut(useC?wSents(wC):wSents(bC));kind.comConst=useC?'word':'base';
+  const C2=[];
+  for(const c of C){let keep=true;
+    for(const o of O.slice()){
+      if(wWithin(c,o)&&!wWithin(o,c)){keep=false;why.set(c,o);break}
+      if(wNear(c,o)||(wWithin(c,o)&&wWithin(o,c))){if(wAboutOuv(c)||O.length===1){keep=false;why.set(c,o);break}O=O.filter(x=>x!==o);why.set(o,c);break}
+      if(wWithin(o,c)&&!wAboutOuv(c)&&O.length>1){O=O.filter(x=>x!==o);why.set(o,c);break}}
+    if(keep)C2.push(c)}
+  C=C2;const fin=O.concat(C);
+  const bouche=tx=>{const L0=wSents(tx);let L=[];for(const x of L0){if(wIsOk(x)){why.set(x,'« tout fonctionne »');continue}const y=fin.find(y=>wNear(x,y)||wWithin(x,y));if(y){why.set(x,y);continue}L.push(x)}
+    if(L.length&&L.length<L0.length&&L.every(x=>wToks(x).length<5)){for(const x of L)why.set(x,'reste d\'une phrase retirée');L=[]}return L};
+  const E=bouche(bE),S=bouche(bS);
+  const prop={comOuv:wSame(O,wSents(bO))?bO:wJoin(O),comConst:wSame(C,wSents(bC))?bC:wJoin(C),ecom:wSame(E,wSents(bE))?bE:wJoin(E),scom:wSame(S,wSents(bS))?bS:wJoin(S)};
+  const base={comOuv:bO,comConst:bC,ecom:bE,scom:bS},word={comOuv:wO,comConst:wC},ch={};
+  for(const f in prop){if(wKey(prop[f])===wKey(base[f]))continue;let k=kind[f]||'nettoyage';
+    if(k==='word'&&wKey(prop[f])!==wKey(wJoin(wCut(wSents(word[f]),f==='comOuv'))))k='word+';if(k==='base')k='nettoyage';
+    ch[f]={base:base[f],word:word[f]||'',prop:prop[f],k,why:wSents(base[f]).concat(wSents(word[f]||'')).filter(x=>why.has(x)).map(x=>[x,why.get(x)])}}
+  return ch}
+/* lecture d'une fiche : pièce ou synthèse */
+const WLAB=[['etab',"nom de l'etablissement"],['type',"type d'etablissement"],['salle','salle investiguee'],['niveau','niveau :'],['comOuv','commentaires :'],['comComp','commentaires complementaires']];
+function wordRoom(rows,fn){if(!rows.some(r=>r.length&&wlab(r[0]).startsWith('salle investiguee')))return null;const d={fn};
+  for(const r of rows){if(!r.length)continue;const l=wlab(r[0]);
+    for(const[k,p]of WLAB){if(k in d||!l.startsWith(p))continue;const v=r.slice(1).map(wcl);
+      if(k==='type'){d.type=v[0]||'';d.date=v[2]||''}else if(k==='salle'){d.salle=v[0]||'';d.astech=v[2]||''}else d[k]=v[0]||''}}
+  return d}
+function wBul(tx,intro){let L=wtidy(tx).split('\n').map(x=>x.trim()).filter(Boolean);if(L.length&&plain(L[0]).startsWith(intro))L=L.slice(1);const o=[];let cur='';
+  for(const x of L){if(/^[-–•]\s*/.test(x)){if(cur)o.push(cur);cur=x.replace(/^[-–•]\s*/,'')}else cur=cur?(cur+' '+x).trim():x}if(cur)o.push(cur);return o.map(x=>'- '+x).join('\n')}
+function wordSynth(rows,fn){const i=rows.findIndex(r=>r.length&&/OBSERVATIONS ET RECOMMANDATIONS/.test(r[0]));if(i<0)return null;const d={fn};
+  for(const r of rows){if(!r.length)continue;const c0=wcl(r[0]),p0=wlab(c0);
+    if(p0.startsWith("nom de l'etablissement")&&!('etab' in d))d.etab=c0.includes(':')?wcl(c0.slice(c0.indexOf(':')+1)):'';
+    if(p0.startsWith("type d'etablissement")&&!('date' in d)&&r.length>1)d.date=r[1].includes(':')?wcl(r[1].slice(r[1].indexOf(':')+1)):''}
+  const rest=rows.slice(i+1).filter(x=>x.length&&wcl(x[0])).map(x=>wcl(x[0])),isR=x=>plain(x).startsWith('sur la base'),isG=x=>plain(x).startsWith('pour faciliter');
+  const ob=rest.filter(x=>!isR(x)&&!isG(x)),rr=rest.find(isR),gg=rest.find(isG);
+  d.obs=ob.length?wtidy(ob[0]).split('\n').map(x=>x.trim()).filter(Boolean).join(' '):'';d.reco=rr?wBul(rr,'sur la base'):'';d.good=gg?wBul(gg,'pour faciliter'):'';return d}
+/* rattachement à la base et propositions */
+const wnd=x=>{const m=String(x||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`:''};
+const wne=x=>(plain(x).replace(/\b(ecole|elementaire|maternelle|creche|primaire|groupe scolaire|restaurant scolaire|multi accueil|de|du|la|le|les|des)\b/g,' ').match(/[a-z0-9]+/g)||[]).join(' ');
+const wna=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9.]/g,'');
+const wnn=x=>(plain(x).match(/[a-z0-9]+/g)||[]).join(' ');
+function wSim(a,b){a=wnn(a);b=wnn(b);if(!a||!b)return 0;if(a===b)return 1;let r=wRatio(a,b);if((a.match(/\d+/g)||[]).join()!==(b.match(/\d+/g)||[]).join())r-=.25;return r}
+const wLcode=x=>{const m=String(x||'').match(/L\d{3}(?:\.\d)?/g);return m?m[m.length-1]:''};
+function wordToRap(fiches,nbFiles,bad){const VS=MEM.visits,VM=new Map(),vCache=new Map(),pieces=[],synth=[],non=[],visites={},covered=new Set();let rat=0,ident=0;
+  const vinfo=v=>{visites[v.id]={etab:v.etab||'',date:String(v.date||'').slice(0,10),sc:v.sc||''}};
+  const rooms=fiches.filter(x=>x.room).map(x=>x.room),syns=fiches.filter(x=>x.syn).map(x=>x.syn);
+  for(const w of rooms){const d=wnd(w.date),ck=w.etab+'|'+d+'|'+wna(w.astech).slice(0,8);let best=vCache.get(ck);
+    if(best===undefined){best=null;const wa=wna(w.astech).slice(0,8);
+      for(const v of VS){let sc=wRatio(wne(w.etab),wne(v.etab))*.8+wRatio(plain(w.etab),plain(v.etab))*.4;const vd=String(v.date||'').slice(0,10);
+        if(d&&vd===d)sc+=1;else if(d&&vd.slice(0,4)===d.slice(0,4))sc+=.3;if(wa&&roomsOf(v.id).some(r=>wna(r.astech).slice(0,8)===wa))sc+=.3;if(!best||sc>best[0])best=[sc,v]}
+      if(best&&best[0]<1.2)best=null;vCache.set(ck,best)}
+    if(!best){non.push(w.fn);continue}(VM.get(best[1].id)||VM.set(best[1].id,[]).get(best[1].id)).push(w)}
+  for(const[vid,ws]of VM){const ps=roomsOf(vid),C=[];
+    ws.forEach((w,i)=>{const segs=w.fn.replace(/\.docx?$/i,'').split(' - ').map(x=>x.trim());
+      for(const p of ps){const ns=Math.max(wSim(w.salle,p.salle),...segs.map(x=>wSim(x,p.salle)),0),a=wna(w.astech)&&wna(w.astech)===wna(p.astech)?1:0,l=wLcode(w.fn)&&wLcode(w.fn)===wLcode(p.astech)?1:0;C.push([ns+.4*a+.3*l,i,p])}});
+    C.sort((x,y)=>y[0]-x[0]);const ui=new Set(),up=new Set(),asg=new Map();
+    for(const[sc,i,p]of C){if(ui.has(i)||up.has(p.id)||sc<.7)continue;ui.add(i);up.add(p.id);asg.set(i,p)}
+    ws.forEach((w,i)=>{const r=asg.get(i);if(!r){non.push(w.fn);return}rat++;covered.add(r.id);const ch=wRoomProps(r,w);
+      if(!Object.keys(ch).length){ident++;return}const v=VS.find(x=>x.id===vid);vinfo(v);
+      const e={rid:r.id,vid,astech:r.astech||'',salle:r.salle||'',niveau:r.niveau||'',fn:w.fn,ch};if(wna(w.astech)!==wna(r.astech))e.wastech=w.astech||'';if(wcl(w.salle)!==wcl(r.salle))e.wsalle=w.salle||'';pieces.push(e)})}
+  let net=0;for(const r of MEM.rooms){if(covered.has(r.id))continue;const ch=wRoomProps(r,null);if(!Object.keys(ch).length)continue;const v=VS.find(x=>x.id===r.visitId);if(!v)continue;vinfo(v);net++;
+    pieces.push({rid:r.id,vid:v.id,astech:r.astech||'',salle:r.salle||'',niveau:r.niveau||'',fn:'',ch})}
+  for(const x of syns){const d=wnd(x.date);let best=null;for(const v of VS){const sc=wRatio(plain(x.etab||''),plain(v.etab))+(d&&String(v.date||'').slice(0,10)===d?1:0);if(!best||sc>best[0])best=[sc,v]}
+    if(!best||best[0]<1.4){non.push(x.fn);continue}const v=best[1],at=autoTexts(v,roomsOf(v.id)),o={vid:v.id,fn:x.fn};let n=0;
+    for(const f of['obs','reco','good'])if(x[f]&&rapN(x[f])!==rapN(v[f]!=null?v[f]:at[f])){o[f]=x[f];n++}
+    if(n){vinfo(v);synth.push(o)}}
+  return{format:'emav-rapprochement',version:1,src:'word',at:Date.now(),source:'Fiches Word lues dans EMAV',
+    stats:{fichiersWord:nbFiles,fichesPieces:rooms.length,syntheses:syns.length,rattachees:rat,identiques:ident,piecesWord:pieces.length-net,piecesNettoyage:net,synthAProposer:synth.length},
+    nonRattachees:non,illisibles:bad,visites,pieces,synth}}
+async function rapReadWord(files){if(RW.busy||NET.ro)return;files=[...files].filter(f=>/\.docx?$/i.test(f.name)&&!/^~\$/.test(f.name));if(!files.length){toast('Aucune fiche Word (.docx) dans la sélection.');return}
+  RW.busy=1;RW.stop=0;const B=$('#rpbody'),fiches=[],bad=[];let done=0;const t0=Date.now();
+  const prog=()=>{if(B)B.innerHTML=`<div class="card"><h2>Lecture des fiches Word</h2><p class="hint" style="margin:0 0 8px">${done} / ${files.length} fichiers lus (texte seulement, sans les images)…</p><progress max="${files.length}" value="${done}" style="width:100%"></progress><div class="row" style="margin-top:10px"><button class="btn sm" id="rwstop">Arrêter</button></div></div>`;const b=$('#rwstop');if(b)b.onclick=()=>{RW.stop=1}};
+  prog();let q=0;
+  const work=async()=>{while(q<files.length&&!RW.stop){const f=files[q++];
+    try{if(/\.doc$/i.test(f.name))throw new Error('ancien format .doc');const x=await docxXml(f);if(!x)throw new Error('pas de texte');const rows=docxRows(x),room=wordRoom(rows,f.name),syn=room?null:wordSynth(rows,f.name);
+      if(room||syn)fiches.push({room,syn});else bad.push([f.name,'ni fiche pièce ni fiche de synthèse'])}catch(e){bad.push([f.name,e.message||String(e)])}
+    done++;if(done%5===0||done===files.length)prog()}};
+  try{await Promise.all([work(),work(),work(),work()]);
+    if(RW.stop&&done<files.length)toast(`Lecture arrêtée : ${done} fichiers lus sur ${files.length}.`,4000);
+    const d=wordToRap(fiches,done,bad);d.lu=Date.now()-t0;await rapSetData(d);RQ.vid=null;RQ.s='todo';
+    const n=rapItems().filter(it=>rapState(it)==='todo').length;toast(`${done} fichiers lus : ${n} correction${n>1?'s':''} à vérifier.`,5000)}
+  catch(e){toast('Lecture impossible : '+(e.message||e),6000)}
+  finally{RW.busy=0;drawRap()}}
+/* nouveau jeu de propositions : on garde l'état (appliqué, ignoré) et ce qui a déjà été appliqué, pour pouvoir l'annuler */
+async function rapSetData(d){const o=await rapLoad(),same=o&&o.at===d.at;d.st=Object.assign({},o&&o.st||{});d.ed=same?o.ed||{}:{};d.ck=same?o.ck||{}:{};
+  if(o&&!same){const P=new Map(d.pieces.map(p=>[p.rid,p]));
+    for(const p of o.pieces||[])for(const f in p.ch){const st=d.st[p.rid+'|'+f];if(!st||st.s!=='done')continue;let n=P.get(p.rid);if(!n){n=Object.assign({},p,{ch:{}});P.set(p.rid,n);d.pieces.push(n)}if(!n.ch[f])n.ch[f]=p.ch[f]}
+    const S=new Map((d.synth||[]).map(x=>[x.vid,x]));
+    for(const x of o.synth||[])for(const f of['obs','reco','good']){const st=d.st['v:'+x.vid+'|'+f];if(!st||st.s!=='done'||!x[f])continue;let n=S.get(x.vid);if(!n){n={vid:x.vid,fn:x.fn};S.set(x.vid,n);(d.synth=d.synth||[]).push(n)}if(!n[f])n[f]=x[f]}
+    d.visites=Object.assign({},o.visites||{},d.visites||{})}
+  if(o&&!same){const OP=new Map();for(const p of o.pieces||[])for(const f in p.ch)OP.set(p.rid+'|'+f,p.ch[f].prop);for(const x of o.synth||[])for(const f of['obs','reco','good'])if(x[f])OP.set('v:'+x.vid+'|'+f,x[f]);
+    const NP=new Map();for(const p of d.pieces)for(const f in p.ch)NP.set(p.rid+'|'+f,p.ch[f].prop);for(const x of d.synth||[])for(const f of['obs','reco','good'])if(x[f])NP.set('v:'+x.vid+'|'+f,x[f]);
+    for(const k in d.st){const st=d.st[k];if(!NP.has(k))continue;const np=rapN(NP.get(k));   /* nouvelle proposition différente : de nouveau à traiter */
+      if(st.s==='done'&&rapN(st.val)!==np)delete d.st[k];else if(st.s==='skip'&&OP.has(k)&&rapN(OP.get(k))!==np)delete d.st[k]}}
+  RAP=d;await rapSave(true);return d}
+function rapItems(){const L=[];if(!RAP)return L;
+  for(const p of RAP.pieces)for(const f in p.ch)L.push({key:p.rid+'|'+f,t:'room',p,f,c:p.ch[f],vid:p.vid});
+  for(const x of RAP.synth||[])for(const f of['obs','reco','good'])if(x[f])L.push({key:'v:'+x.vid+'|'+f,t:'synth',x,f,c:{base:'',word:x[f],prop:x[f],k:'synth',why:[]},vid:x.vid});
+  return L}
+function rapVisit(vid){const v=MEM.visits.find(x=>x.id===vid);if(v)return v;const i=RAP&&RAP.visites&&RAP.visites[vid];if(!i)return null;const e=plain(i.etab||'').trim();
+  return MEM.visits.find(x=>plain(x.etab||'').trim()===e&&String(x.date||'').slice(0,10)===i.date)||null}
+function rapRoom(p){const r=MEM.rooms.find(x=>x.id===p.rid);if(r)return r;const v=rapVisit(p.vid);if(!v)return null;const rs=roomsOf(v.id),a=String(p.astech||'').toUpperCase(),n=plain(p.salle||'').trim();
+  return rs.find(x=>a&&String(x.astech||'').toUpperCase()===a&&plain(x.salle||'').trim()===n)||rs.find(x=>a&&String(x.astech||'').toUpperCase()===a)||rs.find(x=>plain(x.salle||'').trim()===n)||null}
+const rapGet=(r,f)=>f==='ecom'?(r.entree&&r.entree.com)||'':f==='scom'?(r.sortie&&r.sortie.com)||'':r[f]||'';
+function rapSet(r,f,val){if(f==='ecom'){r.entree=r.entree||{};r.entree.com=val}else if(f==='scom'){r.sortie=r.sortie||{};r.sortie.com=val}else r[f]=val}
+const rapN=x=>plain(String(x||'')).replace(/[^a-z0-9]+/g,' ').trim();
+const rapState=it=>(RAP.st[it.key]||{}).s||'todo';
+const RAPAUTO=new Map();
+function rapLive(it){if(it.t==='room'){const r=rapRoom(it.p);return r?{r,cur:rapGet(r,it.f)}:null}
+  const v=rapVisit(it.vid);if(!v)return null;const auto=v[it.f]==null;let cur=v[it.f];
+  if(auto){const k=v.id+'|'+(v.updated||0);if(!RAPAUTO.has(k))RAPAUTO.set(k,autoTexts(v,roomsOf(v.id)));cur=RAPAUTO.get(k)[it.f]}return{v,cur,auto}}
+const rapChanged=(it,lv)=>it.t==='room'&&lv&&rapN(lv.cur)!==rapN(it.c.base);
+function rapChecked(it,lv){if(it.key in RAP.ck)return RAP.ck[it.key];if(it.t==='synth')return false;if(lv===undefined)lv=rapLive(it);return!!lv&&!rapChanged(it,lv)}
+const rapVal=it=>it.key in RAP.ed?RAP.ed[it.key]:it.c.prop;
+const rapFok=it=>RQ.f==='all'||(RQ.f==='word'&&/^word/.test(it.c.k))||(RQ.f==='net'&&it.c.k==='nettoyage')||(RQ.f==='synth'&&it.t==='synth')||(RQ.f==='ortho'&&it.c.k==='ortho');
+const rapSok=it=>RQ.s==='all'||rapState(it)===RQ.s;
+function rapDiff(a,b){a=String(a||'');b=String(b||'');if(a===b)return a?esc(a):'<span class="hint">(vide)</span>';
+  const tk=x=>x.match(/\s*(?:[^\s.,;:!?…()«»"]+|[.,;:!?…()«»"])/g)||[],A=tk(a),B=tk(b),n=A.length,m=B.length,eq=(x,y)=>x.trim()===y.trim();
+  if(!n)return`<ins>${esc(b)}</ins>`;if(!m)return`<del>${esc(a)}</del>`;if(n*m>400000)return`<del>${esc(a)}</del> <ins>${esc(b)}</ins>`;
+  const T=[];for(let i=0;i<=n;i++)T.push(new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i][j]=eq(A[i],B[j])?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  const o=[],push=(k,w)=>{const l=o[o.length-1];if(l&&l.k===k)l.w+=w;else o.push({k,w})};let i=0,j=0;
+  while(i<n&&j<m){if(eq(A[i],B[j])){push('=',B[j]);i++;j++}else if(T[i+1][j]>=T[i][j+1])push('-',A[i++]);else push('+',B[j++])}
+  while(i<n)push('-',A[i++]);while(j<m)push('+',B[j++]);
+  return o.map(x=>{if(x.k==='=')return esc(x.w);const sp=x.w.match(/^\s*/)[0],tx=x.w.slice(sp.length);return esc(sp)+(x.k==='-'?`<del>${esc(tx)}</del>`:`<ins>${esc(tx)}</ins>`)}).join('')}
+function rapRows(t){return Math.min(10,Math.max(2,String(t).split('\n').reduce((a,l)=>a+Math.ceil((l.length||1)/95),0)))}
+function rapField(it){const lv=rapLive(it),s=rapState(it),st=RAP.st[it.key]||{},K=RPK[it.c.k]||RPK.word,val=rapVal(it),ch=rapChanged(it,lv),cur=lv?lv.cur:it.c.base;
+  let h=`<div class="rpf" data-key="${esc(it.key)}" data-s="${s}"><div class="rpfh">`;
+  h+=s==='todo'?`<label class="rpck"><input type="checkbox" data-rck ${rapChecked(it,lv)?'checked':''} ${lv&&!NET.ro?'':'disabled'}><b>${RPF[it.f]}</b></label>`:`<b>${RPF[it.f]}</b>`;
+  h+=`<span class="badge ${K[1]}">${K[0]}</span>`;
+  if(s==='done')h+=`<span class="badge done">Appliqué le ${new Date(st.at).toLocaleDateString('fr-FR')}</span>`;else if(s==='skip')h+='<span class="badge none">Ignoré</span>';
+  h+='<span class="grow"></span>';
+  if(!NET.ro&&lv)h+=s==='todo'?'<button class="btn sm ghost" data-rskip>Ignorer</button>':s==='skip'?'<button class="btn sm ghost" data-rback>Reprendre</button>':'<button class="btn sm ghost" data-rundo>Annuler</button>';
+  h+='</div>';
+  if(!lv)h+=`<p class="dkwarn" style="margin:4px 0">${it.t==='room'?'Pièce':'Visite'} introuvable dans la base de ce poste.</p>`;
+  if(ch&&s==='todo')h+='<p class="dkwarn" style="margin:4px 0">Ce texte a été modifié dans EMAV après la préparation du fichier : vérifiez avant d\'appliquer.</p>';
+  if(s==='done')h+=`<div class="rpdiff">${rapDiff(st.old,st.val)}</div>`;
+  else{h+=`<div class="rpdiff" data-rdiff>${rapDiff(cur,val)}</div>`;
+    if(it.t==='synth'&&lv&&lv.auto&&s==='todo')h+='<p class="hint" style="margin:2px 0 6px">Barré : le texte automatique actuel de la fiche établissement. En appliquant, le texte de la fiche de synthèse le remplace (« Rétablir les textes automatiques » reste possible dans la fiche).</p>';
+    if(s==='todo')h+=`<textarea class="rpta" data-rta rows="${rapRows(val)}" aria-label="Texte proposé : ${esc(RPF[it.f])}" ${NET.ro||!lv?'readonly':''}>${esc(val)}</textarea>`}
+  const why=(it.c.why||[]).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i),wd=it.t==='room'&&it.c.word&&rapN(it.c.word)!==rapN(val);
+  if(wd||why.length)h+=`<details class="rpdet"><summary>${wd?'Texte de la fiche Word':''}${wd&&why.length?' et ':''}${why.length?(wd?'phrases retirées':'Phrases retirées')+' ('+why.length+')':''}</summary>${wd?`<p style="margin:4px 0"><b>Fiche Word :</b> ${esc(it.c.word)}</p>`:''}${why.length?`<ul>${why.map(([a,b])=>`<li>« ${esc(a)} » : ${b==='« tout fonctionne »'?'phrase « tout fonctionne »':b==='reste d\'une phrase retirée'?'reste d\'une phrase retirée':'déjà dans « '+esc(b)+' »'}</li>`).join('')}</ul>`:''}</details>`;
+  return h+'</div>'}
+function rapRoomCard(p,L){const r=rapRoom(p);
+  return`<div class="card rproom"><div class="rpfh"><h3 style="margin:0">${esc(p.salle||'Pièce')}</h3><span class="dkcode">${esc(p.astech||'—')}</span><span class="hint">${esc(p.niveau||'')}</span><span class="grow"></span>${r?`<button class="btn sm ghost" data-go="#/d/${r.visitId}/${r.id}">Voir la pièce</button>`:''}</div>
+    <div class="hint rpfn">${p.fn?`Fiche Word : ${esc(p.fn)}${p.wastech?` · n° ASTECH écrit dans la fiche : ${esc(p.wastech)}`:''}${p.wsalle?` · nom dans la fiche : ${esc(p.wsalle)}`:''}`:'Pas de fiche Word pour cette pièce : nettoyage des doublons de la base.'}</div>${L.map(rapField).join('')}</div>`}
+async function renderRap(){await rapLoad();ST.view='rap';ST.fromRap=1;
+  $('#app').innerHTML=`<div class="dkwrap"><div class="apptop dktop"><button class="btn sm back" data-go="#/" aria-label="Retour">←</button><div class="grow"><h1>Rapprochement avec les fiches Word</h1><div class="sub" id="rpsub"></div></div>${NET.ro?'':'<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end"><label class="btn sm pri">Lire des fiches Word…<input type="file" id="rpdocx" accept=".docx,.doc" multiple hidden></label><label class="btn sm">Lire un dossier…<input type="file" id="rpdir" webkitdirectory multiple hidden></label><label class="btn sm ghost" title="Fichier de rapprochement préparé à part">Fichier .json…<input type="file" id="rpfile" accept=".json,application/json" hidden></label></div>'}</div><div id="rpbody"></div><nav class="bar"><div class="barin" id="rpbar"></div></nav></div>`;
+  const f=$('#rpfile');if(f)f.onchange=async e=>{const x=e.target.files[0];e.target.value='';if(!x)return;try{await rapImport(x);RQ.vid=null;toast('Fichier de rapprochement chargé.');drawRap()}catch(err){toast('Fichier illisible : '+err.message,5000)}};
+  for(const id of['rpdocx','rpdir']){const x=$('#'+id);if(x)x.onchange=e=>{const L=[...e.target.files];e.target.value='';rapReadWord(L)}}
+  bindRap();drawRap()}
+function rapVisList(IT){const by=new Map();for(const it of IT)(by.get(it.vid)||by.set(it.vid,[]).get(it.vid)).push(it);const q=plain(RQ.q||'').trim();
+  return[...by.entries()].map(([vid,L])=>({vid,i:RAP.visites[vid]||{},L,sh:L.filter(it=>rapFok(it)&&rapSok(it))})).filter(x=>x.sh.length&&(!q||plain(x.i.etab||'').includes(q))).sort((a,b)=>String(a.i.etab||'').localeCompare(String(b.i.etab||''),'fr')||String(a.i.date).localeCompare(String(b.i.date)))}
+function drawRap(){const B=$('#rpbody');if(!B)return;{const nb=$('#rpbar');if(nb)nb.closest('.bar').hidden=!RAP}
+  if(!RAP){$('#rpsub').textContent='';B.innerHTML=`<div class="card"><h2>Lire vos fiches Word</h2><p class="hint" style="margin:0">Choisissez des fiches pièces et des fiches de synthèse (.docx) avec « Lire des fiches Word… », ou tout le dossier avec « Lire un dossier… », ou glissez-les ici. Seul le texte est lu, pas les images : la lecture reste rapide même pour des fichiers lourds. Chaque correction de commentaire est ensuite proposée pièce par pièce ; rien n'est appliqué sans votre validation.</p></div>`;$('#rpbar').innerHTML='';return}
+  const IT=rapItems(),cnt={todo:0,done:0,skip:0};for(const it of IT)cnt[rapState(it)]++;
+  const V=rapVisList(IT);if(!V.some(x=>x.vid===RQ.vid))RQ.vid=V[0]?V[0].vid:null;const cv=V.find(x=>x.vid===RQ.vid);
+  const S=RAP.stats||{};$('#rpsub').textContent=`${RAP.src==='word'?'Fiches Word lues le':RAP.src==='ortho'?'Corrections d\'orthographe proposées le':'Fichier préparé le'} ${new Date(RAP.at).toLocaleDateString('fr-FR')}${RAP.src!=='json'&&RAP.src?' à '+new Date(RAP.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}${S.fichesPieces!=null?` · ${S.fichesPieces} fiche${S.fichesPieces>1?'s':''} pièce${S.fichesPieces>1?'s':''} et ${S.syntheses} fiche${S.syntheses>1?'s':''} de synthèse lues, ${S.identiques} pièce${S.identiques>1?'s':''} déjà identique${S.identiques>1?'s':''} à la base`:''}`;
+  const NR=RAP.nonRattachees||[],IL=RAP.illisibles||[];
+  const nF=k=>IT.filter(it=>(k==='all'||(k==='word'&&/^word/.test(it.c.k))||(k==='net'&&it.c.k==='nettoyage')||(k==='synth'&&it.t==='synth')||(k==='ortho'&&it.c.k==='ortho'))&&rapSok(it)).length;
+  const chip=(g,v,l,n)=>`<button class="chip" data-rq="${g}" data-v="${v}" aria-pressed="${RQ[g]===v}">${l}${n!=null?` <small>${n}</small>`:''}</button>`;
+  let h=`<div class="card"><div class="rpfh" style="align-items:flex-start"><div class="grow" style="min-width:260px"><b>${cnt.todo}</b> modification${cnt.todo>1?'s':''} à traiter · ${cnt.done} appliquée${cnt.done>1?'s':''} · ${cnt.skip} ignorée${cnt.skip>1?'s':''}
+      <p class="hint" style="margin:4px 0 0">Le texte proposé reprend celui de la fiche Word, sans phrase répétée dans un autre commentaire de la pièce ni phrase « tout fonctionne ». Modifiez-le si besoin, puis appliquez. Les fiches de synthèse remplacent le texte automatique de la fiche établissement : elles ne sont pas cochées d'office.</p></div>
+      <input type="search" id="rpq" placeholder="Établissement…" value="${esc(RQ.q)}" style="max-width:260px" aria-label="Filtrer les établissements"></div>
+    <div class="chips" style="margin-top:10px">${chip('s','todo','À traiter',cnt.todo)}${chip('s','done','Appliquées',cnt.done)}${chip('s','skip','Ignorées',cnt.skip)}${chip('s','all','Toutes',IT.length)}</div>
+    ${NR.length||IL.length?`<details class="rpdet" style="margin-top:8px"><summary>${[NR.length?NR.length+' fiche'+(NR.length>1?'s':'')+' non rattachée'+(NR.length>1?'s':'')+' à une pièce ou une visite':'',IL.length?IL.length+' fichier'+(IL.length>1?'s':'')+' non lu'+(IL.length>1?'s':''):''].filter(Boolean).join(' · ')}</summary><ul>${NR.map(n=>`<li>${esc(n)} : établissement, date ou pièce introuvable dans la base</li>`).join('')}${IL.map(([n,m])=>`<li>${esc(n)} : ${esc(/\.doc$/i.test(n)?'ancien format .doc (ouvrir dans Word puis « Enregistrer sous » .docx)':m)}</li>`).join('')}</ul></details>`:''}
+    <div class="chips" style="margin-top:8px">${chip('f','all','Tous les types',nF('all'))}${chip('f','word','Fiches Word',nF('word'))}${chip('f','net','Doublons de la base',nF('net'))}${chip('f','synth','Fiches de synthèse',nF('synth'))}${nF('ortho')?chip('f','ortho','Orthographe',nF('ortho')):''}</div></div>`;
+  h+=`<div class="rpgrid"><aside class="card dkcol dklist" aria-label="Établissements">${V.length?V.map(x=>`<button class="rpv" data-rv="${x.vid}" aria-current="${x.vid===RQ.vid}"><span class="grow" style="min-width:0"><span class="dkn" style="display:block">${esc(x.i.etab||'?')}</span><span class="hint" style="font-size:12px">${frDate(x.i.date)}</span></span><span class="n">${x.sh.length}</span></button>`).join(''):'<p class="hint" style="margin:4px">Rien à afficher avec ces filtres.</p>'}</aside><div id="rpmain">`;
+  if(cv){const g=new Map();for(const it of cv.sh){const k=it.t==='room'?it.p.rid:'__v';(g.get(k)||g.set(k,[]).get(k)).push(it)}
+    const todo=cv.sh.filter(it=>rapState(it)==='todo'),nck=todo.filter(it=>rapChecked(it)).length;
+    h+=`<div class="card"><div class="rpfh"><div class="grow"><h2 style="margin:0">${esc(cv.i.etab||'')}</h2><div class="hint">Visite du ${frDate(cv.i.date)} · ${(()=>{const nr=g.size-(g.has('__v')?1:0);return[nr?nr+' pièce'+(nr>1?'s':''):'',g.has('__v')?'fiche de synthèse':''].filter(Boolean).join(' et ')})()}</div></div>${rapVisit(cv.vid)?`<button class="btn sm ghost" data-go="#/v/${rapVisit(cv.vid).id}/pieces">Ouvrir la visite</button>`:''}${todo.length&&!NET.ro?`<button class="btn sm" data-rall="1">Tout cocher</button><button class="btn sm" data-rall="0">Tout décocher</button><button class="btn sm pri" data-rapv ${nck?'':'disabled'}>Appliquer ${nck} modification${nck>1?'s':''}</button>`:''}</div></div>`;
+    if(g.has('__v'))h+=`<div class="card rproom"><div class="rpfh"><h3 style="margin:0">Fiche établissement</h3><span class="grow"></span></div><div class="hint rpfn">Fiche de synthèse : ${esc(g.get('__v')[0].x.fn)}</div>${g.get('__v').map(rapField).join('')}</div>`;
+    for(const[k,L]of g)if(k!=='__v')h+=rapRoomCard(L[0].p,L)}
+  B.innerHTML=h+'</div></div>';drawRapBar()}
+function drawRapBar(){const b=$('#rpbar');if(!b||!RAP)return;if(NET.ro){b.innerHTML='<span class="hint">Poste en consultation : lecture seule.</span>';return}
+  const L=rapItems().filter(it=>rapState(it)==='todo'&&rapChecked(it));
+  b.innerHTML=`<span class="hint grow" style="align-self:center">${L.length} modification${L.length>1?'s':''} cochée${L.length>1?'s':''} au total</span><button class="btn pri" id="rpapall" ${L.length?'':'disabled'}>Appliquer tout ce qui est coché</button>`}
+function bindRap(){if(bindRap.done)return;bindRap.done=1;const A=$('#app');let armed=0;
+  A.addEventListener('click',async e=>{if(ST.view!=='rap')return;const q=e.target.closest('[data-rq]');if(q){RQ[q.dataset.rq]=q.dataset.v;drawRap();return}
+    const v=e.target.closest('[data-rv]');if(v){RQ.vid=v.dataset.rv;drawRap();const m=$('#rpmain');if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'});return}
+    const f=e.target.closest('.rpf'),key=f&&f.dataset.key;
+    if(e.target.closest('[data-rskip]')){RAP.st[key]={s:'skip',at:Date.now()};rapSave();drawRap();return}
+    if(e.target.closest('[data-rback]')){delete RAP.st[key];rapSave();drawRap();return}
+    if(e.target.closest('[data-rundo]')){await rapUndo([key]);return}
+    const al=e.target.closest('[data-rall]');if(al){const on=al.dataset.rall==='1';for(const it of rapVisList(rapItems()).find(x=>x.vid===RQ.vid).sh)if(rapState(it)==='todo')RAP.ck[it.key]=on;rapSave();drawRap();return}
+    if(e.target.closest('[data-rapv]')){const x=rapVisList(rapItems()).find(x=>x.vid===RQ.vid);if(!x)return;const keys=x.sh.filter(it=>rapState(it)==='todo'&&rapChecked(it)).map(it=>it.key);if(!keys.length){toast('Aucune case cochée.');return}
+      const cur=RQ.vid,V0=rapVisList(rapItems()).map(y=>y.vid),i=V0.indexOf(cur);await rapApply(keys);const V1=rapVisList(rapItems());if(!V1.some(y=>y.vid===cur)){const nx=V0.slice(i+1).find(id=>V1.some(y=>y.vid===id));RQ.vid=nx||null;drawRap();window.scrollTo(0,0)}return}
+    const all=e.target.closest('#rpapall');if(all){const L=rapItems().filter(it=>rapState(it)==='todo'&&rapChecked(it));if(!L.length)return;
+      if(!armed){armed=1;all.textContent=`Confirmer : appliquer ${L.length} modification${L.length>1?'s':''}`;setTimeout(()=>{armed=0;drawRapBar()},5000);return}armed=0;all.disabled=true;all.textContent='Application…';await rapApply(L.map(it=>it.key))}});
+  A.addEventListener('dragover',e=>{if(ST.view!=='rap'||NET.ro)return;e.preventDefault();A.classList.add('rpdrag')});
+  A.addEventListener('dragleave',e=>{if(e.target===A||!A.contains(e.relatedTarget))A.classList.remove('rpdrag')});
+  A.addEventListener('drop',e=>{if(ST.view!=='rap'||NET.ro)return;e.preventDefault();A.classList.remove('rpdrag');const L=[...(e.dataTransfer&&e.dataTransfer.files||[])];
+    const j=L.find(f=>/\.json$/i.test(f.name));if(j&&!L.some(f=>/\.docx?$/i.test(f.name))){rapImport(j).then(()=>{RQ.vid=null;toast('Fichier de rapprochement chargé.');drawRap()}).catch(err=>toast('Fichier illisible : '+err.message,5000));return}rapReadWord(L)});
+  A.addEventListener('change',e=>{if(ST.view!=='rap')return;const c=e.target.closest('[data-rck]');if(!c)return;const key=c.closest('.rpf').dataset.key;RAP.ck[key]=c.checked;rapSave();drawRapBar();const b=$('[data-rapv]');if(b){const x=rapVisList(rapItems()).find(x=>x.vid===RQ.vid),n=x?x.sh.filter(it=>rapState(it)==='todo'&&rapChecked(it)).length:0;b.textContent=`Appliquer ${n} modification${n>1?'s':''}`;b.disabled=!n}});
+  A.addEventListener('input',e=>{if(ST.view!=='rap')return;const q=e.target.closest('#rpq');if(q){clearTimeout(bindRap.qt);bindRap.qt=setTimeout(()=>{RQ.q=q.value;drawRap();const n=$('#rpq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250);return}
+    const ta=e.target.closest('[data-rta]');if(!ta)return;const fd=ta.closest('.rpf'),key=fd.dataset.key,it=rapItems().find(x=>x.key===key);if(!it)return;
+    RAP.ed[key]=ta.value;if(!(key in RAP.ck)){RAP.ck[key]=true;const c=fd.querySelector('[data-rck]');if(c)c.checked=true}rapSave();const lv=rapLive(it),d=fd.querySelector('[data-rdiff]');if(d)d.innerHTML=rapDiff(lv?lv.cur:it.c.base,ta.value);drawRapBar()})}
+async function rapApply(keys){if(NET.ro||!RAP)return;const K=new Set(keys),IT=rapItems().filter(it=>K.has(it.key)&&rapState(it)==='todo');let n=0,miss=0;const rooms=new Map(),vis=new Set();
+  for(const it of IT){const lv=rapLive(it);if(!lv){miss++;continue}const val=String(rapVal(it)).replace(/ /g,' ').replace(/[ \t]+\n/g,'\n').trim();
+    if(it.t==='room'){RAP.st[it.key]={s:'done',old:lv.cur,val,at:Date.now(),rid:lv.r.id};rapSet(lv.r,it.f,val);rooms.set(lv.r.id,lv.r)}
+    else{RAP.st[it.key]={s:'done',old:lv.auto?null:lv.cur,val,at:Date.now(),vid:lv.v.id};lv.v[it.f]=val;vis.add(lv.v)}
+    delete RAP.ed[it.key];n++}
+  try{for(const r of rooms.values())await saveRoom(r,true);for(const v of vis)await saveVisit(v)}finally{await rapSave(true)}
+  toast(`${n} modification${n>1?'s':''} appliquée${n>1?'s':''}${rooms.size?` (${rooms.size} pièce${rooms.size>1?'s':''})`:''}${miss?` · ${miss} introuvable${miss>1?'s':''}`:''}.`,4000);drawRap()}
+async function rapUndo(keys){if(NET.ro||!RAP)return;const K=new Set(keys),IT=rapItems().filter(it=>K.has(it.key)&&rapState(it)==='done');let n=0,kept=0;const rooms=new Map(),vis=new Set();
+  for(const it of IT){const st=RAP.st[it.key],lv=rapLive(it);if(!lv)continue;
+    if(it.t==='room'){if(rapN(lv.cur)!==rapN(st.val)){kept++;continue}rapSet(lv.r,it.f,st.old||'');rooms.set(lv.r.id,lv.r)}
+    else{if(rapN(lv.v[it.f])!==rapN(st.val)){kept++;continue}if(st.old==null)delete lv.v[it.f];else lv.v[it.f]=st.old;vis.add(lv.v)}
+    delete RAP.st[it.key];n++}
+  try{for(const r of rooms.values())await saveRoom(r,true);for(const v of vis)await saveVisit(v)}finally{await rapSave(true)}
+  toast(`${n} modification${n>1?'s':''} annulée${n>1?'s':''}${kept?` · ${kept} laissée${kept>1?'s':''} : le texte a été retouché depuis`:''}.`,4000);drawRap()}
+
+/* ================= textes types =================
+   Bibliothèque partagée (base réseau : ref/emav_textes ; copie locale IndexedDB photos/__txt__) :
+   - textes des pièces (commentaire des ouvrants, ventilation mécanique, bouches, commentaires complémentaires), proposés selon
+     la situation de la pièce (faits RFACTS) ; nombres et accords mis à jour quand la pièce change (r.tx) ;
+   - textes de la fiche établissement (observations, recommandations, bonnes pratiques) : textes d'origine ETX0, modifiables ;
+   - corrections d'orthographe (mots et phrases).
+   Syntaxe : {na} nombre · {na:l} en lettres · {na:lf} en lettres au féminin · {na|singulier|pluriel} accord. */
+const TXZ={comOuv:'Commentaire des ouvrants',mecaCom:'Ventilation mécanique',ecom:'Entrées d\'air (bouches)',scom:'Sorties d\'air (bouches)',comConst:'Commentaires complémentaires',obs:'Fiche établissement : observations',reco:'Fiche établissement : recommandations',good:'Fiche établissement : bonnes pratiques'};
+const TXR=['comOuv','mecaCom','ecom','scom','comConst'],TXE=['obs','reco','good'];
+const txPath=f=>f==='ecom'?'entree.com':f==='scom'?'sortie.com':f;
+let TXT=null,TXI=new Map(),TXSK=new Map(),TXLOAD=0;const TXUI={open:{},q:{}};
+const TXW0={infiltarion:'infiltration',diposent:'disposent',insuffissante:'insuffisante',repiratoires:'respiratoires',interupteurs:'interrupteurs',interupteur:'interrupteur','dévérouillé':'déverrouillé','vérouillée':'verrouillée','vérouillé':'verrouillé','verouillé':'verrouillé','verouillée':'verrouillée',verouillant:'verrouillant',verouillable:'verrouillable','empèche':'empêche','empèchent':'empêchent','empéchée':'empêchée','empèchée':'empêchée','empéché':'empêché','acccès':'accès','accesssibilité':'accessibilité',ouvents:'ouvrants',ouvrents:'ouvrants',ouvant:'ouvrant',fonctinnel:'fonctionnel',fonctionment:'fonctionnement',fonctionelle:'fonctionnelle',fonctionel:'fonctionnel','aéartion':'aération','aéation':'aération',dificiles:'difficiles',dificile:'difficile',parmis:'parmi',davant:'devant',lamanivelle:'la manivelle','ête':'être','aurpès':'auprès',inaccessibile:'inaccessible',matelats:'matelas',recouvir:'recouvrir','dêtre':'d’être','manœvrabilité':'manœuvrabilité',manoeuvrable:'manœuvrable',manoeuvrables:'manœuvrables','manoeuvrabilité':'manœuvrabilité',manoeuvre:'manœuvre',manoeuvrer:'manœuvrer',manoeuvres:'manœuvres',sauvets:'soufflets',amoire:'armoire','nécessites':'nécessitent','génée':'gênée',vmc:'VMC',hs:'hors service',clef:'clé',clefs:'clés',desenfumage:'désenfumage','dèsenfumage':'désenfumage',babyfoot:'baby-foot'};
+const txNum=(v,f)=>{v=+v||0;if(f==='l'||f==='lf'){if(v===1)return f==='lf'?'une':'un';const L=['zéro','','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt'];if(v>=0&&v<=20)return L[v]}return String(v)};
+function txRender(t,V,miss){const s=String(t||'');let i=0;
+  const seq=inner=>{let o='';while(i<s.length){const ch=s[i];if(inner&&(ch==='|'||ch==='}'))return o;if(ch==='{'){i++;o+=grp()}else{o+=ch;i++}}return o};
+  const grp=()=>{let nm='';while(i<s.length&&s[i]!=='|'&&s[i]!=='}')nm+=s[i++];nm=nm.trim();
+    if(s[i]==='}'){i++;const[k,f]=nm.split(':').map(x=>x.trim());const v=V[k];if(v==null){if(miss)miss.add(k);return'{'+nm+'}'}return typeof v==='number'?txNum(v,f):String(v)}
+    const br=[];while(s[i]==='|'){i++;br.push(seq(true))}if(s[i]==='}')i++;const v=V[nm];if(v==null&&miss)miss.add(nm);return(+v===1?br[0]:(br.length>1?br[1]:br[0]))||''};
+  const r=seq(false).replace(/[ \t]+/g,' ').replace(/ +([.,])/g,'$1').trim();return r?r[0].toUpperCase()+r.slice(1):r}
+/* ---- situations d'une pièce ---- */
+const hasC=(r,x)=>(r.constats||[]).includes(x);
+function roomVars(r){const c=roomCalc(r),E=r.entree||{},S=r.sortie||{},en=E.has==='Oui'?num(E.n):0,sn=S.has==='Oui'?num(S.n):0;
+  return{T:c.T,f:c.f,nf:c.T-c.f,a:c.a,na:c.T-c.a,m:c.m,nm:c.T-c.m,G:c.G,Genc:c.Genc,Gcas:c.Gcas,Gobt:c.Gobt,En:en,Enf:en-Math.min(num(E.ok),en),Eenc:en?Math.min(num(E.enc),en):0,Eobt:en?Math.min(num(E.obt),en):0,
+    Sn:sn,Snf:sn-Math.min(num(S.ok),sn),Senc:sn?Math.min(num(S.enc),sn):0,Sobt:sn?Math.min(num(S.obt),sn):0,salle:r.salle||'la pièce'}}
+const TXVR=[['T','nombre d\'ouvrants'],['f','fonctionnels'],['nf','non fonctionnels'],['a','accessibles'],['na','inaccessibles'],['m','manœuvrables'],['nm','difficiles à manœuvrer'],['G','entrées d\'air des menuiseries'],['Genc','encrassées'],['Gcas','cassées'],['Gobt','obturées'],['En','bouches d\'entrée'],['Enf','entrées non fonctionnelles'],['Eenc','entrées encrassées'],['Eobt','entrées obturées'],['Sn','bouches d\'extraction'],['Snf','extractions non fonctionnelles'],['Senc','extractions encrassées'],['Sobt','extractions obturées'],['salle','nom de la pièce']];
+const isCrecheV=v=>/cr[eè]che|multi|halte|petite enfance|jardin d.enfants/i.test(((v&&v.type)||'')+' '+((v&&v.etab)||''));
+const RFACTS=[
+  ['ouv.nf','Ouvrant(s) non fonctionnel(s)','Ouvrants',(r,V)=>V.T>0&&V.nf>0],['ouv.nf.tous','Aucun ouvrant fonctionnel','Ouvrants',(r,V)=>V.T>0&&V.f===0],
+  ['ouv.na','Ouvrant(s) inaccessible(s)','Ouvrants',(r,V)=>V.T>0&&V.na>0],['ouv.na.tous','Aucun ouvrant accessible','Ouvrants',(r,V)=>V.T>0&&V.a===0],
+  ['ouv.nm','Ouvrant(s) difficile(s) à manœuvrer','Ouvrants',(r,V)=>V.T>0&&V.nm>0],['ouv.nm.tous','Aucun ouvrant manœuvrable','Ouvrants',(r,V)=>V.T>0&&V.m===0],
+  ['ouv.seul','Un seul ouvrant','Ouvrants',(r,V)=>V.T===1],['ouv.cond','Constat « ouvrant condamné ou bloqué »','Ouvrants',r=>hasC(r,'Ouvrant condamné ou bloqué')],['ouv.intr','Constat « risque d\'intrusion »','Ouvrants',r=>hasC(r,'Risque d\'intrusion (ouverture limitée)')],
+  ['grille.abs','Pas d\'entrée d\'air sur les menuiseries','Entrées d\'air des menuiseries',(r,V)=>V.T>0&&!V.G],['grille.enc','Entrée(s) d\'air encrassée(s)','Entrées d\'air des menuiseries',(r,V)=>V.Genc>0],['grille.cas','Entrée(s) d\'air cassée(s)','Entrées d\'air des menuiseries',(r,V)=>V.Gcas>0],['grille.obt','Entrée(s) d\'air obturée(s)','Entrées d\'air des menuiseries',(r,V)=>V.Gobt>0],
+  ['av','Pièce aveugle (aucun ouvrant sur l\'extérieur)','Pièce aveugle',r=>r.nat==='Non'],['av.meca','Pièce aveugle avec ventilation mécanique','Pièce aveugle',r=>r.nat==='Non'&&r.meca==='Oui'],['av.sans','Pièce aveugle sans ventilation mécanique','Pièce aveugle',r=>r.nat==='Non'&&r.meca!=='Oui'],
+  ['meca','Ventilation mécanique présente','Ventilation mécanique',r=>r.meca==='Oui'],['meca.non','Pas de ventilation mécanique','Ventilation mécanique',r=>r.meca==='Non'],['meca.ok','Ventilation : fonctionne','Ventilation mécanique',r=>r.meca==='Oui'&&r.mecaEtat==='Fonctionne'],
+  ['meca.def','Ventilation : fonctionne avec un défaut','Ventilation mécanique',r=>r.meca==='Oui'&&r.mecaEtat==='Fonctionne avec un défaut'],['meca.arret','Ventilation : à l\'arrêt','Ventilation mécanique',r=>r.meca==='Oui'&&r.mecaEtat==='À l\'arrêt'],['meca.inc','Ventilation : état non vérifié','Ventilation mécanique',r=>r.meca==='Oui'&&(!r.mecaEtat||r.mecaEtat==='Ne sait pas')],
+  ['be','Bouches d\'entrée d\'air','Bouches et grilles',(r,V)=>V.En>0],['be.nf','Entrée(s) non fonctionnelle(s)','Bouches et grilles',(r,V)=>V.Enf>0],['be.enc','Entrée(s) encrassée(s)','Bouches et grilles',(r,V)=>V.Eenc>0],['be.obt','Entrée(s) obturée(s)','Bouches et grilles',(r,V)=>V.Eobt>0],
+  ['bs','Bouches d\'extraction','Bouches et grilles',(r,V)=>V.Sn>0],['bs.nf','Extraction(s) non fonctionnelle(s)','Bouches et grilles',(r,V)=>V.Snf>0],['bs.enc','Extraction(s) encrassée(s)','Bouches et grilles',(r,V)=>V.Senc>0],['bs.obt','Extraction(s) obturée(s)','Bouches et grilles',(r,V)=>V.Sobt>0],
+  ['c.inf','Constat « trace d\'infiltration »','Constats',r=>hasC(r,'Trace d\'infiltration')],['c.odeur','Constat « odeur »','Constats',r=>hasC(r,'Odeur')],['c.mois','Constat « moisissures »','Constats',r=>hasC(r,'Moisissures')],['c.cond','Constat « condensation »','Constats',r=>hasC(r,'Condensation')],['c.bruit','Constat « bruyant »','Constats',r=>hasC(r,'Bruyant')],['c.panne','Constat « système en panne »','Constats',r=>hasC(r,'Système en panne')],
+  ...SALLE_TYPES.filter(t=>t!=='Autre').map(t=>['t:'+t,t,'Type de pièce',r=>r.typeSalle===t]),
+  ['creche','Crèche ou multi-accueil','Établissement',(r,V,v)=>isCrecheV(v)]];
+const RFL=new Map(RFACTS.map(x=>[x[0],x]));
+function txFacts(r){const v=MEM.visits.find(x=>x.id===r.visitId),V=roomVars(r),F=new Set();for(const[id,,,fn]of RFACTS)try{if(fn(r,V,v))F.add(id)}catch(e){}return{F,V}}
+/* ---- fiche établissement : situations, variables, textes d'origine ---- */
+function etabCtx(v,rs){const A=visitAgg(rs),V={},F=new Set();const pc=x=>A.T?Math.round(x/A.T*100):0,nf=A.T-A.f,na=A.T-A.a,nm=A.T-A.m,B=A.En+A.Sn,Bf=A.Efn+A.Sfn,Bo=A.Eobt+A.Sobt,Be=A.Eenc+A.Senc;
+  const nmOf=L=>[...new Set(L.map(r=>r.salle||'pièce'))].join(', ');
+  const av=rs.filter(r=>r.nat==='Non'),avSans=av.filter(r=>r.meca!=='Oui'),avInc=av.filter(r=>r.meca==='Oui'&&(!r.mecaEtat||r.mecaEtat==='Ne sait pas'));
+  const blind=rs.filter(r=>roomCalc(r).f===0&&r.meca!=='Oui'),cst=A.constats,hum=[...new Set([].concat(cst['Trace d\'infiltration']||[],cst['Moisissures']||[],cst['Condensation']||[]))];
+  const E=visitEvo(v,rs);
+  Object.assign(V,{n:A.n,meca:A.meca,mecaWhere:A.meca===A.n?'par une ventilation mécanique':`par une ventilation mécanique dans ${A.meca} pièce${A.meca>1?'s':''}`,T:A.T,nf,na,nm,pNF:pc(nf),pNM:pc(nm),pNA:pc(na),
+    detailOuv:[nf?pc(nf)+' % sont non fonctionnels':'',nm?pc(nm)+' % ne sont pas manœuvrables':'',na?pc(na)+' % ne sont pas accessibles':''].filter(Boolean).join(', '),
+    B,Bnf:B-Bf,Bo,Be,detailBouches:[Bo?`${Bo} ${Bo>1?'sont obturées':'est obturée'}`:'',Be?`${Be} ${Be>1?'sont encrassées':'est encrassée'}`:''].filter(Boolean).join(' et '),
+    G:A.G,detailG:[A.Genc?A.Genc+' encrassée'+(A.Genc>1?'s':''):'',A.Gcas?A.Gcas+' cassée'+(A.Gcas>1?'s':''):'',A.Gobt?A.Gobt+' obturée'+(A.Gobt>1?'s':''):''].filter(Boolean).join(', '),
+    mecaKo:A.mecaKo,mecaKoWhere:A.mecaKo<A.meca?' dans '+A.mecaKo+' pièce'+(A.mecaKo>1?'s':''):'',nAv:av.length,listeAv:nmOf(av),nAvSans:avSans.length,listeAvSans:nmOf(avSans),nAvMecaInc:avInc.length,listeAvMecaInc:nmOf(avInc),
+    nBlind:blind.length,listeBlind:nmOf(blind),listeHumid:hum.join(', '),nOdeur:(cst.Odeur||[]).length,listeOdeur:[...new Set(cst.Odeur||[])].join(', '),nBruit:(cst.Bruyant||[]).length,listeBruit:[...new Set(cst.Bruyant||[])].join(', '),evolution:E?evoSentence(E):'',etab:v.etab||''});
+  const add=(k,c)=>{if(c)F.add(k)};
+  add('e.meca0',!A.meca);add('e.meca',A.meca>0);add('e.b0',!B);add('e.b',B>0);add('e.t0',!A.T);add('e.t',A.T>0);add('e.ouvok',A.T>0&&!nf&&!na&&!nm);add('e.ouvnok',A.T>0&&(nf||na||nm));add('e.nf',nf>0);add('e.nanm',na>0||nm>0);add('e.nanm0',!(na||nm));
+  add('e.bok',B>0&&Bf===B);add('e.bnf',B>0&&Bf<B);add('e.bclean',B>0&&!Bo&&!Be);add('e.bobe',B>0&&(Bo||Be));add('e.gok',A.G>0&&A.Gok===A.G);add('e.gnok',A.G>0&&A.Gok<A.G);add('e.mecako',A.mecaKo>0);add('e.nogrille',A.noGrille>0);
+  add('e.obt',Bo||A.Gobt);add('e.gcas',A.Gcas>0);add('e.nett',Be||B||A.Genc);add('e.av',av.length>0);add('e.avsans',avSans.length>0);add('e.avmecainc',avInc.length>0);add('e.blind',blind.length>0);add('e.humid',hum.length>0);
+  add('e.odeur',(cst.Odeur||[]).length>0);add('e.bruit',(cst.Bruyant||[]).length>0);add('e.evo',!!E);add('e.creche',isCrecheV(v));
+  return{A,V,F}}
+const EFACTS=[['e.meca0','Aucune ventilation mécanique'],['e.meca','Ventilation mécanique dans au moins une pièce'],['e.t0','Aucun ouvrant'],['e.t','Au moins un ouvrant'],['e.ouvok','Ouvrants tous fonctionnels, accessibles et manœuvrables'],['e.ouvnok','Ouvrants pas tous fonctionnels, accessibles et manœuvrables'],['e.nf','Ouvrant(s) non fonctionnel(s)'],['e.nanm','Ouvrant(s) inaccessible(s) ou difficile(s) à manœuvrer'],['e.nanm0','Ouvrants accessibles et manœuvrables'],
+  ['e.b0','Aucune bouche ni grille'],['e.b','Bouches ou grilles présentes'],['e.bok','Bouches toutes fonctionnelles'],['e.bnf','Bouche(s) non fonctionnelle(s)'],['e.bclean','Bouches ni encrassées ni obturées'],['e.bobe','Bouche(s) encrassée(s) ou obturée(s)'],['e.obt','Bouche(s) ou entrée(s) d\'air obturée(s)'],['e.nett','Bouches ou entrées d\'air à nettoyer'],
+  ['e.gok','Entrées d\'air des menuiseries en bon état'],['e.gnok','Entrée(s) d\'air des menuiseries dégradée(s)'],['e.gcas','Entrée(s) d\'air cassée(s)'],['e.nogrille','Pièce(s) sans entrée d\'air ni ventilation mécanique'],['e.mecako','Ventilation mécanique à l\'arrêt ou en défaut'],
+  ['e.av','Pièce(s) aveugle(s)'],['e.avsans','Pièce(s) aveugle(s) sans ventilation mécanique'],['e.avmecainc','Pièce(s) aveugle(s) dont la ventilation n\'a pas été vérifiée'],['e.blind','Pièce(s) sans ouvrant fonctionnel ni ventilation mécanique'],
+  ['e.humid','Traces d\'humidité (infiltration, moisissures, condensation)'],['e.odeur','Odeur relevée'],['e.bruit','Ventilation bruyante'],['e.evo','Visite précédente comparable'],['e.creche','Crèche ou multi-accueil']];
+const EFL=new Map(EFACTS);
+const TXVE=[['n','nombre de pièces'],['meca','pièces avec ventilation mécanique'],['mecaWhere','« par une ventilation mécanique (dans n pièces) »'],['detailOuv','détail des ouvrants (%)'],['pNF','% non fonctionnels'],['pNM','% non manœuvrables'],['pNA','% inaccessibles'],['B','bouches et grilles'],['Bnf','bouches non fonctionnelles'],['detailBouches','détail obturées / encrassées'],['G','entrées d\'air des menuiseries'],['detailG','détail des entrées d\'air'],['mecaKoWhere','« dans n pièces »'],['nAv','pièces aveugles'],['listeAv','liste des pièces aveugles'],['listeAvSans','pièces aveugles sans ventilation'],['listeAvMecaInc','pièces aveugles à ventilation non vérifiée'],['listeBlind','pièces sans ouvrant fonctionnel ni ventilation'],['listeHumid','pièces avec traces d\'humidité'],['listeOdeur','pièces avec odeur'],['listeBruit','pièces avec ventilation bruyante'],['evolution','phrase d\'évolution'],['etab','nom de l\'établissement']];
+const ETX0=[
+  ['obs',['e.meca0','e.b0'],"Le renouvellement d'air des pièces occupées se fait naturellement via les ouvrants."],
+  ['obs',['e.meca0','e.b'],"Le renouvellement d'air des pièces occupées se fait naturellement via les ouvrants et/ou les conduits d'extraction à tirage naturel."],
+  ['obs',['e.meca','e.b0'],"Le renouvellement d'air des pièces occupées se fait {mecaWhere} et/ou naturellement via les ouvrants."],
+  ['obs',['e.meca','e.b'],"Le renouvellement d'air des pièces occupées se fait {mecaWhere} et/ou naturellement via les ouvrants et les conduits ou grilles d'aération."],
+  ['obs',['e.t0'],"Aucun ouvrant donnant sur l'extérieur n'a été relevé dans les pièces investiguées."],
+  ['obs',['e.ouvok'],"Les ouvrants des pièces investiguées sont tous fonctionnels, manœuvrables et accessibles."],
+  ['obs',['e.ouvnok'],"Les ouvrants des pièces investiguées ne sont pas tous fonctionnels, manœuvrables et accessibles ({detailOuv})."],
+  ['obs',['e.av','e.t'],"{nAv|Une pièce investiguée est aveugle (aucun ouvrant ne donne sur l'extérieur) : {listeAv}|{nAv:lf} pièces investiguées sont aveugles (aucun ouvrant ne donne sur l'extérieur) : {listeAv}}."],
+  ['obs',['e.b0'],"Aucune bouche ni grille d'entrée ou de sortie d'air n'a été relevée."],
+  ['obs',['e.bok'],"Toutes les entrées et sorties d'air sont fonctionnelles."],
+  ['obs',['e.bnf'],"{Bnf} {Bnf|entrée ou sortie d'air|entrées ou sorties d'air} sur {B} ne {Bnf|est pas fonctionnelle|sont pas fonctionnelles}."],
+  ['obs',['e.bclean'],"Aucune des entrées et sorties d'air n'est encrassée ou obturée."],
+  ['obs',['e.bobe'],"{detailBouches}."],
+  ['obs',['e.gnok'],"{G} {G|entrée d'air est présente|entrées d'air sont présentes} sur les menuiseries ({detailG})."],
+  ['obs',['e.gok'],"{G} {G|entrée d'air est présente|entrées d'air sont présentes} sur les menuiseries, toutes en bon état."],
+  ['obs',['e.mecako'],"Le système de ventilation mécanique était non fonctionnel ou en défaut lors de la visite{mecaKoWhere}."],
+  ['obs',['e.evo'],"{evolution}"],
+  ['reco',['e.nf'],"Réhabiliter les ouvrants non fonctionnels."],
+  ['reco',['e.nanm'],"Améliorer la facilité d'accès aux ouvrants ainsi que leur manœuvrabilité."],
+  ['reco',['e.nanm0'],"Maintenir la facilité d'accès aux ouvrants ainsi que leur manœuvrabilité."],
+  ['reco',['e.nogrille'],"Équiper l'ensemble des menuiseries d'entrées d'air sur les ouvrants (ailettes sur les menuiseries…) afin de garantir un renouvellement de l'air même minime."],
+  ['reco',['e.obt'],"Libérer les bouches, grilles et entrées d'air obturées."],
+  ['reco',['e.gcas'],"Remplacer les entrées d'air cassées sur les menuiseries."],
+  ['reco',['e.bnf'],"Réhabiliter les bouches cassées ou non fonctionnelles."],
+  ['reco',['e.nett'],"Nettoyer les entrées (grilles, ailettes) et sorties d'air (bouches) a minima 1x par an et plus si encrassement rapide (2x/an ou chaque trimestre), afin de ne pas entraver l'efficacité du renouvellement d'air."],
+  ['reco',['e.mecako'],"Auditer et remettre en route le système de ventilation, puis vérifier les débits d'air aux bouches."],
+  ['reco',['e.meca'],"Entretenir annuellement le système de ventilation mécanique (nettoyage des sorties d'air, changement des filtres, contrôle des éléments moteurs) et, si possible, réguler les débits d'air afin que le renouvellement d'air neuf par personne soit conforme au Règlement Sanitaire Départemental."],
+  ['reco',['e.meca'],"Mettre en place un carnet sanitaire bâtiment afin de suivre les actions menées sur le système de ventilation mécanique (date de maintenance, entretien, date de changement des filtres, etc.) et sur les ouvrants."],
+  ['reco',['e.meca0'],"Mettre en place un carnet sanitaire bâtiment afin de suivre les actions menées sur les ouvrants."],
+  ['reco',['e.blind'],"Envisager d'équiper les pièces sans ouvrant fonctionnel ni ventilation mécanique ({listeBlind}) d'un système de ventilation mécanique, ou délocaliser les occupants vers une salle équipée d'ouvrants fonctionnels."],
+  ['reco',['e.avmecainc'],"Vérifier avec les services techniques le fonctionnement et les débits de la ventilation mécanique des pièces aveugles ({listeAvMecaInc}), seul moyen de renouvellement de l'air de ces pièces."],
+  ['reco',['e.humid'],"Des traces d'humidité ont été relevées ({listeHumid}) : vérifier l'absence de source récurrente d'humidité, la supprimer dans les meilleurs délais et rester vigilant à un éventuel développement fongique."],
+  ['reco',['e.odeur'],"Une odeur a été relevée ({listeOdeur}) : en rechercher l'origine (renfermé, humidité, produits, évacuations) et renforcer l'aération de ces pièces."],
+  ['reco',['e.bruit'],"Une ventilation bruyante a été signalée ({listeBruit}) : faire vérifier le système (débits, état des bouches) afin qu'il ne soit pas arrêté par les occupants."],
+  ['good',[],"Aérer régulièrement les locaux y compris en période hivernale : 5 à 10 min, plusieurs fois par jour, ainsi que pendant et après les activités émettrices de polluants (ménage…). Privilégier une aération de quelques minutes toutes fenêtres ouvertes plutôt qu'une fenêtre entrouverte pendant plusieurs heures."],
+  ['good',[],"Au besoin, mettre en place avec les occupants un planning d'aération."],
+  ['good',[],"Sensibiliser les occupants et les agents d'entretien aux bonnes pratiques d'aération (après le ménage par exemple)."],
+  ['good',[],"Alerter les services techniques en cas de dysfonctionnement constaté."]].map(([z,c,t],i)=>({id:'e'+String(i+1).padStart(2,'0'),z,c,t,ord:(i+1)*10,def:1}));
+const ETXD=new Map(ETX0.map(x=>[x.id,x]));
+/* ---- bibliothèque : lecture, fusion, enregistrement ---- */
+function txIndex(){TXI=new Map();for(const x of ETX0)TXI.set(x.id,Object.assign({},x));for(const x of(TXT.items||[])){if(x.del){if(!ETXD.has(x.id))TXI.delete(x.id);continue}TXI.set(x.id,ETXD.has(x.id)?Object.assign({},ETXD.get(x.id),x,{def:1}):x)}
+  TXNR=[...TXI.values()].filter(x=>TXR.includes(x.z)&&!x.off).length;TXSK=new Map();const S=(TXT.corr&&TXT.corr.sents)||{};for(const k in S)TXSK.set(wKey(k),S[k])}
+const txItem=id=>TXI.get(id);
+const txAll=()=>[...TXI.values()];
+function txMergeDoc(a,b){a=a||{};b=b||{};const M=new Map();for(const x of(a.items||[]))M.set(x.id,x);for(const x of(b.items||[])){const o=M.get(x.id);if(!o||(x.u||0)>=(o.u||0))M.set(x.id,x)}
+  const ca=a.corr||{},cb=b.corr||{};return{format:'emav-textes',version:1,at:Math.max(a.at||0,b.at||0),items:[...M.values()],corr:{sents:Object.assign({},ca.sents||{},cb.sents||{}),words:Object.assign({},ca.words||{},cb.words||{})}}}
+async function txPersist(d){d.at=Date.now();try{await DB.put('photos',{id:'__txt__',json:d})}catch(e){}
+  if(NET.on&&!NET.ro){let cur=null;try{const j=await netApi('GET','ref/emav_textes');if(j&&j.exists&&j.data)cur=j.data}catch(e){}const m=cur?txMergeDoc(cur,d):d;m.at=Date.now();await netApi('PUT','ref/emav_textes',m);return m}return d}
+async function txLoad(force){if(TXT&&!force)return TXT;let d=null,loc=null;
+  try{const x=await DB.get('photos','__txt__');loc=x&&x.json||null}catch(e){}
+  if(NET.on){try{const j=await netApi('GET','ref/emav_textes');if(j&&j.exists&&j.data)d=j.data}catch(e){}if(d&&loc&&(loc.at||0)>(d.at||0)&&!NET.ro){try{d=await txPersist(txMergeDoc(d,loc))}catch(e){}}}
+  if(!d)d=loc;
+  if((!d||!(d.items||[]).length)&&VIA_GW&&!NET.ro){try{const q=await fetch('bibliotheque_textes_emav.json',{cache:'no-store'});if(q.ok){const s=await q.json();if(s&&s.format==='emav-textes'){const n=Date.now();for(const x of s.items||[])x.u=x.u||n;d=txMergeDoc(d,s);d=await txPersist(d).catch(()=>d)}}}catch(e){}}
+  TXT=d||{items:[],corr:{sents:{},words:{}}};TXT.items=TXT.items||[];TXT.corr=TXT.corr||{sents:{},words:{}};TXLOAD=Date.now();txIndex();return TXT}
+async function txSaveItems(L){if(NET.ro){toast('Poste en consultation : la bibliothèque n\'est pas modifiable.');return}const n=Date.now(),by=(user().nom||'').trim();
+  const d=txMergeDoc(TXT,{items:L.map(x=>Object.assign({},x,{u:n,by}))});try{TXT=await txPersist(d)}catch(e){TXT=d;toast('Enregistré sur ce poste seulement : '+e.message,5000)}TXT.corr=TXT.corr||{sents:{},words:{}};txIndex()}
+async function txImport(file){const s=JSON.parse(await file.text());if(!s||s.format!=='emav-textes')throw new Error('ce n\'est pas une bibliothèque de textes EMAV');const n=Date.now();for(const x of s.items||[])x.u=Math.max(x.u||0,n);
+  await txLoad(true);const d=txMergeDoc(TXT,s);try{TXT=await txPersist(d)}catch(e){TXT=d}txIndex();return(s.items||[]).length}
+const txUses=()=>LS.get('emav_txuse',{});
+function txUse(id){const u=txUses();u[id]=(u[id]||0)+1;LS.set('emav_txuse',u)}
+/* ---- orthographe ---- */
+function txWords(){return Object.assign({},TXW0,(TXT&&TXT.corr&&TXT.corr.words)||{})}
+function txSpell(t){const W=txWords(),out=[];const seen=new Set();
+  for(const s of wSents(t)){const c=TXSK.get(wKey(s));if(c&&c!==s&&!seen.has(s)){seen.add(s);out.push([s,c])}}
+  String(t||'').replace(/[A-Za-zÀ-ÿœŒ]+/g,w=>{const c=W[w.toLowerCase()]||W[w];if(c&&!seen.has(w)){seen.add(w);out.push([w,c])}return w});return out}
+function txSpellFix(t){let s=String(t||'');if(!s.trim())return s;const W=txWords();s=s.replace(/[ \t\u00a0]{2,}/g,' ').replace(/ +([.,])(?=\s|$)/g,'$1').replace(/([’'])[ ]+(?=[A-Za-zÀ-ÿ])/g,'$1');
+  for(const x of wSents(s)){const c=TXSK.get(wKey(x));if(c&&c!==x&&s.includes(x))s=s.replace(x,c)}
+  s=s.replace(/[A-Za-zÀ-ÿœŒ]+/g,w=>{const c=W[w.toLowerCase()]||W[w];if(!c)return w;return/^[A-ZÀ-Ý]/.test(w)&&w.length>2&&w!==w.toUpperCase()?c[0].toUpperCase()+c.slice(1):c});return s}
+/* ---- propositions dans la fiche pièce ---- */
+const txRoomItems=f=>txAll().filter(x=>x.z===f&&!x.off);
+const txW=id=>/\.tous|^av|seul|^t:|^c\./.test(id)?2:1;
+const txScore=(it,U)=>it.c.reduce((a,c)=>a+txW(c),0)*100+(U[it.id]||0)*5+(it.w||0);
+function txUpdate(r){if(!r.tx||!TXT)return[];const ch=[],{F,V}=txFacts(r);
+  for(const f of Object.keys(r.tx)){const p=txPath(f);let cur=String(getPath(r,p)||'');const L=[];
+    for(const e of r.tx[f]||[]){const it=txItem(e.id);if(!it||!e.s||!cur.includes(e.s))continue;if(it.c.length&&!it.c.every(x=>F.has(x))){L.push(e);continue}const s=txRender(it.t,V);if(s&&s!==e.s){cur=cur.replace(e.s,s);e.s=s;if(!ch.includes(f))ch.push(f)}L.push(e)}
+    if(L.length)r.tx[f]=L;else delete r.tx[f];if(ch.includes(f))setPath(r,p,cur)}
+  if(!Object.keys(r.tx).length)delete r.tx;return ch}
+function txDom(r,fields){for(const f of fields){const el=$(`[data-f="${txPath(f)}"]`);if(el&&el!==document.activeElement)el.value=getPath(r,txPath(f))||''}}
+let TXPT=0;function txPanelsSoon(r){clearTimeout(TXPT);TXPT=setTimeout(()=>{for(const el of document.querySelectorAll(`.txs[data-rid="${r.id}"]`))el.innerHTML=txPanelInner(r,el.dataset.txf)},140)}
+let TXNR=0;const txOn=()=>!!(TXT&&!NET.ro&&TXNR);
+const txPanel=(r,f)=>txOn()?`<div class="txs" data-txf="${f}" data-rid="${esc(r.id)}">${txPanelInner(r,f)}</div>`:'';
+function txPanelInner(r,f){if(!txOn())return'';const{F,V}=txFacts(r),cur=String(getPath(r,txPath(f))||''),ck=wKey(cur),U=txUses();
+  const tr=(r.tx&&r.tx[f])||[],trI=new Set(tr.map(e=>e.id)),all=txRoomItems(f),open=!!TXUI.open[f],q=plain(TXUI.q[f]||'');
+  const ok=it=>it.c.length&&it.c.every(x=>F.has(x));
+  let L=all.filter(it=>!trI.has(it.id)&&(open||ok(it))).map(it=>({it,ok:ok(it),s:txRender(it.t,V)})).filter(x=>x.s&&!(ck&&ck.includes(wKey(x.s))));
+  if(q)L=L.filter(x=>plain(x.s).includes(q));
+  L.sort((a,b)=>(b.ok-a.ok)||(txScore(b.it,U)-txScore(a.it,U)));const nOk=L.filter(x=>x.ok).length;if(!open)L=L.slice(0,6);
+  const stale=tr.filter(e=>{const it=txItem(e.id);return it&&!ok(it)}),sp=txSpell(cur);
+  let h=`<div class="txh"><b>Textes types</b><span class="hint">${nOk?nOk+' adapté'+(nOk>1?'s':'')+' à la pièce':'aucun texte adapté à la situation'}</span><span class="grow"></span><button type="button" class="btn sm ghost" data-txall>${open?'Réduire':'Tous les textes ('+all.length+')'}</button><button type="button" class="btn sm ghost" data-txnew>+ Nouveau texte type</button></div>`;
+  for(const e of stale)h+=`<div class="txwarn">« ${esc(e.s)} » ne correspond plus à la pièce. <button type="button" class="btn sm" data-txrm="${esc(e.id)}">Retirer du commentaire</button></div>`;
+  if(sp.length)h+=`<div class="txwarn">Orthographe : ${sp.slice(0,6).map(([a,b])=>`« ${esc(a.length>60?a.slice(0,57)+'…':a)} » → ${esc(b.length>60?b.slice(0,57)+'…':b)}`).join(' · ')} <button type="button" class="btn sm" data-txfix>Corriger</button></div>`;
+  if(open)h+=`<input type="search" class="txq" data-txq value="${esc(TXUI.q[f]||'')}" placeholder="Rechercher un texte…" aria-label="Rechercher un texte type">`;
+  h+=`<div class="txl">${L.map(x=>`<button type="button" class="txsug${x.ok?'':' off'}" data-txins="${esc(x.it.id)}" title="${x.ok?'Ajouter au commentaire':'Ne correspond pas à la situation de la pièce : ajouter quand même'}">${esc(x.s)}</button>`).join('')}${!L.length&&open?'<span class="hint">Aucun texte.</span>':''}</div>`;
+  if(tr.length)h+=`<p class="hint txnote">${tr.length} texte${tr.length>1?'s':''} type${tr.length>1?'s':''} dans ce commentaire : nombres et accords mis à jour quand la pièce change.</p>`;
+  return h}
+function txRoomOf(el){const p=el.closest('.txs');if(!p)return null;const r=MEM.rooms.find(x=>x.id===p.dataset.rid);return r?{r,f:p.dataset.txf,p}:null}
+function txAfter(r,fields){saveRoom(r);txDom(r,fields);for(const el of document.querySelectorAll(`.txs[data-rid="${r.id}"]`))el.innerHTML=txPanelInner(r,el.dataset.txf);if(ST.view==='desk')try{deskSoft()}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('.txs button');if(!b)return;const o=txRoomOf(b);if(!o)return;const{r,f}=o,p=txPath(f);e.stopPropagation();
+  if(b.dataset.txins){const it=txItem(b.dataset.txins);if(!it)return;const s=txRender(it.t,roomVars(r)),cur=String(getPath(r,p)||'').trim();setPath(r,p,(cur?cur+(/[.!?;:]$/.test(cur)?' ':'. '):'')+s);
+    r.tx=r.tx||{};(r.tx[f]=r.tx[f]||[]).push({id:it.id,s});txUse(it.id);txAfter(r,[f]);return}
+  if(b.dataset.txrm){const L=(r.tx&&r.tx[f])||[],e2=L.find(x=>x.id===b.dataset.txrm);if(e2){setPath(r,p,String(getPath(r,p)||'').replace(e2.s,'').replace(/\s{2,}/g,' ').replace(/^\s*[.;,]\s*/,'').trim());r.tx[f]=L.filter(x=>x!==e2)}txAfter(r,[f]);return}
+  if(b.dataset.txfix!=null){setPath(r,p,txSpellFix(getPath(r,p)));txAfter(r,[f]);return}
+  if(b.dataset.txall!=null){TXUI.open[f]=!TXUI.open[f];o.p.innerHTML=txPanelInner(r,f);return}
+  if(b.dataset.txnew!=null){const el=$(`[data-f="${p}"]`);let sel='';if(el&&el.selectionEnd>el.selectionStart)sel=el.value.slice(el.selectionStart,el.selectionEnd);const{F}=txFacts(r);
+    const grp={comOuv:['Ouvrants'],mecaCom:['Ventilation mécanique'],ecom:['Bouches et grilles'],scom:['Bouches et grilles'],comConst:['Constats','Pièce aveugle']}[f]||[];
+    txEdit({z:f,t:sel||'',c:[...F].filter(x=>RFL.has(x)&&grp.includes(RFL.get(x)[2])&&!/^(be|bs|meca|meca\.non)$|\.tous$|seul|^av$/.test(x))},{room:r,after:()=>{o.p.innerHTML=txPanelInner(r,f)}});return}},true);
+document.addEventListener('input',e=>{const q=e.target.closest('.txs [data-txq]');if(!q)return;const o=txRoomOf(q);if(!o)return;TXUI.q[o.f]=q.value;clearTimeout(txPanelsSoon.qt);txPanelsSoon.qt=setTimeout(()=>{o.p.innerHTML=txPanelInner(o.r,o.f);const n=o.p.querySelector('[data-txq]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},200)});
+/* ---- éditeur d'un texte type ---- */
+function txEdit(it,opt){opt=opt||{};const isE=TXE.includes(it.z),x=Object.assign({c:[],t:'',z:'comConst'},JSON.parse(JSON.stringify(it)));let ov=$('#txov');if(!ov){ov=document.createElement('div');ov.id='txov';ov.className='txov';document.body.appendChild(ov)}
+  const draw=()=>{const E=TXE.includes(x.z),facts=E?EFACTS.map(([id,l])=>[id,l,'Fiche établissement']):RFACTS.map(([id,l,g])=>[id,l,g]),groups=[...new Set(facts.map(f=>f[2]))],vars=E?TXVE:TXVR,zones=it.def?[x.z]:(opt.room?TXR:Object.keys(TXZ));
+    ov.innerHTML=`<div class="txdlg card" role="dialog" aria-modal="true" aria-label="Texte type"><div class="rpfh"><h2 style="margin:0">${it.id?'Modifier le texte type':'Nouveau texte type'}</h2><span class="grow"></span><button type="button" class="btn sm ghost" data-txx aria-label="Fermer">✕</button></div>
+      <label class="f">Rubrique<select data-txz ${it.def?'disabled':''}>${zones.map(z=>`<option value="${z}" ${z===x.z?'selected':''}>${esc(TXZ[z])}</option>`).join('')}</select></label>
+      <label class="f">Texte<textarea data-txt rows="3">${esc(x.t)}</textarea></label>
+      <div class="txvars"><span class="hint">Insérer :</span>${vars.map(([k,l])=>`<button type="button" class="chip sm" data-txv="${k}" title="${esc(l)}">{${k}}</button>`).join('')}<button type="button" class="chip sm" data-txacc title="Accord selon le nombre">accord</button></div>
+      <p class="hint" style="margin:4px 0 8px">{na} → 3 · {na:l} → trois · {na:lf} → une, deux… (féminin) · {na|ouvrant inaccessible|ouvrants inaccessibles} → accord selon le nombre. Le texte commence toujours par une majuscule.</p>
+      <div class="f" style="font-weight:600;font-size:14px">Situations <span class="hint" style="font-weight:400">${E?'— le texte est ajouté à la fiche quand toutes les situations cochées sont réunies ; sans situation, il est toujours ajouté':'— le texte est proposé quand toutes les situations cochées sont réunies ; sans situation, il reste disponible dans « Tous les textes »'}</span></div>
+      <div class="txfacts">${groups.map(g=>`<div class="txg"><span class="hint">${esc(g)}</span><div class="chips">${facts.filter(f=>f[2]===g).map(([id,l])=>`<button type="button" class="chip sm" data-txc="${esc(id)}" aria-pressed="${x.c.includes(id)}">${esc(l)}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="txprev" id="txprev"></div>
+      <div class="rpfh" style="margin-top:12px">${it.def?'<button type="button" class="btn sm" data-txorig>Rétablir le texte d\'origine</button>':''}${it.id&&!it.def?'<button type="button" class="btn sm del" data-txdel>Supprimer</button>':''}<span class="grow"></span><button type="button" class="btn" data-txx>Annuler</button><button type="button" class="btn pri" data-txok>Enregistrer</button></div></div>`;
+    ov.hidden=false;prev();setTimeout(()=>{const t=ov.querySelector('[data-txt]');if(t)t.focus()},30)};
+  let XC=null;const prev=()=>{const P=$('#txprev');if(!P)return;XC=XC||txExamples();const E=TXE.includes(x.z),miss=new Set();let ex=[],n=0;
+    if(E){for(const o of XC.visits())if(x.c.every(c=>o.F.has(c))){n++;if(ex.length<3)ex.push([o.v.etab+' · '+frDate(o.v.date),txRender(x.t,o.V,miss)])}}
+    else{const L=opt.room?[Object.assign({r:opt.room},txFacts(opt.room))].concat(XC.rooms.filter(o=>o.r!==opt.room)):XC.rooms;for(const o of L){if(x.c.length&&!x.c.every(c=>o.F.has(c)))continue;n++;if(ex.length<3)ex.push([(o.r.salle||'Pièce')+(o.r===opt.room?' (pièce ouverte)':''),txRender(x.t,o.V,miss)])}}
+    const sp=txSpell(x.t.replace(/\{[^}]*\}/g,'')),VF={nf:'ouv.nf',na:'ouv.na',nm:'ouv.nm',Genc:'grille.enc',Gcas:'grille.cas',Gobt:'grille.obt',Enf:'be.nf',Eenc:'be.enc',Eobt:'be.obt',Snf:'bs.nf',Senc:'bs.enc',Sobt:'bs.obt'};
+    const need=E?[]:[...new Set([...x.t.matchAll(/\{(\w+)/g)].map(m=>VF[m[1]]).filter(f=>f&&!x.c.includes(f)))];
+    P.innerHTML=(need.length?`<p class="dkwarn" style="margin:8px 0 0">Le texte contient un nombre qui peut valoir zéro : cochez aussi ${need.map(f=>`<button type="button" class="chip sm" data-txc="${f}" aria-pressed="false">${esc(RFL.get(f)[1])}</button>`).join(' ')}</p>`:'')+`<div class="f" style="font-weight:600;font-size:14px;margin-top:8px">Aperçu</div>${x.t.trim()?ex.map(([w,s])=>`<p style="margin:4px 0"><span class="hint">${esc(w)} :</span> ${esc(s)}</p>`).join('')||'<p class="hint">Aucune pièce de la base ne réunit ces situations.</p>':'<p class="hint">Saisissez le texte.</p>'}
+      <p class="hint" style="margin:2px 0">${E?n+' visite'+(n>1?'s':''):n+' pièce'+(n>1?'s':'')} de la base ${x.c.length?'réuni'+(n>1?'ssent':'t')+' ces situations':''}.</p>${miss.size?`<p class="dkwarn">Variable inconnue : ${[...miss].map(esc).join(', ')}</p>`:''}${sp.length?`<p class="dkwarn">Orthographe : ${sp.map(([a,b])=>`« ${esc(a)} » → ${esc(b)}`).join(' · ')}</p>`:''}`};
+  const close=()=>{ov.hidden=true;ov.innerHTML=''};
+  ov.onclick=async e=>{const b=e.target.closest('button');if(e.target===ov){close();return}if(!b)return;
+    if(b.dataset.txx!=null){close();return}
+    if(b.dataset.txc){const i=x.c.indexOf(b.dataset.txc);if(i<0)x.c.push(b.dataset.txc);else x.c.splice(i,1);if(b.closest('#txprev')){x.t=ov.querySelector('[data-txt]').value;draw();return}b.setAttribute('aria-pressed',String(i<0));prev();return}
+    const ta=ov.querySelector('[data-txt]');const ins=s=>{const a=ta.selectionStart,z=ta.selectionEnd;ta.value=ta.value.slice(0,a)+s+ta.value.slice(z);ta.focus();ta.selectionStart=ta.selectionEnd=a+s.length;x.t=ta.value;prev()};
+    if(b.dataset.txv){ins('{'+b.dataset.txv+'}');return}
+    if(b.dataset.txacc!=null){const k=(ta.value.slice(0,ta.selectionStart).match(/\{(\w+)(?::\w+)?\}[^{}]*$/)||[])[1]||(TXE.includes(x.z)?'n':'na');ins(`{${k}|singulier|pluriel}`);return}
+    if(b.dataset.txorig!=null){const o=ETXD.get(it.id);x.t=o.t;x.c=o.c.slice();x.off=false;draw();return}
+    if(b.dataset.txdel!=null){if(!b.dataset.c){b.dataset.c=1;b.textContent='Confirmer la suppression';return}await txSaveItems([{id:it.id,z:x.z,t:x.t,c:x.c,del:1}]);close();toast('Texte supprimé.');if(opt.after)opt.after();return}
+    if(b.dataset.txok!=null){x.t=ta.value.trim();if(!x.t){toast('Le texte est vide.');return}const sp=txSpell(x.t.replace(/\{[^}]*\}/g,''));if(sp.length&&!b.dataset.c){b.dataset.c=1;b.textContent='Enregistrer quand même';toast('Vérifiez l\'orthographe signalée.');return}
+      const o={id:it.id||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),z:x.z,t:x.t,c:x.c};if(it.def){o.def=1;o.ord=x.ord}else if(TXE.includes(x.z))o.ord=x.ord||(Math.max(0,...txAll().filter(y=>y.z===x.z).map(y=>y.ord||0))+10);if(x.off)o.off=1;
+      b.disabled=true;await txSaveItems([o]);drawTextes.xc=null;close();toast('Texte type enregistré'+(NET.on?' dans la bibliothèque partagée.':' sur ce poste.'));if(opt.after)opt.after();return}};
+  ov.oninput=e=>{if(e.target.matches('[data-txt]')){x.t=e.target.value;clearTimeout(ov.pt);ov.pt=setTimeout(prev,250)}};
+  ov.onchange=e=>{if(e.target.matches('[data-txz]')){x.z=e.target.value;const E=TXE.includes(x.z);x.c=x.c.filter(c=>E?EFL.has(c):RFL.has(c));draw()}};
+  ov.onkeydown=e=>{if(e.key==='Escape')close()};
+  draw()}
+function txExamples(){const R=MEM.rooms.map(r=>Object.assign({r},txFacts(r)));let VX=null;
+  return{rooms:R,visits:()=>VX||(VX=MEM.visits.map(v=>{const rs=roomsOf(v.id);return rs.length?Object.assign({v},etabCtx(v,rs)):null}).filter(Boolean))}}
+/* ---- écran « Textes types » ---- */
+const TQ={z:'comOuv',q:'',f:'',off:false};
+async function renderTextes(){ST.view='textes';await txLoad(true);drawTextes.xc=null;const ro=NET.ro;
+  $('#app').innerHTML=`<div class="dkwrap"><div class="apptop dktop"><button class="btn sm back" data-go="#/" aria-label="Retour">←</button><div class="grow"><h1>Textes types</h1><div class="sub" id="txsub"></div></div>
+    ${ro?'':'<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm pri" id="txnew">Nouveau texte</button><label class="btn sm">Importer…<input type="file" id="tximp" accept=".json,application/json" hidden></label><button class="btn sm" id="txexp">Exporter</button><button class="btn sm" id="txortho">Corriger l\'orthographe des commentaires…</button></div>'}</div><div id="txbody"></div></div>`;
+  const nw=$('#txnew');if(nw)nw.onclick=()=>txEdit({z:TQ.z,t:'',c:[]},{after:drawTextes});
+  const im=$('#tximp');if(im)im.onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=await txImport(f);toast(n+' textes importés.');drawTextes()}catch(err){toast('Import impossible : '+err.message,5000)}};
+  const ex=$('#txexp');if(ex)ex.onclick=()=>saveBlob(new Blob([JSON.stringify(Object.assign({},TXT,{format:'emav-textes'}),null,1)],{type:'application/json'}),'bibliotheque_textes_emav_'+new Date().toISOString().slice(0,10)+'.json');
+  const ot=$('#txortho');if(ot)ot.onclick=async()=>{const d=txOrthoRap();if(!d.pieces.length){toast('Aucune faute connue dans les commentaires de la base.');return}await rapSetData(d);RQ.vid=null;RQ.s='todo';RQ.f='all';go('#/rap')};
+  drawTextes()}
+function drawTextes(){const B=$('#txbody');if(!B)return;const all=txAll(),Z=Object.keys(TXZ),q=plain(TQ.q),U=txUses();
+  $('#txsub').textContent=`${all.filter(x=>TXR.includes(x.z)).length} textes de pièce, ${all.filter(x=>TXE.includes(x.z)).length} textes de fiche établissement · ${NET.on?'bibliothèque partagée par tous les postes (base réseau)':'bibliothèque enregistrée sur ce poste'}${NET.ro?' · consultation : lecture seule':''}`;
+  const E=TXE.includes(TQ.z),facts=E?EFACTS.map(([id,l])=>[id,l]):RFACTS.map(([id,l,g])=>[id,g+' : '+l]);
+  let L=all.filter(x=>x.z===TQ.z&&(TQ.off||!x.off)&&(!TQ.f||x.c.includes(TQ.f))&&(!q||plain(x.t).includes(q)));
+  const fo=new Map(RFACTS.map((f,i)=>[f[0],i])),fk=x=>x.c.length?Math.min(...x.c.map(c=>fo.has(c)?fo.get(c):999))*10+x.c.length:99999;
+  L.sort(E?(a,b)=>(a.ord||0)-(b.ord||0):(a,b)=>fk(a)-fk(b)||a.t.localeCompare(b.t,'fr'));
+  const XC=drawTextes.xc||(drawTextes.xc=txExamples());
+  const ex=x=>{if(E){for(const o of XC.visits())if(x.c.every(c=>o.F.has(c)))return txRender(x.t,o.V);return''}for(const o of XC.rooms)if(x.c.length&&x.c.every(c=>o.F.has(c)))return txRender(x.t,o.V);return''};
+  const S2={};for(const[k]of TXVR)S2[k]=2;S2.salle='Classe 1';for(const[k]of TXVE)S2[k]=k.startsWith('liste')?'Classe 1, Dortoir':k==='detailOuv'?'20 % sont non fonctionnels':k==='detailBouches'?'2 sont encrassées':k==='detailG'?'2 encrassées':k==='mecaWhere'?'par une ventilation mécanique':k==='mecaKoWhere'?'':k==='evolution'?'':2;
+  let h=`<div class="card"><div class="chips">${Z.map(z=>`<button class="chip" data-tqz="${z}" aria-pressed="${TQ.z===z}">${esc(TXZ[z])} <small>${all.filter(x=>x.z===z&&!x.off).length}</small></button>`).join('')}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><input type="search" id="tqq" placeholder="Rechercher…" value="${esc(TQ.q)}" style="max-width:280px"><select id="tqf" style="max-width:360px"><option value="">Toutes les situations</option>${facts.map(([id,l])=>`<option value="${esc(id)}" ${TQ.f===id?'selected':''}>${esc(l)}</option>`).join('')}</select><label class="rpck"><input type="checkbox" id="tqo" ${TQ.off?'checked':''}> Afficher les textes désactivés</label></div>
+    <p class="hint" style="margin:8px 0 0">${E?'Ces textes composent la fiche établissement, dans l\'ordre ci-dessous, selon les situations de la visite. Un texte modifié ici change toutes les fiches (sauf celles dont les textes ont été modifiés à la main).':'Ces textes sont proposés sous le commentaire de la pièce quand toutes leurs situations sont réunies. Les nombres et les accords se mettent à jour si la pièce change.'}</p></div>`;
+  h+=`<div class="txlist">${L.map((x,i)=>{const s=ex(x),mod=x.def&&ETXD.has(x.id)&&(x.t!==ETXD.get(x.id).t||String(x.c)!==String(ETXD.get(x.id).c));
+    return`<div class="card txit${x.off?' off':''}" data-tid="${esc(x.id)}"><div class="rpfh" style="align-items:flex-start"><div class="grow" style="min-width:0"><div class="txtext">${esc(s||txRender(x.t,S2))}${s||!/\{/.test(x.t)?'':' <span class="hint">(exemple)</span>'}</div>${/\{/.test(x.t)?`<div class="txtpl">${esc(x.t)}</div>`:''}
+      <div class="chips" style="margin-top:6px">${x.c.length?x.c.map(c=>`<span class="badge none">${esc(E?(EFL.get(c)||c):((RFL.get(c)||[0,c])[1]))}</span>`).join(''):`<span class="badge none">${E?'Toujours':'Sans situation : dans « Tous les textes »'}</span>`}${x.def?`<span class="badge draft">${mod?'Texte d\'origine modifié':'Texte d\'origine'}</span>`:''}${U[x.id]?`<span class="hint">utilisé ${U[x.id]} fois sur ce poste</span>`:''}${x.off?'<span class="badge none">Désactivé</span>':''}</div></div>
+      ${NET.ro?'':`<div class="row" style="gap:4px;flex-wrap:wrap;justify-content:flex-end">${E?`<button class="btn sm ghost" data-tup="${i}" ${i?'':'disabled'} aria-label="Monter">↑</button><button class="btn sm ghost" data-tdn="${i}" ${i<L.length-1?'':'disabled'} aria-label="Descendre">↓</button>`:''}<button class="btn sm" data-ted>Modifier</button><button class="btn sm ghost" data-toff>${x.off?'Activer':'Désactiver'}</button></div>`}</div></div>`}).join('')||'<div class="card"><p class="hint" style="margin:0">Aucun texte.</p></div>'}</div>`;
+  B.innerHTML=h;
+  B.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tqz){TQ.z=b.dataset.tqz;TQ.f='';drawTextes();return}
+    const c=b.closest('[data-tid]'),it=c&&txItem(c.dataset.tid);if(!it)return;
+    if(b.dataset.ted!=null){txEdit(it,{after:drawTextes});return}
+    if(b.dataset.toff!=null){await txSaveItems([Object.assign({},it,{off:it.off?0:1})]);drawTextes();return}
+    if(b.dataset.tup!=null||b.dataset.tdn!=null){const i=+(b.dataset.tup!=null?b.dataset.tup:b.dataset.tdn),j=b.dataset.tup!=null?i-1:i+1,o=L[j];if(!o)return;
+      const all2=txAll().filter(x=>x.z===TQ.z).sort((a,b)=>(a.ord||0)-(b.ord||0));all2.forEach((x,k)=>x.ord=(k+1)*10);const a=all2.find(x=>x.id===it.id),bb=all2.find(x=>x.id===o.id);const t=a.ord;a.ord=bb.ord;bb.ord=t;
+      await txSaveItems(all2.map(x=>Object.assign({},x)));drawTextes();return}};
+  const tq=$('#tqq');tq.oninput=()=>{clearTimeout(tq.t);tq.t=setTimeout(()=>{TQ.q=tq.value;drawTextes();const n=$('#tqq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)};
+  $('#tqf').onchange=e=>{TQ.f=e.target.value;drawTextes()};$('#tqo').onchange=e=>{TQ.off=e.target.checked;drawTextes()}}
+/* ---- corrections d'orthographe des commentaires existants (écran de rapprochement) ---- */
+function txOrthoRap(){const pieces=[],visites={};
+  for(const r of MEM.rooms){const ch={};for(const f of TXR){const b=String(getPath(r,txPath(f))||'');if(!b.trim())continue;const p=txSpellFix(b);if(p!==b)ch[f]={base:b,word:'',prop:p,k:'ortho',why:[]}}
+    if(!Object.keys(ch).length)continue;const v=MEM.visits.find(x=>x.id===r.visitId);if(!v)continue;visites[v.id]={etab:v.etab||'',date:String(v.date||'').slice(0,10),sc:v.sc||''};pieces.push({rid:r.id,vid:v.id,astech:r.astech||'',salle:r.salle||'',niveau:r.niveau||'',fn:'',ch})}
+  return{format:'emav-rapprochement',version:1,src:'ortho',at:Date.now(),source:'Corrections d\'orthographe',stats:{},nonRattachees:[],illisibles:[],visites,pieces,synth:[]}}
+/* Textes automatiques de la fiche établissement : textes types (zones obs / reco / good) */
+function autoTexts(v,rs){const X=etabCtx(v,rs),o={obs:[],reco:[],good:[]};
+  const L=(TXI.size?txAll():ETX0).filter(x=>TXE.includes(x.z)&&!x.off).sort((a,b)=>(a.ord||0)-(b.ord||0));
+  for(const x of L){if(!(x.c||[]).every(c=>X.F.has(c)))continue;const s=txRender(x.t,X.V);if(s)o[x.z].push(s)}
+  return{obs:o.obs.join(' '),reco:o.reco.map(x=>'- '+x).join('\n'),good:o.good.map(x=>'- '+x).join('\n'),A:X.A}}
+
 /* ================= nouvelle visite ================= */
 function renderNewVisit(){
   const C=etabCandidates();
@@ -928,8 +1516,8 @@ function renderVisit(){
   else if(ST.tab==='plan'){ST.prevRi=P?prevRiSet(v,P):null;
     if(P){const lvs=[...new Set(P.rooms.map(r=>r.l))].sort((a,b)=>lvOrder(a)-lvOrder(b));if(!lvs.includes(ST.lv))ST.lv=lvs[0];
       body+=`<div class="card"><div class="row" style="margin-bottom:8px">${(v.scs||[]).length>1?`<select id="vsc" style="width:auto">${v.scs.map(s=>`<option ${s===v.sc?'selected':''}>${s}</option>`).join('')}</select>`:''}<div class="chips">${lvs.map(l=>{const n=P.rooms.filter(r=>r.l===l&&rs.some(x=>x.ri===r.i&&x.sc===v.sc)).length;return`<button class="chip" data-lv="${l}" aria-pressed="${l===ST.lv}">${LVL_LAB(l)}${n?' · '+n:''}</button>`}).join('')}</div></div>
-        ${(()=>{const el=P.rooms.filter(eligible),n=el.length,dn=rs.filter(r=>r.sc===v.sc&&r.ri!=null&&eligible(P.rooms[r.ri])).length,tg=regTarget(n);
-          return`<div class="regbox"><b>${n} pièce${n>1?'s':''} à investiguer</b> sur ce plan (pièces utilisées par les enfants, en plus foncé) · objectif réglementaire : <b>${tg}</b> · évaluées : <b>${dn}</b>${dn>=tg&&tg?' ✓':''}<br><span class="hint">Moins de 6 pièces éligibles : toutes ; 6 ou plus : 50 %, réparties sur les bâtiments et les étages, entre 5 et 20 pièces.</span></div>`})()}
+        ${(()=>{const el=elRooms(v,P),n=el.length,dn=elDone(v,P,rs),tg=regTarget(n),scp=vScope(v,P);
+          return`<div class="regbox"><b>${n} pièce${n>1?'s':''} à investiguer</b> ${scp?'pour cet établissement (plan partagé avec une autre structure)':'sur ce plan'} (pièces utilisées par les enfants, en plus foncé) · objectif réglementaire : <b>${tg}</b> · évaluées : <b>${dn}</b>${dn>=tg&&tg?' ✓':''}<br><span class="hint">Moins de 6 pièces éligibles : toutes ; 6 ou plus : 50 %, réparties sur les bâtiments et les étages, entre 5 et 20 pièces.</span></div>`})()}
         <div class="row" style="margin:0 0 8px;gap:8px;align-items:center;flex-wrap:wrap"><p class="hint grow" style="margin:0">Touchez une pièce pour la renseigner. Les pièces déjà évaluées prennent la couleur de leur bilan.</p><span class="hint">Étiquettes</span>${labSeg()}</div>
         <div class="planbox" id="planbox"><div class="planctl"><button id="zin" aria-label="Zoomer">+</button><button id="zout" aria-label="Dézoomer">−</button><button id="zfit" aria-label="Recadrer" style="font-size:15px">⤢</button></div><div id="plansvg"></div></div>
         ${legendHTML('syn')}</div>`}
@@ -950,7 +1538,7 @@ function renderVisit(){
       <li><b>photos/</b> : ${np} photo${np>1?'s':''}, nommées par établissement, pièce et catégorie ;</li>
       <li><b>Fiche_etablissement.pdf</b> et <b>Fiches_pieces.pdf</b> (avec ou sans bandeau bleu, au choix), et les mêmes fiches en page web.</li></ul>
       ${todo.length?`<p class="err">${todo.length} pièce${todo.length>1?'s ne sont pas terminées':' n\'est pas terminée'} : elle${todo.length>1?'s seront exportées':' sera exportée'} quand même.</p>`:''}
-      <div class="row"><button class="btn pri grow" id="xzip">Exporter (.zip)</button><button class="btn grow" id="xmail">✉ Exporter et envoyer par email</button></div><div class="row" id="xpcrow" hidden><button class="btn pri grow" id="xpc">⇪ Envoyer au poste (réseau local)</button></div><p class="hint" id="xst" role="status"></p></div>
+      <div class="row"><button class="btn pri grow" id="xzip">Exporter (.zip)</button><button class="btn grow" id="xmail">✉ Exporter et envoyer par email</button></div><p class="hint" id="xst" role="status"></p></div>
       <div class="card"><h2>Fiches</h2><div class="row"><button class="btn" id="xfe">Fiche établissement</button><button class="btn" id="xfp">Fiches des pièces</button></div></div>`;
   }
   shell(v.etab,`${frDate(v.date)} · ${done}/${rs.length} pièce${rs.length>1?'s':''} terminée${done>1?'s':''}`,'#/',body,'',nav);
@@ -964,7 +1552,6 @@ function renderVisit(){
   if(ST.tab==='synthese'){bindSynth(v)}
   if(ST.tab==='export'){
     $('#xzip').onclick=()=>exportZip(v).catch(e=>{$('#xst').textContent='Export impossible : '+e.message});
-    posteDispo().then(ok=>{const r=$('#xpcrow');if(r)r.hidden=!ok});if($('#xpc'))$('#xpc').onclick=()=>sendPoste(v).catch(e=>{$('#xst').textContent='Envoi impossible : '+e.message+'. Le poste est-il allumé, sur le même réseau, avec Telephone_EMAV.bat ouvert ?'});
     $('#xmail').onclick=()=>exportMail(v).catch(e=>{$('#xst').textContent='Envoi impossible : '+e.message});
     $('#xfe').onclick=()=>showReport('etab',v);$('#xfp').onclick=()=>showReport('rooms',v);
   }
@@ -976,7 +1563,7 @@ function renderVisit(){
   }
   if(NET.ro)roLock();
 }
-function roLock(){$$('main input,main select,main textarea').forEach(x=>{if(x.type!=='search')x.disabled=true});for(const id of['#vdel','#addfree','#sreset','#prevadd','#xpcrow'])$$(id).forEach(x=>x.hidden=true)}
+function roLock(){$$('main input,main select,main textarea').forEach(x=>{if(x.type!=='search')x.disabled=true});for(const id of['#vdel','#addfree','#sreset','#prevadd'])$$(id).forEach(x=>x.hidden=true)}
 async function newRoom(v,ri){if(NET.ro){toast('Poste en consultation : la saisie se fait sur un poste en mode travail.');return}
   const P=getPlan(v.sc),pr=ri!=null&&P?P.rooms[ri]:null;if(pr&&!eligible(pr))toast('Pièce a priori non concernée par l\'évaluation réglementaire : vous pouvez la renseigner quand même.',3500);
   const r=roomShell(v,v.sc,ri);
@@ -987,6 +1574,23 @@ async function newRoom(v,ri){if(NET.ro){toast('Poste en consultation : la saisie
 /* ---- plan interactif ---- */
 function planBox(rooms){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rooms)for(const g of r.rings)for(const[x,y]of g){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return{x0,y0,x1,y1}}
 const ringPath=(rings,tx)=>rings.map(g=>'M'+g.map(([x,y])=>tx(x,y)).join('L')+'Z').join('');
+/* figurés des plans : marches des escaliers, croix des ascenseurs (repérés d'après le nom de la pièce) */
+let FIGN=0;
+function figKind(r){const t=String((r.s||'')+' '+(r.t||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ');
+  if(/\b(ASCENSEURS?|MONTE ?(CHARGES?|PLATS?|PERSONNES?|MALADES?)|ELEVATEURS?|PLATE ?FORME ELEVATRICE)\b/.test(t))return'asc';
+  if(/\bSOUS (L )?(ESCALIERS?|ESC|ESCAL)\b/.test(t))return'';
+  return/\b(ESCALIERS?|ESCAL|ESC|CAGE D ?ESCALIER|EMMARCHEMENTS?|GRADINS?)\b/.test(t)?'esc':''}
+function figRect(g){let best=null;for(let i=0;i<g.length;i++){const p=g[i],q=g[(i+1)%g.length],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L<1e-6)continue;const ux=dx/L,uy=dy/L;let a0=1e18,a1=-1e18,b0=1e18,b1=-1e18;
+    for(const s of g){const x=s[0]*ux+s[1]*uy,y=-s[0]*uy+s[1]*ux;if(x<a0)a0=x;if(x>a1)a1=x;if(y<b0)b0=y;if(y>b1)b1=y}const A=(a1-a0)*(b1-b0);
+    if(!best||A<best.A){const cx=(a0+a1)/2,cy=(b0+b1)/2;best={A,c:[cx*ux-cy*uy,cx*uy+cy*ux],u:[ux,uy],v:[-uy,ux],a:(a1-a0)/2,b:(b1-b0)/2}}}
+  if(best&&best.b>best.a){const{u,v,a,b}=best;best.u=v;best.v=[-u[0],-u[1]];best.a=b;best.b=a}return best}
+function figLayer(rooms,tx){let s='';for(const r of rooms||[]){if(!r||!r.rings||!r.rings.length)continue;const k=figKind(r);if(!k)continue;
+  const g=r.rings.reduce((a,c)=>c.length>a.length?c:a),R=figRect(g);if(!R||R.a<0.3)continue;const{c,u,v,a,b}=R,P=(x,y)=>String(tx(x,y)).split(/[ ,]+/).map(Number),L=[];
+  if(k==='esc'){const p0=P(c[0],c[1]),p1=P(c[0]+1,c[1]),pxm=Math.hypot(p1[0]-p0[0],p1[1]-p0[1])||1,d=Math.max(0.28,R.a/40,3.2/pxm),e=b*1.05;for(let t=-a+d/2;t<a;t+=d){const x=c[0]+u[0]*t,y=c[1]+u[1]*t;L.push([[x-v[0]*e,y-v[1]*e],[x+v[0]*e,y+v[1]*e]])}}
+  else{const Q=(sa,sb)=>[c[0]+u[0]*a*sa+v[0]*b*sb,c[1]+u[1]*a*sa+v[1]*b*sb];L.push([Q(-1,-1),Q(1,1)],[Q(-1,1),Q(1,-1)],[Q(-1,-1),Q(1,-1)],[Q(1,-1),Q(1,1)],[Q(1,1),Q(-1,1)],[Q(-1,1),Q(-1,-1)])}
+  const id='fig'+(++FIGN);s+=`<clipPath id="${id}"><path d="${ringPath(r.rings,tx)}"/></clipPath><path d="${L.map(([p,q])=>{const A=P(p[0],p[1]),B=P(q[0],q[1]);return`M${A[0].toFixed(1)} ${A[1].toFixed(1)}L${B[0].toFixed(1)} ${B[1].toFixed(1)}`}).join('')}" stroke="#4f5d61" stroke-opacity=".75" stroke-width="${k==='asc'?1:0.7}" fill="none" clip-path="url(#${id})" pointer-events="none"/>`}
+  return s}
+const FIG_LEG=k=>k==='esc'?'<svg width="14" height="12" viewBox="0 0 14 12" style="vertical-align:-1px;margin-right:6px"><rect x=".5" y=".5" width="13" height="11" fill="#f4f6f6" stroke="#9aa8aa"/><path d="M3 1V11M6 1V11M9 1V11M12 1V11" stroke="#4f5d61"/></svg>escalier':'<svg width="14" height="12" viewBox="0 0 14 12" style="vertical-align:-1px;margin-right:6px"><rect x=".5" y=".5" width="13" height="11" fill="#f4f6f6" stroke="#4f5d61"/><path d="M1 1L13 11M1 11L13 1" stroke="#4f5d61"/></svg>ascenseur';
 function centroid(r){let cx=0,cy=0,n=0,x0=1e9,x1=-1e9;for(const[x,y]of r.rings[0]){cx+=x;cy+=y;n++;if(x<x0)x0=x;if(x>x1)x1=x}return{x:cx/n,y:cy/n,w:x1-x0}}
 const ICO={
  win:(c='#16486e')=>`<rect x="1" y="1" width="16" height="16" rx="3" fill="#fff" stroke="${c}" stroke-width="1.4"/><rect x="4" y="3.5" width="10" height="11" rx="1" fill="#cfe3f3" stroke="${c}" stroke-width="1.2"/><line x1="9" y1="3.5" x2="9" y2="14.5" stroke="${c}" stroke-width="1.2"/>`,
@@ -1002,22 +1606,23 @@ function legendHTML(mode,withDraft=true){
   else it=[[1,'100 %'],[0.75,'75 à 99 %'],[0.5,'50 à 74 %'],[0,'moins de 50 %']].map(([x,l])=>`<span><i style="background:${ratioHex(x)}"></i>${l}</span>`).join('')+`<span><i style="background:#e3e8eb"></i>${m==='ouv'?'aucun ouvrant':'aucune bouche'}</span>`;
   return seg+`<div class="leg">${it}${withDraft?(ST.prevRi&&ST.prevRi.size?'<span><i style="background:#fff;border:2px dashed #b7791f"></i>évaluée à la visite précédente</span>':'')+'<span><i style="background:#cfe0ef"></i>en cours</span><span><i style="background:#bccbd7;border:1px solid #6c8193"></i>à investiguer</span>':''}<span><i style="background:#f4f6f7;border:1px solid #b9c5c4"></i>${withDraft?'autre pièce':'non évaluée'}</span></div>
    <div class="leg">${m!=='bou'?`<span>${icoSVG('win')} ouvrants fonctionnels / total</span>`:''}${m!=='ouv'?`<span>${icoSVG('vent')} bouches fonctionnelles non encrassées / total</span>`:''}<span>${icoSVG('grille')} entrées d'air sur menuiserie en bon état / total</span><span>${icoSVG('warn')} désordre signalé</span></div>
-   <p class="hint" style="margin:2px 0 0">${m==='syn'?'Satisfaisants : tous les ouvrants sont fonctionnels, accessibles et manœuvrables, et toutes les bouches sont fonctionnelles et propres. Insuffisants : aucun moyen d\'aération utilisable, ou moins de la moitié des ouvrants et des bouches en bon état.':m==='ouv'?'Part des ouvrants à la fois fonctionnels, accessibles et manœuvrables.':'Part des bouches et grilles fonctionnelles et non encrassées (entrées et sorties d\'air).'}</p>`;
+   <p class="hint" style="margin:2px 0 0">${m==='syn'?'Satisfaisants : tous les ouvrants sont fonctionnels, accessibles et manœuvrables, et toutes les bouches sont fonctionnelles (une bouche encrassée reste fonctionnelle, une bouche obturée ne l\'est pas). Insuffisants : aucun moyen d\'aération utilisable, ou moins de la moitié des ouvrants et des bouches en bon état.':m==='ouv'?'Part des ouvrants à la fois fonctionnels, accessibles et manœuvrables.':'Part des bouches et grilles fonctionnelles et non encrassées (entrées et sorties d\'air).'}</p>`;
 }
 const astShort=a=>{a=String(a||'').toUpperCase().replace(/\s+/g,'');return(a.match(/L\d{3}(?:\.\d{1,2})?$/)||[''])[0]||a};
 const labSeg=()=>`<div class="seg labseg" role="group" aria-label="Étiquettes des pièces sur le plan">${[['nom','Nom'],['astech','ASTECH'],['both','Les deux']].map(([k,l])=>`<button type="button" data-lab="${k}" aria-pressed="${(ST.lab||'nom')===k}">${l}</button>`).join('')}</div>`;
-function planSVG(P,lv,rooms,W,H,view,mode,interactive,opt){opt=opt||{};const LB=ST.lab||'nom';
+function planSVG(P,lv,rooms,W,H,view,mode,interactive,opt){opt=opt||{};const LB=ST.lab||'nom',SCP=interactive&&ST.visitId?vScope(curVisit(),P):null,elg=p=>eligible(p)&&(!SCP||SCP.has(p.i));
   const pr=P.rooms.filter(r=>r.l===lv);if(!pr.length)return'';const bb=planBox(pr);
   let v=view;if(!v){const w=bb.x1-bb.x0||1,h=bb.y1-bb.y0||1,k=Math.max(w/(W-20),h/(H-20));v={cx:(bb.x0+bb.x1)/2,cy:(bb.y0+bb.y1)/2,k}}
   const tx=(x,y)=>(W/2+(x-v.cx)/v.k).toFixed(1)+' '+(H/2-(y-v.cy)/v.k).toFixed(1);
   const byRi=new Map();for(const r of rooms)if(r.sc===P.s&&r.ri!=null)byRi.set(r.ri,r);
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, sans-serif"><rect width="${W}" height="${H}" fill="#fbfcfc"/>`;
   for(const b of P.bats)s+=`<path d="${ringPath(b.rings,tx)}" fill="none" stroke="#dde3e6"/>`;
-  for(const pr1 of pr){const r=byRi.get(pr1.i),el=eligible(pr1),pvr=!r&&interactive&&ST.prevRi&&ST.prevRi.has(pr1.i);s+=`<path d="${ringPath(pr1.rings,tx)}" fill="${roomFill(r,mode,el&&interactive)}" stroke="${r?'#27343a':pvr?'#b7791f':el&&interactive?'#6c8193':'#b3bec4'}" stroke-width="${r?1.3:pvr?2.2:el&&interactive?1:0.6}"${pvr?' stroke-dasharray="6 3"':''} ${interactive?`data-ri="${pr1.i}" style="cursor:pointer"`:''}/>`}
+  for(const pr1 of pr){const r=byRi.get(pr1.i),el=elg(pr1),pvr=!r&&interactive&&ST.prevRi&&ST.prevRi.has(pr1.i);s+=`<path d="${ringPath(pr1.rings,tx)}" fill="${roomFill(r,mode,el&&interactive)}" stroke="${r?'#27343a':pvr?'#b7791f':el&&interactive?'#6c8193':'#b3bec4'}" stroke-width="${r?1.3:pvr?2.2:el&&interactive?1:0.6}"${pvr?' stroke-dasharray="6 3"':''} ${interactive?`data-ri="${pr1.i}" style="cursor:pointer"`:''}/>`}
+  s+=figLayer(pr,tx);
   for(const pr1 of pr){const r=byRi.get(pr1.i),c=centroid(pr1),wpx=c.w/v.k,[px,py]=tx(c.x,c.y).split(' ').map(Number);
     if(px<-40||px>W+40||py<-40||py>H+40)continue;
     const nm0=String(pr1.s||'').replace(/\s+/g,' ').trim(),as=astShort(r&&r.astech||pr1.a),nm=LB==='astech'?as:nm0,a2=LB==='both'?as:'';
-    if(!r||r.status!=='done'){const col=r?'#16486e':eligible(pr1)&&interactive?'#2b3d4a':'#8a979d',fw=r||eligible(pr1)&&interactive?700:400;
+    if(!r||r.status!=='done'){const col=r?'#16486e':elg(pr1)&&interactive?'#2b3d4a':'#8a979d',fw=r||elg(pr1)&&interactive?700:400;
       if(nm&&wpx>=(LB==='astech'?30:60))s+=`<text x="${px}" y="${py+(a2?-1:4)}" text-anchor="middle" font-size="11" fill="${col}" font-weight="${fw}" pointer-events="none"${LB==='astech'?' font-family="monospace"':''}>${esc(nm.length>18?nm.slice(0,17)+'…':nm)}</text>`;
       if(a2&&wpx>=34)s+=`<text x="${px}" y="${py+(nm&&wpx>=60?12:4)}" text-anchor="middle" font-size="10" fill="${col}" font-family="monospace" pointer-events="none">${esc(a2)}</text>`;continue}
     const k=roomCalc(r),items=[];
@@ -1080,7 +1685,7 @@ function roomStepHTML(r,s){const c=roomCalc(r);let b='';
       <label class="f">Précisions<input type="text" data-f="sys.txt" value="${esc(r.sys.txt)}"></label></div>
       <div class="card full">${photoBlock(r,'ens','Photo de l\'ensemble de la pièce','Obligatoire : une vue générale, prise depuis l\'entrée.')}</div></div>`;
   }else if(s===1){
-    b+=`<div class="card"><div class="qrow"><div class="q">La pièce est-elle équipée pour être aérée naturellement ?<small>fenêtre, porte-fenêtre ou porte ouvrant sur l'extérieur</small></div></div>${seg('nat',r.nat,['Oui','Non'])}</div>`;
+    b+=`<div class="card"><div class="qrow"><div class="q">La pièce est-elle équipée pour être aérée naturellement ?<small>fenêtre, porte-fenêtre ou porte ouvrant sur l'extérieur</small></div></div>${seg('nat',r.nat,['Oui','Non'])}${r.nat==='Non'?'<p class="hint" style="margin:8px 0 0">Pièce aveugle : les textes types correspondants sont proposés à l\'étape Constats (commentaires complémentaires).</p>':''}</div>`;
     if(r.nat==='Oui'){
       b+=`<div class="card"><h2>Types d'ouvrant</h2><p class="hint" style="margin:0">Choisissez le type sur l'image, puis indiquez le nombre et la matière. Ajoutez autant de types que nécessaire.</p>
         ${(r.ouv||[]).map((o,i)=>`<div class="otype"><div class="hd">${WK[o.k]?WK[o.k].svg:''}<div class="grow"><b>${esc(winLab(o))}</b></div><button type="button" class="btn sm del" data-odel="${i}">Retirer</button></div>
@@ -1094,7 +1699,7 @@ function roomStepHTML(r,s){const c=roomCalc(r);let b='';
         <div class="qrow"><div class="q">En état de fonctionnement<small>effectivement ouvrables</small></div>${stepper('fonct',r.fonct,c.T)}</div>
         <div class="qrow"><div class="q">Facilement accessibles<small>sans obstacle ni action supplémentaire</small></div>${stepper('access',r.access,c.T)}</div>
         <div class="qrow"><div class="q">Facilement manœuvrables<small>par un adulte, sans effort particulier</small></div>${stepper('manoeuv',r.manoeuv,c.T)}</div>
-        <label class="f">Commentaire<small>préciser le type d'ouvrant présentant un problème</small><textarea data-f="comOuv">${esc(r.comOuv)}</textarea></label></div>
+        <label class="f">Commentaire<small>préciser le type d'ouvrant présentant un problème</small><textarea data-f="comOuv">${esc(r.comOuv)}</textarea></label>${txPanel(r,'comOuv')}</div>
         <div class="card">${photoBlock(r,'ouv','Photos des ouvrants','Une vue d\'ensemble, un ouvrant ouvert, et les entrées d\'air sur menuiserie s\'il y en a.')}</div>`;
     }
   }else if(s===2){
@@ -1102,7 +1707,7 @@ function roomStepHTML(r,s){const c=roomCalc(r);let b='';
       <div class="card"><h2>Type de ventilation</h2><p class="hint" style="margin:0 0 8px">Plusieurs choix possibles. Les bouches et grilles (mécaniques ou naturelles) se renseignent à l'étape suivante.</p>${chipsMulti('vent',r.vent,VENT_TYPES.map(x=>x[1]))}</div>`;
     if(r.meca==='Oui')b+=`<div class="card"><h2>Ventilation mécanique</h2><div class="hint">État lors de la visite</div>${chipsOne('mecaEtat',r.mecaEtat,MECA_ETATS)}
       <div class="qrow" style="margin-top:8px"><div class="q">Sur-ventilation nocturne appliquée ?</div></div>${seg('nocturne',r.nocturne,['Oui','Non','Ne sait pas'])}
-      <label class="f">Défaut constaté, précisions<input type="text" data-f="mecaCom" value="${esc(r.mecaCom)}"></label>
+      <label class="f">Défaut constaté, précisions<input type="text" data-f="mecaCom" value="${esc(r.mecaCom)}"></label>${txPanel(r,'mecaCom')}
       <label class="f">Dernière maintenance du système<input type="text" data-f="maint" value="${esc(r.maint)}" placeholder="mois / année, ou « inconnue »"></label>
       <label class="f">Dernier changement des filtres<input type="text" data-f="filtres" value="${esc(r.filtres)}" placeholder="mois / année, ou « sans objet »"></label>
       <div class="row"><label class="f grow">Débit soufflage (m/s)<input type="number" inputmode="decimal" step="0.01" data-f="debitS" value="${esc(r.debitS)}"></label><label class="f grow">Débit extraction (m/s)<input type="number" inputmode="decimal" step="0.01" data-f="debitE" value="${esc(r.debitE)}"></label></div></div>`;
@@ -1111,17 +1716,17 @@ function roomStepHTML(r,s){const c=roomCalc(r);let b='';
       b+=`<div class="card"><h2>${lab}</h2><div class="qrow"><div class="q">Y a-t-il des bouches ou grilles d'aération ?<small>${word}</small></div></div>${seg(key+'.has',o.has,['Oui','Non'])}
        ${o.has==='Oui'?`<div class="q" style="font-size:14px;font-weight:600;margin:8px 0 6px">Type</div>${seg(key+'.kind',o.kind,['Mécanique','Naturelle'])}<div class="qrow"><div class="q">Nombre de bouches ou grilles</div>${stepper(key+'.n',o.n)}</div><div class="qrow"><div class="q">Fonctionnelles</div>${stepper(key+'.ok',o.ok,o.n)}</div>
         <div class="qrow"><div class="q">Obturées<small>totalement ou partiellement</small></div>${stepper(key+'.obt',o.obt,o.n)}</div><div class="qrow"><div class="q">Encrassées</div>${stepper(key+'.enc',o.enc,o.n)}</div>
-        <label class="f">Commentaire<input type="text" data-f="${key}.com" value="${esc(o.com)}"></label>`:''}</div>`}
+        <label class="f">Commentaire<input type="text" data-f="${key}.com" value="${esc(o.com)}"></label>${txPanel(r,key==='entree'?'ecom':'scom')}`:''}</div>`}
     b+=`<div class="card">${photoBlock(r,'vent','Photos des bouches et grilles','Une photo par type de bouche ; photographier en priorité celles qui sont encrassées ou obturées. Les entrées d\'air des menuiseries se renseignent à l\'étape Ouvrants.')}</div>`;
   }else if(s===4){
     b+=`<div class="card"><h2>Y a-t-il des choses particulières à signaler ?</h2>${chipsMulti('constats',r.constats,CONSTATS)}
-      <label class="f">Commentaire<textarea data-f="comConst" placeholder="ex. système bruyant, odeur à l'arrivée, ouvrant condamné…">${esc(r.comConst)}</textarea></label></div>
+      <label class="f">Commentaire<textarea data-f="comConst" placeholder="ex. système bruyant, odeur à l'arrivée, ouvrant condamné…">${esc(r.comConst)}</textarea></label>${txPanel(r,'comConst')}</div>
       <div class="card">${photoBlock(r,'des','Photos des désordres constatés','')}</div>`;
   }else{
     const pb=roomProblems(r);
     b+=`<div class="card"><h2>${esc(r.salle||'Pièce')}</h2><p class="hint" style="margin:0">${esc(r.niveau)}${r.astech?' · '+esc(r.astech):''} · ${esc(r.typeSalle==='Autre'?r.typeAutre:r.typeSalle)}</p>
       <div class="akpis" style="margin-top:10px"><div class="akpi"><b>${c.T}</b><span>ouvrant${c.T>1?'s':''}</span></div><div class="akpi"><b>${c.T?c.good+'/'+c.T:'–'}</b><span>fonctionnels, accessibles et manœuvrables</span></div>
-      <div class="akpi"><b>${c.B}</b><span>bouche${c.B>1?'s':''} ou grille${c.B>1?'s':''}</span></div><div class="akpi"><b>${c.B?c.Bok+'/'+c.B:'–'}</b><span>fonctionnelles et propres</span></div></div>
+      <div class="akpi"><b>${c.B}</b><span>bouche${c.B>1?'s':''} ou grille${c.B>1?'s':''}</span></div><div class="akpi"><b>${c.B?c.Bok+'/'+c.B:'–'}</b><span>fonctionnelles${c.Benc?` · dont ${c.Benc} encrassée${c.Benc>1?'s':''}`:''}</span></div></div>
       <p style="margin:12px 0 0"><span class="badge" style="background:${CLS[c.cls].hex};color:#fff">${CLS[c.cls].lab}</span></p>
       ${c.G?`<p class="hint" style="margin:8px 0 0">Entrées d'air sur menuiserie : ${c.Gok}/${c.G} en bon état${c.Genc?' · '+c.Genc+' encrassée(s)':''}${c.Gcas?' · '+c.Gcas+' cassée(s)':''}${c.Gobt?' · '+c.Gobt+' obturée(s)':''}</p>`:''}
       <p class="hint">${(r.photos||[]).length} photo${(r.photos||[]).length>1?'s':''}${c.constats?' · '+r.constats.join(', '):''}</p>
@@ -1223,40 +1828,6 @@ function visitAgg(rs){const A={n:rs.length,G:0,Gok:0,Genc:0,Gcas:0,Gobt:0,T:0,f:
     if(c.T&&!c.grilles&&r.meca!=='Oui')A.noGrille++;
     for(const x of r.constats||[])A.constats[x]=(A.constats[x]||[]).concat(r.salle||'pièce')}
   return A}
-/* Textes automatiques : repris de la macro EMAV (BaseTexte) et du document « Textes EMAV » */
-function autoTexts(v,rs){
-  const A=visitAgg(rs),obs=[],reco=[],good=[];const p=x=>A.T?Math.round(x/A.T*100):0;
-  obs.push(A.meca?`Le renouvellement d'air des pièces occupées se fait ${A.meca===A.n?'par une ventilation mécanique':`par une ventilation mécanique dans ${A.meca} pièce${A.meca>1?'s':''}`} et/ou naturellement via les ouvrants${A.En+A.Sn?' et les conduits ou grilles d\'aération':''}.`:`Le renouvellement d'air des pièces occupées se fait naturellement via les ouvrants${A.En+A.Sn?' et/ou les conduits d\'extraction à tirage naturel':''}.`);
-  const nf=A.T-A.f,na=A.T-A.a,nm=A.T-A.m;
-  if(!A.T)obs.push('Aucun ouvrant donnant sur l\'extérieur n\'a été relevé dans les pièces investiguées.');
-  else if(!nf&&!na&&!nm)obs.push('Les ouvrants des pièces investiguées sont tous fonctionnels, manœuvrables et accessibles.');
-  else obs.push(`Les ouvrants des pièces investiguées ne sont pas tous fonctionnels, manœuvrables et accessibles (${[nf?p(nf)+' % sont non fonctionnels':'',nm?p(nm)+' % ne sont pas manœuvrables':'',na?p(na)+' % ne sont pas accessibles':''].filter(Boolean).join(', ')}).`);
-  const B=A.En+A.Sn,Bf=A.Efn+A.Sfn,Bo=A.Eobt+A.Sobt,Be=A.Eenc+A.Senc;
-  if(!B)obs.push('Aucune bouche ni grille d\'entrée ou de sortie d\'air n\'a été relevée.');
-  else{if(Bf===B)obs.push('Toutes les entrées et sorties d\'air sont fonctionnelles.');else obs.push(`${B-Bf} entrée${B-Bf>1?'s':''} ou sortie${B-Bf>1?'s':''} d'air sur ${B} ne ${B-Bf>1?'sont':'est'} pas fonctionnelle${B-Bf>1?'s':''}.`);
-    if(!Bo&&!Be)obs.push('Aucune des entrées et sorties d\'air n\'est encrassée ou obturée.');else obs.push([Bo?`${Bo} ${Bo>1?'sont obturées':'est obturée'}`:'',Be?`${Be} ${Be>1?'sont encrassées':'est encrassée'}`:''].filter(Boolean).join(' et ')+'.')}
-  if(A.G)obs.push(`${A.G} entrée${A.G>1?'s':''} d'air ${A.G>1?'sont présentes':'est présente'} sur les menuiseries`+(A.Gok<A.G?` (${[A.Genc?A.Genc+' encrassée'+(A.Genc>1?'s':''):'',A.Gcas?A.Gcas+' cassée'+(A.Gcas>1?'s':''):'',A.Gobt?A.Gobt+' obturée'+(A.Gobt>1?'s':''):''].filter(Boolean).join(', ')}).`:', toutes en bon état.'));
-  if(A.mecaKo)obs.push('Le système de ventilation mécanique était non fonctionnel ou en défaut lors de la visite'+(A.mecaKo<A.meca?' dans '+A.mecaKo+' pièce'+(A.mecaKo>1?'s':''):'')+'.');
-  /* recommandations */
-  if(nf)reco.push('Réhabiliter les ouvrants non fonctionnels.');
-  reco.push(na||nm?'Améliorer la facilité d\'accès aux ouvrants ainsi que leur manœuvrabilité.':'Maintenir la facilité d\'accès aux ouvrants ainsi que leur manœuvrabilité.');
-  if(A.noGrille)reco.push('Équiper l\'ensemble des menuiseries d\'entrées d\'air sur les ouvrants (ailettes sur les menuiseries…) afin de garantir un renouvellement de l\'air même minime.');
-  if(Bo||A.Gobt)reco.push('Libérer les bouches, grilles et entrées d\'air obturées.');
-  if(A.Gcas)reco.push('Remplacer les entrées d\'air cassées sur les menuiseries.');
-  if(B-Bf>0)reco.push('Réhabiliter les bouches cassées ou non fonctionnelles.');
-  if(Be||B||A.Genc)reco.push('Nettoyer les entrées (grilles, ailettes) et sorties d\'air (bouches) a minima 1x par an et plus si encrassement rapide (2x/an ou chaque trimestre), afin de ne pas entraver l\'efficacité du renouvellement d\'air.');
-  if(A.mecaKo)reco.push('Auditer et remettre en route le système de ventilation, puis vérifier les débits d\'air aux bouches.');
-  if(A.meca){reco.push('Entretenir annuellement le système de ventilation mécanique (nettoyage des sorties d\'air, changement des filtres, contrôle des éléments moteurs) et, si possible, réguler les débits d\'air afin que le renouvellement d\'air neuf par personne soit conforme au Règlement Sanitaire Départemental.');
-    reco.push('Mettre en place un carnet sanitaire bâtiment afin de suivre les actions menées sur le système de ventilation mécanique (date de maintenance, entretien, date de changement des filtres, etc.) et sur les ouvrants.')}
-  else reco.push('Mettre en place un carnet sanitaire bâtiment afin de suivre les actions menées sur les ouvrants.');
-  if(A.blind)reco.push('Envisager d\'équiper les pièces sans ouvrant fonctionnel d\'un système de ventilation mécanique, ou délocaliser les occupants vers une salle équipée d\'ouvrants fonctionnels.');
-  const cst=A.constats;
-  if(cst['Trace d\'infiltration']||cst['Moisissures']||cst['Condensation'])reco.push(`Des traces d'humidité ont été relevées (${[...new Set([].concat(cst['Trace d\'infiltration']||[],cst['Moisissures']||[],cst['Condensation']||[]))].join(', ')}) : vérifier l'absence de source récurrente d'humidité, la supprimer dans les meilleurs délais et rester vigilant à un éventuel développement fongique.`);
-  good.push('Aérer régulièrement les locaux y compris en période hivernale : 5 à 10 min, plusieurs fois par jour, ainsi que pendant et après les activités émettrices de polluants (ménage…). Privilégier une aération de quelques minutes toutes fenêtres ouvertes plutôt qu\'une fenêtre entrouverte pendant plusieurs heures.',
-    'Au besoin, mettre en place avec les occupants un planning d\'aération.','Sensibiliser les occupants et les agents d\'entretien aux bonnes pratiques d\'aération (après le ménage par exemple).','Alerter les services techniques en cas de dysfonctionnement constaté.');
-  {const E=visitEvo(v,rs);if(E)obs.push(evoSentence(E))}
-  return{obs:obs.join(' '),reco:reco.map(x=>'- '+x).join('\n'),good:good.map(x=>'- '+x).join('\n'),A};
-}
 function synthHTML(v,rs,app){
   const t=autoTexts(v,rs),A=t.A,P=getPlan(v.sc),done=rs.filter(r=>r.status==='done');
   const B=A.En+A.Sn,Bf=A.Efn+A.Sfn,Bo=A.Eobt+A.Sobt,Be=A.Eenc+A.Senc,pp=(x,y)=>y?Math.round(x/y*100)+' %':'–';
@@ -1299,6 +1870,7 @@ const PAPER_CSS=`.pd{--p-acc:#16486e;--p-ink:#1b2a2f;--p-mut:#5d6b72;--p-line:#d
 .pd .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:10px;align-items:center}.pd .leg span{display:inline-flex;gap:5px;align-items:center}.pd .leg i{width:11px;height:11px;border-radius:3px;display:inline-block}
 .pd.noband .hd{background:#fff;color:var(--p-acc);border-bottom:3px solid var(--p-acc);padding-top:22px}.pd.noband .hd .eyebrow{color:var(--p-mut);opacity:1}.pd.noband .hd .sub{color:var(--p-ink);opacity:.85}.pd.noband .cw{background:var(--p-soft);border-color:var(--p-line);color:var(--p-acc)}
 .pd .evg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px 12px}.pd .evg>div{display:flex;flex-direction:column;gap:0;border-left:3px solid var(--p-line);padding-left:7px;min-width:0}.pd .evg .l{font-size:8.5px;color:var(--p-mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600;line-height:1.3}.pd .evg .v{font-size:10.5px;line-height:1.35}
+.pd:not(.editing) .edonly{display:none}.pd.editing .dflt{display:none}.pd.editing [data-edv],.pd.editing [data-edr]{outline:2px dashed #e8833a;outline-offset:2px;border-radius:3px;background:#fffaf0;min-height:1.4em;display:block;cursor:text}.pd.editing [data-edr]:empty::before{content:'Ajouter un commentaire…';color:#9aa6a6}
 .pd .ok{color:#2f7d4f}.pd .ko{color:#b0322a}.pd .muted{color:var(--p-mut);font-weight:400}
 @media print{.pd .pages{gap:0;padding:0}.pd .page{box-shadow:none;break-after:page;min-height:1122px}@page{size:A4;margin:0}}`;
 const dash=v=>v===''||v==null?'–':esc(v);
@@ -1318,6 +1890,7 @@ function locSVG(v,r,W,H,cls){const ref=roomPlanRef(v,r);if(!ref)return'';const{P
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial, sans-serif"><rect width="${W}" height="${H}" fill="#fbfcfc"/>`;
   for(const x of rooms)if(x!==t)s+=`<path d="${ringPath(x.rings,tx)}" fill="#f1f4f5" stroke="#b3bec4" stroke-width="0.6"/>`;
   const col=cls?CLS[cls].hex:'#16486e';s+=`<path d="${ringPath(t.rings,tx)}" fill="${col}" fill-opacity=".85" stroke="#17242b" stroke-width="1.4"/>`;
+  s+=figLayer(rooms,tx);
   const c=centroid(t),[px,py]=tx(c.x,c.y).split(' ').map(Number);
   s+=`<g transform="translate(${px} ${py-4})"><path d="M0 0 C-7 -9 -7 -17 0 -17 C7 -17 7 -9 0 0Z" fill="#fff" stroke="#17242b" stroke-width="1.3"/><circle cx="0" cy="-11" r="2.6" fill="#17242b"/></g>`;
   return s+'</svg>'}
@@ -1330,15 +1903,15 @@ function roomReport(v,r,src){
   const bcol=o=>o.has==='Oui'?[o.kind||'–',num(o.n),num(o.ok),num(o.obt),num(o.enc)]:[o.has==='Non'?'aucune':'–','','','',''];
   const E=bcol(r.entree),S=bcol(r.sortie);
   let h=`<div class="page">${hdBig('Qualité de l\'air intérieur · Évaluation des moyens d\'aération et de ventilation',v.etab,[esc(r.salle),esc(r.niveau),r.astech?'N° '+esc(r.astech):''].filter(Boolean).join(' · '),esc(v.adresse||''),pill)}
-   <section class="ktiles">${tile('Ouvrants sur l\'extérieur',c.T,'',null,r.nat==='Non'?'aucun ouvrant':'')}${tile('Fonctionnels',c.T?c.f:'–',c.T?'/ '+c.T:'',c.T?c.f/c.T:null,c.T?ratioNote(c.f/c.T):'')}${tile('Accessibles',c.T?c.a:'–',c.T?'/ '+c.T:'',c.T?c.a/c.T:null,c.T?ratioNote(c.a/c.T):'')}${tile('Manœuvrables',c.T?c.m:'–',c.T?'/ '+c.T:'',c.T?c.m/c.T:null,c.T?ratioNote(c.m/c.T):'')}${tile('Bouches en bon état',c.B?c.Bok:'–',c.B?'/ '+c.B:'',c.B?c.Bok/c.B:null,c.B?ratioNote(c.Bok/c.B):'aucune bouche')}</section>
+   <section class="ktiles">${tile('Ouvrants sur l\'extérieur',c.T,'',null,r.nat==='Non'?'aucun ouvrant':'')}${tile('Fonctionnels',c.T?c.f:'–',c.T?'/ '+c.T:'',c.T?c.f/c.T:null,c.T?ratioNote(c.f/c.T):'')}${tile('Accessibles',c.T?c.a:'–',c.T?'/ '+c.T:'',c.T?c.a/c.T:null,c.T?ratioNote(c.a/c.T):'')}${tile('Manœuvrables',c.T?c.m:'–',c.T?'/ '+c.T:'',c.T?c.m/c.T:null,c.T?ratioNote(c.m/c.T):'')}${tile('Bouches fonctionnelles',c.B?c.Bok:'–',c.B?'/ '+c.B:'',c.B?c.Bok/c.B:null,c.B?(c.Benc?c.Benc+' encrassée'+(c.Benc>1?'s':'')+' : nettoyage à prévoir':ratioNote(c.Bok/c.B)):'aucune bouche')}</section>
    <section class="g3"><div class="card"><h2>La pièce<small><span class="pill" style="background:${CLS[c.cls].hex}">${CLS[c.cls].lab}</span></small></h2><dl class="kv"><dt>Type de salle</dt><dd>${esc(r.typeSalle==='Autre'?r.typeAutre:r.typeSalle)||'–'}</dd><dt>Effectif théorique</dt><dd>${dash(r.effectif)}</dd><dt>Système constructif</dt><dd>${esc(sysTxt(r.sys))||'–'}</dd><dt>Mode d'aération</dt><dd>${[r.nat==='Oui'?'naturelle (ouvrants)':'',r.meca==='Oui'?'mécanique':''].filter(Boolean).join(' et ')||'–'}</dd><dt>Type d'établissement</dt><dd>${esc(v.type)}</dd></dl></div>
     <div class="card"><h2>Vue d'ensemble</h2>${ens?(src(ens)?`<img class="ensph" src="${src(ens)}" alt="">`:`<div class="ensph phmiss">Photo non disponible<small>${esc(ens.ref||'')}<br>Réglages > Photos de l'historique</small></div>`):'<div class="muted" style="padding:20px;text-align:center">Pas de photo</div>'}</div>
     <div class="card"><h2>Localisation<small>${esc(locCaption(v,r))}</small></h2>${(()=>{const s=locSVG(v,r,224,150,c.cls);return s?`<div class="loc">${s}</div>`:'<div class="muted" style="padding:20px;text-align:center;font-size:10px">Pièce non repérée sur les plans (numéro ASTECH)</div>'})()}</div></section>
    <section class="card"><h2>Ouvrants donnant sur l'extérieur<small>${c.T} ouvrant${c.T>1?'s':''}</small></h2>${r.nat==='Oui'&&c.T?`<table class="t"><thead><tr><th>Type</th><th>Matière</th><th>Entrées d'air sur menuiserie</th></tr></thead><tbody>${r.ouv.map(o=>`<tr><td><div class="wt">${WK[o.k]?WK[o.k].svg:''}<span><b>${num(o.n)}</b> ${esc(winPl(o))}</span></div></td><td>${esc(matLab(o))||'–'}</td><td>${gst(o)}</td></tr>`).join('')}</tbody></table>
-     <dl class="kv" style="margin-top:8px"><dt>En état de fonctionnement</dt><dd>${c.f} / ${c.T} <span class="muted">(effectivement ouvrables)</span></dd><dt>Facilement accessibles</dt><dd>${c.a} / ${c.T} <span class="muted">(sans obstacle ni action supplémentaire)</span></dd><dt>Facilement manœuvrables</dt><dd>${c.m} / ${c.T} <span class="muted">(par un adulte, sans effort particulier)</span></dd>${r.comOuv?`<dt>Commentaire</dt><dd>${esc(r.comOuv)}</dd>`:''}</dl>`:`<p class="txt">${r.nat==='Non'?'La pièce n\'est pas équipée pour être aérée naturellement.':'Non renseigné.'}</p>`}</section>
+     <dl class="kv" style="margin-top:8px"><dt>En état de fonctionnement</dt><dd>${c.f} / ${c.T} <span class="muted">(effectivement ouvrables)</span></dd><dt>Facilement accessibles</dt><dd>${c.a} / ${c.T} <span class="muted">(sans obstacle ni action supplémentaire)</span></dd><dt>Facilement manœuvrables</dt><dd>${c.m} / ${c.T} <span class="muted">(par un adulte, sans effort particulier)</span></dd><dt class="${r.comOuv?'':'edonly'}">Commentaire</dt><dd class="${r.comOuv?'':'edonly'}" data-edr="comOuv" data-rid="${r.id}">${esc(r.comOuv||'')}</dd></dl>`:`<p class="txt">${r.nat==='Non'?'La pièce n\'est pas équipée pour être aérée naturellement.':'Non renseigné.'}</p>`}</section>
    <section class="g2"><div class="card"><h2>Système de ventilation</h2><dl class="kv"><dt>Aération mécanique</dt><dd>${dash(r.meca)}</dd><dt>Type</dt><dd>${r.vent.length?esc(r.vent.join(' ; ')):'–'}</dd>${r.meca==='Oui'?`<dt>État lors de la visite</dt><dd>${esc([r.mecaEtat,r.mecaCom].filter(Boolean).join(' · ')||'–')}</dd><dt>Sur-ventilation nocturne</dt><dd>${dash(r.nocturne)}</dd><dt>Dernière maintenance</dt><dd>${dash(r.maint)}</dd><dt>Changement des filtres</dt><dd>${dash(r.filtres)}</dd><dt>Débit mesuré</dt><dd>soufflage ${dash(r.debitS)} · extraction ${dash(r.debitE)} m/s</dd>`:''}</dl></div>
     <div class="card"><h2>Bouches et grilles d'aération<small>${c.B} au total</small></h2><table class="t"><thead><tr><th></th><th class="n">Entrées d'air</th><th class="n">Sorties d'air</th></tr></thead><tbody>${['Type','Nombre','Fonctionnelles','Obturées','Encrassées'].map((l,i)=>`<tr><td>${l}</td><td class="n">${E[i]}</td><td class="n">${S[i]}</td></tr>`).join('')}</tbody></table>${r.entree.com||r.sortie.com?`<p class="txt" style="margin-top:6px">${esc([r.entree.com&&'Entrées : '+r.entree.com,r.sortie.com&&'Sorties : '+r.sortie.com].filter(Boolean).join(' · '))}</p>`:''}</div></section>
-   <section class="card"><h2>Commentaires complémentaires</h2><p class="txt">${r.constats.length?'<b>'+esc(r.constats.join(', '))+'.</b> ':''}${esc(r.comConst)||(r.constats.length?'':'Aucun désordre signalé.')}</p></section>
+   <section class="card"><h2>Commentaires complémentaires</h2><p class="txt">${r.constats.length?'<b>'+esc(r.constats.join(', '))+'.</b> ':''}<span data-edr="comConst" data-rid="${r.id}">${esc(r.comConst||'')}</span>${!r.comConst&&!r.constats.length?'<span class="dflt">Aucun désordre signalé.</span>':''}</p></section>
    ${evoPaper(r)}
    <footer class="ft"><span>Évaluation réalisée par ${esc(v.evaluateur||'–')}${v.fonction?' ('+esc(v.fonction)+')':''} le ${frDate(v.date)}.</span><span>${esc(r.salle)}</span></footer></div>`;
   const P=ph('ouv').concat(ph('vent'),ph('des'),ph('ens').slice(1));
@@ -1348,23 +1921,23 @@ function roomReport(v,r,src){
 function etabReport(v,rs){
   rs.forEach(normRoom);const t=autoTexts(v,rs),A=t.A,P=getPlan(v.sc),B=A.En+A.Sn,Bf=A.Efn+A.Sfn,Bok=A.Eok+A.Sok,pp=(x,y)=>y?Math.round(x/y*100)+' %':'–',pill='Visite du '+frDate(v.date);
   const lvs=P?[...new Set(rs.filter(r=>r.sc===v.sc&&r.ri!=null).map(r=>P.rooms[r.ri].l))].sort((a,b)=>lvOrder(a)-lvOrder(b)):[];
-  const leg=`<div class="leg">${Object.values(CLS).map(c=>`<span><i style="background:${c.hex}"></i>${c.lab}</span>`).join('')}<span><i style="background:#f4f6f7;border:1px solid #b9c5c4"></i>non évaluée</span><span>${icoSVG('win')} ouvrants en bon état / total</span><span>${icoSVG('vent')} bouches fonctionnelles et propres / total</span><span>${icoSVG('grille')} entrées d'air sur menuiserie</span><span>${icoSVG('warn')} désordre</span></div>`;
+  const leg=`<div class="leg">${Object.values(CLS).map(c=>`<span><i style="background:${c.hex}"></i>${c.lab}</span>`).join('')}<span><i style="background:#f4f6f7;border:1px solid #b9c5c4"></i>non évaluée</span><span>${icoSVG('win')} ouvrants en bon état / total</span><span>${icoSVG('vent')} bouches fonctionnelles / total</span><span>${icoSVG('grille')} entrées d'air sur menuiserie</span><span>${icoSVG('warn')} désordre</span></div>`;
   let h=`<div class="page">${hdBig('Surveillance réglementaire de la qualité de l\'air intérieur · EMAV',v.etab,esc(v.type)+' · '+A.n+' pièce'+(A.n>1?'s':'')+' investiguée'+(A.n>1?'s':''),esc(v.adresse||''),pill)}
-   <section class="ktiles">${tile('Pièces investiguées',A.n,'',A.n?A.cls.good/A.n:null,A.cls.good+' satisfaisante'+(A.cls.good>1?'s':''))}${tile('Ouvrants fonctionnels',A.T?Math.round(A.f/A.T*100):'–',A.T?'%':'',A.T?A.f/A.T:null,A.f+' sur '+A.T)}${tile('Ouvrants accessibles',A.T?Math.round(A.a/A.T*100):'–',A.T?'%':'',A.T?A.a/A.T:null,A.a+' sur '+A.T)}${tile('Ouvrants manœuvrables',A.T?Math.round(A.m/A.T*100):'–',A.T?'%':'',A.T?A.m/A.T:null,A.m+' sur '+A.T)}${tile('Bouches en bon état',B?Math.round(Bok/B*100):'–',B?'%':'',B?Bok/B:null,B?Bok+' sur '+B:'aucune bouche')}</section>
+   <section class="ktiles">${tile('Pièces investiguées',A.n,'',A.n?A.cls.good/A.n:null,A.cls.good+' satisfaisante'+(A.cls.good>1?'s':''))}${tile('Ouvrants fonctionnels',A.T?Math.round(A.f/A.T*100):'–',A.T?'%':'',A.T?A.f/A.T:null,A.f+' sur '+A.T)}${tile('Ouvrants accessibles',A.T?Math.round(A.a/A.T*100):'–',A.T?'%':'',A.T?A.a/A.T:null,A.a+' sur '+A.T)}${tile('Ouvrants manœuvrables',A.T?Math.round(A.m/A.T*100):'–',A.T?'%':'',A.T?A.m/A.T:null,A.m+' sur '+A.T)}${tile('Bouches fonctionnelles',B?Math.round(Bok/B*100):'–',B?'%':'',B?Bok/B:null,B?Bok+' sur '+B+((A.Eenc+A.Senc)?' · '+(A.Eenc+A.Senc)+' encrassée'+((A.Eenc+A.Senc)>1?'s':''):''):'aucune bouche')}</section>
    <section class="g2"><div class="card"><h2>Évaluation des ouvrants</h2><table class="t"><thead><tr><th></th><th class="n">Nombre</th><th class="n">%</th></tr></thead><tbody><tr><td>Ouvrants par établissement</td><td class="n">${A.T}</td><td class="n">${A.T?'100 %':'–'}</td></tr><tr><td>En état de fonctionnement</td><td class="n">${A.f}</td><td class="n">${pp(A.f,A.T)}</td></tr><tr><td>Accessibles</td><td class="n">${A.a}</td><td class="n">${pp(A.a,A.T)}</td></tr><tr><td>Manœuvrables</td><td class="n">${A.m}</td><td class="n">${pp(A.m,A.T)}</td></tr>${A.G?`<tr><td>Entrées d'air sur menuiserie en bon état</td><td class="n">${A.Gok} / ${A.G}</td><td class="n">${pp(A.Gok,A.G)}</td></tr>`:''}</tbody></table></div>
     <div class="card"><h2>Évaluation des entrées et sorties d'air</h2><table class="t"><thead><tr><th></th><th class="n">Nombre</th><th class="n">%</th></tr></thead><tbody><tr><td>Entrées et sorties d'air</td><td class="n">${B}</td><td class="n">${B?'100 %':'–'}</td></tr><tr><td>En état de fonctionnement</td><td class="n">${Bf}</td><td class="n">${pp(Bf,B)}</td></tr><tr><td>Obturées</td><td class="n">${A.Eobt+A.Sobt}</td><td class="n">${pp(A.Eobt+A.Sobt,B)}</td></tr><tr><td>Encrassées</td><td class="n">${A.Eenc+A.Senc}</td><td class="n">${pp(A.Eenc+A.Senc,B)}</td></tr></tbody></table></div></section>
-   <section class="card"><h2>Observations</h2><p class="txt">${esc(v.obs??t.obs)}</p></section>
-   <section class="card"><h2>Recommandations<small>sur la base des résultats de l'évaluation des moyens d'aération</small></h2><p class="txt">${esc(v.reco??t.reco)}</p></section>
-   <section class="card"><h2>Bonnes pratiques à généraliser</h2><p class="txt">${esc(v.good??t.good)}</p></section>
+   <section class="card"><h2>Observations</h2><p class="txt" data-edv="obs">${esc(v.obs??t.obs)}</p></section>
+   <section class="card"><h2>Recommandations<small>sur la base des résultats de l'évaluation des moyens d'aération</small></h2><p class="txt" data-edv="reco">${esc(v.reco??t.reco)}</p></section>
+   <section class="card"><h2>Bonnes pratiques à généraliser</h2><p class="txt" data-edv="good">${esc(v.good??t.good)}</p></section>
    <footer class="ft"><span>Évaluation réalisée par ${esc(v.evaluateur||'–')} le ${frDate(v.date)}. Préconisations données pour l'état des systèmes d'aération et de ventilation lors de la visite.</span><span></span></footer></div>`;
   h+=evoEtabPages(v,rs,pill);
   for(const l of lvs){const n=rs.filter(r=>r.sc===v.sc&&r.ri!=null&&P.rooms[r.ri].l===l).length;
     h+=`<div class="page">${hdSm(v.etab+' · synthèse par plan · '+LVL_LAB(l),pill)}${leg}<section class="card"><h2>Bilan des moyens d'aération<small>${n} pièce${n>1?'s':''} évaluée${n>1?'s':''}</small></h2><div class="plan">${planSVG(P,l,rs,706,490,null,'syn',false)}</div></section>
-     <section class="g2"><div class="card"><h2>Ouvrants en bon état</h2><div class="plan">${planSVG(P,l,rs,340,265,null,'ouv',false)}</div></div><div class="card"><h2>Bouches fonctionnelles et propres</h2><div class="plan">${planSVG(P,l,rs,340,265,null,'bou',false)}</div></div></section>
+     <section class="g2"><div class="card"><h2>Ouvrants en bon état</h2><div class="plan">${planSVG(P,l,rs,340,265,null,'ouv',false)}</div></div><div class="card"><h2>Bouches fonctionnelles</h2><div class="plan">${planSVG(P,l,rs,340,265,null,'bou',false)}</div></div></section>
      <div class="leg">${[[1,'100 %'],[0.75,'75 à 99 %'],[0.5,'50 à 74 %'],[0,'moins de 50 %']].map(([x,tx])=>`<span><i style="background:${ratioHex(x)}"></i>${tx}</span>`).join('')}<span><i style="background:#e3e8eb"></i>aucun ouvrant / aucune bouche</span></div>
      <footer class="ft"><span>${esc(v.etab)}</span><span>${LVL_LAB(l)}</span></footer></div>`}
   const rows=rs.slice().sort((a,b)=>String(a.niveau+a.salle).localeCompare(String(b.niveau+b.salle),'fr',{numeric:true}));
-  const CH=chunkBy(rows,detCost,900,900);CH.forEach((part,ci)=>{h+=`<div class="page">${hdSm(v.etab+' · détail par pièce',pill)}<section class="card"><h2>Détail par pièce${CH.length>1?` (${ci+1}/${CH.length})`:''}<small>${rows.length} pièce${rows.length>1?'s':''}</small></h2><table class="t"><thead><tr><th>Pièce</th><th>Niveau</th><th>Type</th><th class="n">Ouvrants en bon état</th><th class="n">Bouches propres et fonct.</th><th class="n">Entrées d'air menuiserie</th><th>Ventilation</th><th>Désordres</th></tr></thead><tbody>${part.map(r=>{const c=roomCalc(r);
+  const CH=chunkBy(rows,detCost,900,900);CH.forEach((part,ci)=>{h+=`<div class="page">${hdSm(v.etab+' · détail par pièce',pill)}<section class="card"><h2>Détail par pièce${CH.length>1?` (${ci+1}/${CH.length})`:''}<small>${rows.length} pièce${rows.length>1?'s':''}</small></h2><table class="t"><thead><tr><th>Pièce</th><th>Niveau</th><th>Type</th><th class="n">Ouvrants en bon état</th><th class="n">Bouches fonctionnelles</th><th class="n">Entrées d'air menuiserie</th><th>Ventilation</th><th>Désordres</th></tr></thead><tbody>${part.map(r=>{const c=roomCalc(r);
     return`<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${CLS[c.cls].hex};margin-right:5px"></i><b>${esc(r.salle)}</b>${r.astech?`<div class="muted" style="font-size:9px">${esc(r.astech)}</div>`:''}</td><td>${esc(r.niveau)}</td><td>${esc(r.typeSalle==='Autre'?r.typeAutre:r.typeSalle)}</td><td class="n">${c.T?c.good+' / '+c.T:'–'}</td><td class="n">${c.B?c.Bok+' / '+c.B:'–'}</td><td class="n">${c.G?c.Gok+' / '+c.G:'–'}</td><td>${esc(r.vent.join(', ')||'–')}</td><td>${esc(r.constats.join(', '))}</td></tr>`}).join('')}</tbody></table></section><footer class="ft"><span>${esc(v.etab)}</span><span></span></footer></div>`});
   return h;
 }
@@ -1377,10 +1950,16 @@ async function showReport(kind,v,r){
   const rs=roomsOf(v.id),list=kind==='room'?[r]:rs;const urls={};let ask=true;for(const x of list)for(const p of x.photos||[]){urls[p.id]=await photoURL(p.id,ask);ask=false}
   const src=p=>urls[p.id]||'';const body=kind==='etab'?etabReport(v,rs):list.map(x=>roomReport(v,x,src)).join('');
   const o=$('#ovl');o.hidden=false;document.body.classList.add('ovlopen');
-  o.innerHTML=`<div class="ovtop"><button class="btn sm back" id="oclose" aria-label="Fermer">←</button><h1>${kind==='etab'?'Fiche établissement':kind==='room'?'Fiche de la pièce':'Fiches des pièces'}</h1><div class="seg" style="width:auto" role="group" aria-label="Bandeau"><button data-band="blue" aria-pressed="true">Bandeau bleu</button><button data-band="none" aria-pressed="false">Sans bandeau</button></div><button class="btn sm pri" id="opdf">PDF</button><button class="btn sm" id="oprint">Imprimer</button></div><style>${PAPER_CSS}</style><div class="pd" id="opd"><div class="pages" id="opages">${body}</div></div><p class="hint" id="opst" style="text-align:center"></p>`;
+  o.innerHTML=`<div class="ovtop"><button class="btn sm back" id="oclose" aria-label="Fermer">←</button><h1>${kind==='etab'?'Fiche établissement':kind==='room'?'Fiche de la pièce':'Fiches des pièces'}</h1><div class="seg" style="width:auto" role="group" aria-label="Bandeau"><button data-band="blue" aria-pressed="true">Bandeau bleu</button><button data-band="none" aria-pressed="false">Sans bandeau</button></div>${NET.ro?'':'<button class="btn sm" id="oedit" aria-pressed="false" title="Modifier directement les observations, recommandations et commentaires de la fiche">Modifier les textes</button>'}${kind==='etab'&&!NET.ro?'<button class="btn sm ghost" id="oreset" hidden>Rétablir les textes automatiques</button>':''}<button class="btn sm pri" id="opdf">PDF</button><button class="btn sm" id="oprint">Imprimer</button></div><style>${PAPER_CSS}</style><div class="pd" id="opd"><div class="pages" id="opages">${body}</div></div><p class="hint" id="opst" style="text-align:center"></p>`;
   let band='blue';o.querySelectorAll('[data-band]').forEach(b=>b.onclick=()=>{band=b.dataset.band;o.querySelectorAll('[data-band]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#opd').classList.toggle('noband',band==='none')});
   $('#oclose').onclick=closeOvl;$('#oprint').onclick=()=>window.print();
-  $('#opdf').onclick=async()=>{const bt=$('#opdf'),pst=m=>{$('#opst').textContent=m};bt.disabled=true;try{const blob=await pagesToPDF(body,band,pst);const fn=`EMAV_${slug(v.etab)}_${kind==='etab'?'etablissement':kind==='room'?slug(r.salle):'pieces'}${band==='none'?'_sans_bandeau':''}.pdf`;if(await saveBlob(blob,fn,pst))pst('PDF prêt : '+fn+' ('+mo(blob)+').')}catch(e){pst('PDF impossible : '+e.message)}finally{bt.disabled=false}};
+  {const ed=$('#oedit'),rs0=$('#oreset'),opd=$('#opd'),T=new Map(),pst=m=>{$('#opst').textContent=m};
+    const bindEd=()=>opd.querySelectorAll('[data-edv],[data-edr]').forEach(el=>{el.setAttribute('contenteditable',opd.classList.contains('editing')?'plaintext-only':'false');if(el.contentEditable!=='plaintext-only'&&opd.classList.contains('editing'))el.setAttribute('contenteditable','true')});
+    if(ed)ed.onclick=()=>{const on=!opd.classList.contains('editing');opd.classList.toggle('editing',on);ed.setAttribute('aria-pressed',String(on));ed.textContent=on?'Terminer les modifications':'Modifier les textes';if(rs0)rs0.hidden=!on;bindEd();pst(on?'Cliquez dans un texte encadré pour le modifier ; l\'enregistrement est automatique.':'Modifications enregistrées.')};
+    opd.addEventListener('input',e=>{const el=e.target.closest('[data-edv],[data-edr]');if(!el)return;clearTimeout(T.get(el));T.set(el,setTimeout(()=>{const val=el.innerText.replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+      if(el.dataset.edv){v[el.dataset.edv]=val;saveVisit(v)}else{const x=MEM.rooms.find(q=>q.id===el.dataset.rid);if(x){x[el.dataset.edr]=val;saveRoom(x,true)}}pst('Enregistré.')},500))});
+    if(rs0)rs0.onclick=()=>{delete v.obs;delete v.reco;delete v.good;saveVisit(v);const t2=autoTexts(v,roomsOf(v.id));for(const k of['obs','reco','good']){const el=opd.querySelector(`[data-edv="${k}"]`);if(el)el.textContent=t2[k]}pst('Textes automatiques rétablis.')}}
+  $('#opdf').onclick=async()=>{const bt=$('#opdf'),pst=m=>{$('#opst').textContent=m};bt.disabled=true;try{const body2=kind==='etab'?etabReport(v,roomsOf(v.id)):list.map(x=>roomReport(v,x,src)).join(''),blob=await pagesToPDF(body2,band,pst);const fn=`EMAV_${slug(v.etab)}_${kind==='etab'?'etablissement':kind==='room'?slug(r.salle):'pieces'}${band==='none'?'_sans_bandeau':''}.pdf`;if(await saveBlob(blob,fn,pst))pst('PDF prêt : '+fn+' ('+mo(blob)+').')}catch(e){pst('PDF impossible : '+e.message)}finally{bt.disabled=false}};
   const pg=$('#opages'),fit=()=>{const k=Math.min(1,(window.innerWidth-16)/794);pg.style.zoom=k<1?String(k):''};fit();window.addEventListener('resize',fit);
 }
 
@@ -1472,22 +2051,61 @@ async function buildExport(v,opt,st){
   st('Compression…');const blob=await z.generateAsync({type:'blob',compression:'STORE'},m=>st(`Compression : ${Math.round(m.percent)} %`));
   return{blob,fn:base+(opt.photos?'':'_sans_photos')+'.zip'};
 }
+/* ---- patch_e30 : emplacement des fichiers enregistrés ----
+   emav_save : 'ask' (demander à chaque fois), 'dir' (toujours dans le même dossier), 'dl' (Téléchargements, automatique) */
+const SAVE_DEF=('showSaveFilePicker' in window)?'ask':'dl';
+const saveMode=()=>{const m=LS.get('emav_save',SAVE_DEF);return m==='ask'&&!('showSaveFilePicker' in window)?'dl':m==='dir'&&!('showDirectoryPicker' in window)?'dl':m};
+const SAVEDIR={h:null,loaded:false};
+async function saveDirLoad(){if(SAVEDIR.loaded)return SAVEDIR.h;SAVEDIR.loaded=true;try{const d=await DB.get('photos','__savedir__');if(d&&d.h)SAVEDIR.h=d.h}catch(e){}return SAVEDIR.h}
+async function saveDirPick(){const h=await window.showDirectoryPicker({id:'emav-export',mode:'readwrite',startIn:'downloads'});SAVEDIR.h=h;SAVEDIR.loaded=true;try{await DB.put('photos',{id:'__savedir__',h})}catch(e){}return h}
+const fileTypes=fn=>{const x=(fn.split('.').pop()||'').toLowerCase(),T={zip:['Archive zip','application/zip'],pdf:['Document PDF','application/pdf'],json:['Fichier JSON','application/json'],csv:['Fichier CSV','text/csv'],html:['Page web','text/html']}[x];return T?[{description:T[0],accept:{[T[1]]:['.'+x]}}]:undefined};
+async function writeHandle(h,blob){const w=await h.createWritable();await w.write(blob);await w.close()}
+/* 'ok' | 'abort' | 'gesture' (le navigateur exige un nouveau clic) | 'fail' */
+async function trySaveAs(blob,fn){try{const h=await window.showSaveFilePicker({suggestedName:fn,id:'emav-export',startIn:'downloads',types:fileTypes(fn)});await writeHandle(h,blob);return'ok'}
+  catch(e){if(e&&e.name==='AbortError')return'abort';if(e&&(e.name==='SecurityError'||e.name==='NotAllowedError'))return'gesture';return'fail'}}
+async function trySaveDir(blob,fn){const d=await saveDirLoad();if(!d)return'nodir';
+  try{let p=await d.queryPermission({mode:'readwrite'});if(p!=='granted'){try{p=await d.requestPermission({mode:'readwrite'})}catch(e){return'gesture'}}if(p!=='granted')return'denied';
+    let name=fn,i=1;const dot=fn.lastIndexOf('.'),b=dot>0?fn.slice(0,dot):fn,x=dot>0?fn.slice(dot):'';
+    for(;;){try{await d.getFileHandle(name);name=`${b} (${++i})${x}`}catch(e){break}}
+    await writeHandle(await d.getFileHandle(name,{create:true}),blob);return'ok:'+d.name+'/'+name}
+  catch(e){return e&&(e.name==='SecurityError'||e.name==='NotAllowedError')?'gesture':'fail'}}
+function dlAnchor(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}
 async function saveBlob(blob,fn,st){
   if(downloads){try{await downloads.save({filename:fn,data:blob});return true}catch(e){st(e&&e.code==='declined'?'Enregistrement annulé.':'Enregistrement impossible ('+(e&&e.code||'erreur')+').');return false}}
   if(IN_CLAUDE){st('Le téléchargement n\'est pas disponible dans cette vue.');return false}
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}
+  const mode=saveMode();
+  if(mode==='dir'){let r=await trySaveDir(blob,fn);
+    if(r==='gesture'){const k=await askChoice('Fichier prêt',`${esc(fn)} (${mo(blob)}) est prêt. Confirmez l'enregistrement dans le dossier choisi.`,[{k:'go',t:'Enregistrer dans '+(SAVEDIR.h?SAVEDIR.h.name:'le dossier'),pri:true},{k:'other',t:'Choisir un autre emplacement'}]);if(!k){st('Enregistrement annulé.');return false}
+      r=k==='go'?await trySaveDir(blob,fn):await trySaveAs(blob,fn)}
+    if(r.startsWith('ok')){if(r.length>3)toast('Enregistré dans '+r.slice(3)+'.',3500);return true}
+    if(r==='abort'){st('Enregistrement annulé.');return false}
+    if(r==='nodir'||r==='denied')toast('Dossier d\'enregistrement inaccessible : choisissez l\'emplacement.',3500);
+    if('showSaveFilePicker' in window){const q=await askChoice('Où enregistrer ?',`${esc(fn)} (${mo(blob)})`,[{k:'go',t:'Choisir l\'emplacement…',pri:true}]);if(!q){st('Enregistrement annulé.');return false}const z=await trySaveAs(blob,fn);if(z==='ok')return true;if(z==='abort'){st('Enregistrement annulé.');return false}}
+    return dlAnchor(blob,fn)}
+  if(mode==='ask'){let r=await trySaveAs(blob,fn);
+    if(r==='gesture'){const k=await askChoice('Fichier prêt',`${esc(fn)} (${mo(blob)}) est prêt.`,[{k:'go',t:'Choisir l\'emplacement…',pri:true},{k:'dl',t:'Dossier Téléchargements'}]);if(!k){st('Enregistrement annulé.');return false}
+      r=k==='go'?await trySaveAs(blob,fn):(dlAnchor(blob,fn),'ok')}
+    if(r==='ok')return true;if(r==='abort'){st('Enregistrement annulé.');return false}
+    return dlAnchor(blob,fn)}
+  return dlAnchor(blob,fn)}
+function saveCard(){const hasAs='showSaveFilePicker' in window,hasDir='showDirectoryPicker' in window,m=saveMode(),cur=SAVEDIR.h?SAVEDIR.h.name:'';
+  const opt=(k,t,d,ok)=>`<label class="f" style="display:flex;gap:10px;align-items:flex-start;flex-direction:row;font-weight:500${ok?'':';opacity:.5'}"><input type="radio" name="ssv" value="${k}" ${m===k?'checked':''} ${ok?'':'disabled'} style="margin-top:3px;width:auto"><span>${t}<small style="display:block">${d}</small></span></label>`;
+  return`<div class="card"><h2>Enregistrement des fichiers</h2><p class="hint">Exports .zip, PDF et données. Réglage propre à cet appareil.</p>
+    ${opt('ask','Demander l\'emplacement à chaque fois','le dernier dossier utilisé est proposé',hasAs)}
+    ${opt('dir','Toujours dans le même dossier',(cur?'dossier actuel : <b>'+esc(cur)+'</b>':'aucun dossier choisi')+' · l\'accès peut être redemandé à la première utilisation',hasDir)}
+    ${m==='dir'||cur?`<div class="row" style="margin:0 0 8px 28px"><button class="btn sm" id="ssvdir" ${hasDir?'':'disabled'}>${cur?'Changer de dossier':'Choisir le dossier'}</button></div>`:''}
+    ${opt('dl','Dossier Téléchargements, sans question','comportement du navigateur',true)}
+    ${hasAs?'':'<p class="hint" style="margin:6px 0 0">Ce navigateur ne permet pas de choisir l\'emplacement : mettez Chrome à jour (version 132 ou plus récente) ou ouvrez EMAV dans Chrome plutôt que dans un autre navigateur.</p>'}</div>`}
+function bindSaveCard(){$$('input[name=ssv]').forEach(i=>i.onchange=async()=>{const k=i.value;
+    if(k==='dir'){await saveDirLoad();if(!SAVEDIR.h){try{await saveDirPick()}catch(e){toast('Aucun dossier choisi.');renderSettings();return}}}
+    LS.set('emav_save',k);toast('Préférence d\'enregistrement modifiée.');renderSettings()});
+  const b=$('#ssvdir');if(b)b.onclick=async()=>{try{await saveDirPick();LS.set('emav_save','dir');toast('Dossier d\'enregistrement : '+SAVEDIR.h.name+'.');renderSettings()}catch(e){}}}
 const mo=b=>(b.size/1048576).toFixed(1).replace('.',',')+' Mo';
 async function exportZip(v){
   const st=m=>{$('#xst').textContent=m};const band=await askBand(true);if(!band)return;
   const{blob,fn}=await buildExport(v,{photos:true,band},st);
   if(await saveBlob(blob,fn,st)){st(`Export prêt : ${fn} (${mo(blob)}).`);v.exported=Date.now();saveVisit(v)}
 }
-/* poste accessible : l'appli a été installée depuis Telephone_EMAV.bat (emav_telephone.py) et le poste est joignable */
-async function posteDispo(){try{const c=new AbortController();setTimeout(()=>c.abort(),1500);const r=await fetch('emav-poste',{cache:'no-store',signal:c.signal});return r.ok&&(await r.json()).emav===true}catch(e){return false}}
-async function sendPoste(v){const st=m=>{$('#xst').textContent=m};const band=await askBand(true);if(!band)return;
-  const{blob,fn}=await buildExport(v,{photos:true,band},st);st(`Envoi de ${fn} (${mo(blob)}) au poste…`);
-  const r=await fetch('depot?name='+encodeURIComponent(fn),{method:'POST',body:blob});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('erreur '+r.status));
-  st(`Envoyé au poste : ${j.path||fn}. Sur l'ordinateur, ouvrez EMAV et utilisez « Importer une visite (.zip) » (le fichier est dans le dossier Depots_telephone de QAI_CO2).`);v.exported=Date.now();saveVisit(v)}
 async function exportMail(v){
   const st=m=>{$('#xst').textContent=m};
   const what=await askChoice('Envoyer par email','Choisissez le contenu. Les messageries limitent souvent les pièces jointes à 10 à 20 Mo.',
@@ -1521,8 +2139,8 @@ window.EMAV_API={version:EMAV_VERSION,
 (async()=>{
   try{await DB.open();await netInit();await loadAll();
     try{const pk=await DB.get('photos','__plans__');if(pk&&pk.json&&Array.isArray(pk.json.docs)){PLANS={index:pk.json.index||[],docs:{}};for(const d of pk.json.docs)PLANS.docs[d.s]=d;if(Array.isArray(pk.json.bdd)&&pk.json.bdd.length)BDD=pk.json.bdd}}catch(e){}
-    if(!PLANS.index.length&&/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)){try{const r=await fetch('plans_qai.json',{cache:'no-store'});if(r.ok){const pk=await r.json();if(Array.isArray(pk.docs)&&pk.docs.length){PLANS={index:pk.index||[],docs:{}};for(const d of pk.docs)PLANS.docs[d.s]=d;if(Array.isArray(pk.bdd)&&pk.bdd.length)BDD=pk.bdd;await DB.put('photos',{id:'__plans__',json:pk})}}}catch(e){}}
-    await netRef();}
+    if(false){try{const r=await fetch('plans_qai.json',{cache:'no-store'});if(r.ok){const pk=await r.json();if(Array.isArray(pk.docs)&&pk.docs.length){PLANS={index:pk.index||[],docs:{}};for(const d of pk.docs)PLANS.docs[d.s]=d;if(Array.isArray(pk.bdd)&&pk.bdd.length)BDD=pk.bdd;await DB.put('photos',{id:'__plans__',json:pk})}}}catch(e){}}
+    await netRef();try{await txLoad()}catch(e){}}
   catch(e){$('#app').innerHTML='<header class="top"><h1>EMAV terrain</h1></header><main><div class="card"><b>Stockage indisponible.</b><p class="hint">Ce navigateur bloque l\'enregistrement des données (navigation privée ?). Ouvrez la page dans une fenêtre normale.</p></div></main>';return}
   route();window.__emavBoot=NET.on?netSync().catch(()=>false):Promise.resolve(false);
   if(NET.on){window.__emavBoot.then(c=>{if(!c&&(!location.hash||location.hash==='#/'))renderHome()});startNetTimer()}
