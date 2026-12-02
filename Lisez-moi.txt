@@ -47,6 +47,23 @@ sans changement).
 Export PDF : les bibliothèques PDF sont gardées sur le téléphone au premier lancement
 avec réseau.
 
+Ce que montre la version téléphone (Réglages > « Rubriques affichées »)
+--------------------------------------------------------------------
+Sur le téléphone, les rubriques de bureau sont masquées par défaut : Textes types,
+Vérification et validation, Rapprocher avec les fiches Word, Où sont mes données ?,
+Photos de l'historique. Cochez-les dans Réglages pour les retrouver (réglage propre à
+chaque téléphone). Les textes types arrivent sur le téléphone avec donnees_emav.json
+(créé sur l'ordinateur après cette mise à jour).
+
+Alertes de saisie
+-----------------
+En touchant « Suivant », EMAV signale ce qui manque dans l'étape (photo, question sans
+réponse) : « Compléter maintenant » entoure en orange les éléments à renseigner,
+« Continuer quand même » laisse un repère « ! » orange sur l'étape. Le Bilan liste les
+manques (liens vers l'étape) et « Terminer la pièce » les rappelle. L'onglet Export liste
+les pièces à compléter, et l'accueil rappelle les visites pas encore exportées.
+Désactivable dans Réglages > Rubriques affichées > Alertes de saisie.
+
 Où sont enregistrés les exports
 ------------------------------
 Réglages > « Enregistrement des fichiers » (réglage propre à chaque téléphone) :
